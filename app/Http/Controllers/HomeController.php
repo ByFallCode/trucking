@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Load;
+use App\Models\Stock;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -23,6 +26,10 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $loadEntries = Load::where('loadType', 'entry')->whereDate("pickDate", Carbon::now())->get();
+        $stockEntries = Stock::where('loadType', 'entry')->whereDate("pickDate", Carbon::now())->get();
+        $loadReturns = Load::where('loadType', 'return')->whereDate("pickDate", Carbon::now())->get();
+        $stockReturns = Stock::where('loadType', 'return')->whereDate("pickDate", Carbon::now())->get();
+        return view('home')->with(compact('loadEntries', 'loadReturns', 'stockEntries', 'stockReturns'));
     }
 }

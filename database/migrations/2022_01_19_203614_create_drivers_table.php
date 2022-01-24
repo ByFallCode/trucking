@@ -15,7 +15,18 @@ class CreateDriversTable extends Migration
     {
         Schema::create('drivers', function (Blueprint $table) {
             $table->id();
+            $table->string("firstName", 55);
+            $table->string("lastName", 55);
+            $table->string("telephone", 55);
+            $table->string("email", 55);
+            $table->string("mark", 55);
+            $table->string("truckNumber", 55);
+            $table->string("fuelCard", 55);
+            $table->text("notes");
+            $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');
+            $table->unsignedBigInteger('user_modified')->nullable()->references('id')->on('users');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

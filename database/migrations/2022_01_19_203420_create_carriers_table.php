@@ -15,7 +15,11 @@ class CreateCarriersTable extends Migration
     {
         Schema::create('carriers', function (Blueprint $table) {
             $table->id();
+            $table->string("name", 55);
+            $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');
+            $table->unsignedBigInteger('user_modified')->nullable()->references('id')->on('users');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

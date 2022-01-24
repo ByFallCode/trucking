@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\AjaxController;
+use App\Http\Controllers\DestinationController;
+use App\Http\Controllers\DriverController;
+use App\Http\Controllers\PickFromController;
+use App\Http\Controllers\ShipperController;
+use App\Http\Controllers\TruckController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,6 +23,61 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+
+Route::group(['middleware' => ['auth']], function() {
+    Route::resource('pickFroms', PickFromController::class);
+
+
+    Route::resource('destinations', App\Http\Controllers\DestinationController::class);
+
+
+    Route::resource('carriers', App\Http\Controllers\CarriersController::class);
+
+
+    Route::resource('shippers', App\Http\Controllers\ShipperController::class);
+
+
+    Route::resource('drivers', App\Http\Controllers\DriverController::class);
+
+
+    Route::resource('loads', App\Http\Controllers\LoadController::class);
+
+    Route::get('createDriver', [DriverController::class, 'createDriver'])->name("createDriver");
+
+    Route::post('saveNewDriver', [DriverController::class, 'saveNewDriver'])->name("saveNewDriver");
+
+    Route::get('createShipper', [ShipperController::class, 'createShipper'])->name("createShipper");
+
+    Route::post('saveNewShipper', [ShipperController::class, 'saveNewShipper'])->name("saveNewShipper");
+
+    Route::get('createDestination', [DestinationController::class, 'createDestination'])->name("createDestination");
+
+    Route::post('saveNewDestination', [DestinationController::class, 'saveNewDestination'])->name("saveNewDestination");
+
+    Route::get('createPickFrom', [PickFromController::class, 'createPickFrom'])->name("createPickFrom");
+
+    Route::post('saveNewPickFrom', [PickFromController::class, 'saveNewPickFrom'])->name("saveNewPickFrom");
+
+    Route::get('createNewTruck', [TruckController::class, 'createNewTruck'])->name("createNewTruck");
+
+    Route::post('saveNewTruck', [TruckController::class, 'saveNewTruck'])->name("saveNewTruck");
+
+    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+    Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
+
+
+});
+
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::post('/getmsg',[AjaxController::class, 'index']);
+
+
+Route::resource('trucks', App\Http\Controllers\TruckController::class);
+
+
+Route::resource('stocks', App\Http\Controllers\StockController::class);
+
+
+Route::resource('lumpers', App\Http\Controllers\LumperController::class);
