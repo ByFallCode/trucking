@@ -19,11 +19,11 @@
             <tr>
                 <td>{{ $load->loadNumber }}</td>
                 <td>{{ $load->loadType }}</td>
-                <td>{{ $load->shipper->customerName }}</td>
-                <td>{{ $load->driver->firstName }} {{ $load->driver->lastName }}</td>
+                <td>{{ $load->shipper != null ? $load->shipper->customerName : '---' }}</td>
+                <td>{{ $load->driver != null ? $load->driver->firstName : '---' }} {{ $load->driver  != null ? $load->driver->lastName : '---' }}</td>
                 <td>{{ $load->trailerNumber }}</td>
-                <td>{{ $load->pickFrom->name }}</td>
-                <td>{{ $load->destination != null ? $load->destination->name : '----------' }}</td>
+                <td>{{ $load->pickFrom != null ? $load->pickFrom->name : '---' }}</td>
+                <td>{{ $load->destination != null ? $load->destination->name : '---' }}</td>
                 <td>{{ $load->amount }}</td>
                 <td>{{ $load->paid }}</td>
                 <td>
