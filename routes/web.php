@@ -50,7 +50,7 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::post('saveNewShipper', [ShipperController::class, 'saveNewShipper'])->name("saveNewShipper");
 
-    Route::get('createDestination', [DestinationController::class, 'createDestination'])->name("createDestination");
+    Route::get('createNewDestination', [DestinationController::class, 'createNewDestination'])->name("createNewDestination");
 
     Route::post('saveNewDestination', [DestinationController::class, 'saveNewDestination'])->name("saveNewDestination");
 

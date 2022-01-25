@@ -10,10 +10,10 @@
         </div>
 
         <div class="card-body">
-            <form class="col" method="POST" action="{{ url('createPickFrom') }}">
+            <form class="col" method="POST" action="{{ url('saveNewDestination') }}">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <div class="row">
-                    @include('pick_froms.fields')
+                    @include('destinations.fields')
                 </div>
                 <button type="submit" class="btn btn-primary pull-right">Send</button>
             </form>

@@ -45,9 +45,9 @@ class DestinationController extends AppBaseController
         return view('destinations.create');
     }
 
-    public function createDestination()
+    public function createNewDestination()
     {
-        return view('destinations.createDestination');
+        return view('destinations.createNewDestination');
     }
 
     /**

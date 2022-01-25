@@ -23,7 +23,7 @@
                 <td>{{ $load->driver->firstName }} {{ $load->driver->lastName }}</td>
                 <td>{{ $load->trailerNumber }}</td>
                 <td>{{ $load->pickFrom->name }}</td>
-                <td>{{ $load->destination->name }}</td>
+                <td>{{ $load->destination != null ? $load->destination->name : '----------' }}</td>
                 <td>{{ $load->amount }}</td>
                 <td>{{ $load->paid }}</td>
                 <td>

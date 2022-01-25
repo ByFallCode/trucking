@@ -174,7 +174,7 @@
         {!! Form::label('destination_id', 'Destination:') !!}
         <a class="btn btn-primary btn-sm float-right mb-2"
            href="#" data-toggle="modal" id="mediumButton3" data-target="#mediumModal3"
-           data-attr="{{ url('createDestination') }}" title="Create a destination">
+           data-attr="{{ url('createNewDestination') }}" title="Create a destination">
             New destination <i class="fa fa-plus-circle text-light"></i>
         </a>
     {!! Form::select('destination_id', $destinations, old('destination_id'), ['class' => 'form-control select2bs4']) !!}
