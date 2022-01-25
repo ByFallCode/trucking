@@ -24,18 +24,6 @@
         "inView": true
     },
     {
-        "name": "loadType",
-        "dbType": "string",
-        "htmlType": "text",
-        "validations": "required|string|string",
-        "searchable": true,
-        "fillable": true,
-        "primary": false,
-        "inForm": true,
-        "inIndex": true,
-        "inView": true
-    },
-    {
         "name": "shipper_id",
         "dbType": "bigInteger,false,true",
         "htmlType": null,
@@ -60,10 +48,10 @@
         "inView": true
     },
     {
-        "name": "trailerNumber",
-        "dbType": "string,55",
-        "htmlType": "text",
-        "validations": "required|string|max:55|string|max:55",
+        "name": "truck_id",
+        "dbType": "bigInteger,false,true",
+        "htmlType": null,
+        "validations": "nullable|nullable",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -72,10 +60,10 @@
         "inView": true
     },
     {
-        "name": "timeIn",
-        "dbType": "string,10",
+        "name": "trailerNumber",
+        "dbType": "string,55:nullable",
         "htmlType": "text",
-        "validations": "required|string|max:10|string|max:10",
+        "validations": "nullable|string|max:55|nullable|string|max:55",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -96,10 +84,34 @@
         "inView": true
     },
     {
-        "name": "pickDate",
-        "dbType": "date",
+        "name": "PF_timeIn",
+        "dbType": "string,255:nullable",
+        "htmlType": "text",
+        "validations": "nullable|string|max:255|nullable|string|max:255",
+        "searchable": true,
+        "fillable": true,
+        "primary": false,
+        "inForm": true,
+        "inIndex": true,
+        "inView": true
+    },
+    {
+        "name": "PF_timeOut",
+        "dbType": "string,255:nullable",
+        "htmlType": "text",
+        "validations": "nullable|string|max:255|nullable|string|max:255",
+        "searchable": true,
+        "fillable": true,
+        "primary": false,
+        "inForm": true,
+        "inIndex": true,
+        "inView": true
+    },
+    {
+        "name": "PF_pickDate",
+        "dbType": "date:nullable",
         "htmlType": "date",
-        "validations": "required",
+        "validations": "nullable|nullable",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -120,22 +132,10 @@
         "inView": true
     },
     {
-        "name": "truck_id",
-        "dbType": "bigInteger,false,true",
-        "htmlType": null,
-        "validations": "nullable|nullable",
-        "searchable": true,
-        "fillable": true,
-        "primary": false,
-        "inForm": true,
-        "inIndex": true,
-        "inView": true
-    },
-    {
-        "name": "timeOut",
-        "dbType": "string,255",
+        "name": "D_timeIn",
+        "dbType": "string,255:nullable",
         "htmlType": "text",
-        "validations": "required|string|max:255|string|max:255",
+        "validations": "nullable|string|max:255|nullable|string|max:255",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -144,10 +144,22 @@
         "inView": true
     },
     {
-        "name": "dropDate",
-        "dbType": "date",
+        "name": "D_timeOut",
+        "dbType": "string,255:nullable",
+        "htmlType": "text",
+        "validations": "nullable|string|max:255|nullable|string|max:255",
+        "searchable": true,
+        "fillable": true,
+        "primary": false,
+        "inForm": true,
+        "inIndex": true,
+        "inView": true
+    },
+    {
+        "name": "D_dropDate",
+        "dbType": "date:nullable",
         "htmlType": "date",
-        "validations": "required",
+        "validations": "nullable|nullable",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -180,46 +192,22 @@
         "inView": true
     },
     {
-        "name": "paymentMethod",
-        "dbType": "string",
-        "htmlType": "text",
-        "validations": "required|string|string",
-        "searchable": true,
-        "fillable": true,
-        "primary": false,
-        "inForm": true,
-        "inIndex": true,
-        "inView": true
-    },
-    {
-        "name": "amount",
-        "dbType": "float,8,2",
-        "htmlType": null,
-        "validations": "required|numeric|numeric",
-        "searchable": true,
-        "fillable": true,
-        "primary": false,
-        "inForm": true,
-        "inIndex": true,
-        "inView": true
-    },
-    {
-        "name": "total",
-        "dbType": "float,8,2",
-        "htmlType": null,
-        "validations": "required|numeric|numeric",
-        "searchable": true,
-        "fillable": true,
-        "primary": false,
-        "inForm": true,
-        "inIndex": true,
-        "inView": true
-    },
-    {
         "name": "paid",
         "dbType": "boolean",
         "htmlType": "checkbox,1",
         "validations": "required|boolean|boolean",
+        "searchable": true,
+        "fillable": true,
+        "primary": false,
+        "inForm": true,
+        "inIndex": true,
+        "inView": true
+    },
+    {
+        "name": "notes",
+        "dbType": "text,65535:nullable",
+        "htmlType": "textarea",
+        "validations": "nullable|string|nullable|string",
         "searchable": true,
         "fillable": true,
         "primary": false,

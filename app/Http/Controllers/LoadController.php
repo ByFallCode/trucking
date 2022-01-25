@@ -4,15 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateLoadRequest;
 use App\Http\Requests\UpdateLoadRequest;
-use App\Models\Destination;
-use App\Models\PickFrom;
-use App\Models\Shipper;
-use App\Models\Truck;
 use App\Repositories\LoadRepository;
 use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
 use Flash;
-use Illuminate\Support\Facades\DB;
 use Response;
 
 class LoadController extends AppBaseController
@@ -47,30 +42,7 @@ class LoadController extends AppBaseController
      */
     public function create()
     {
-        $loadType = ['entry' => 'entry', 'return' => 'return'];
-        $loadType = [null => '- Choose -'] + $loadType;
-
-        $paymentMethod = ['miles' => 'miles', 'load' => 'load', 'percent' => 'percent'];
-        $paymentMethod = [null => '- Choose -'] + $paymentMethod;
-
-        $shippers = Shipper::pluck('customerName', 'id')->all();
-        $shippers = [null => '- Choose -'] + $shippers;
-
-        $pickFroms = PickFrom::pluck('name', 'id')->all();
-        $pickFroms = [null => '- Choose -'] + $pickFroms;
-
-        $trucks = Truck::pluck('truckName', 'id')->all();
-        $trucks = [null => '- Choose -'] + $trucks;
-
-        $destinations = Destination::pluck('name', 'id')->all();
-        $destinations = [null => '- Choose -'] + $destinations;
-
-        $drivers = DB::table("drivers")->select("id", DB::raw("CONCAT(firstName, ' ', lastName) as name"))->pluck('name', 'id')->all();
-
-        $drivers = [null => '- Choose -'] + $drivers;
-
-
-        return view('loads.create')->with(compact('loadType', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));
+        return view('loads.create');
     }
 
     /**
@@ -128,32 +100,7 @@ class LoadController extends AppBaseController
             return redirect(route('loads.index'));
         }
 
-        $loadType = ['entry' => 'entry', 'return' => 'return'];
-        $loadType = [null => '- Choose -'] + $loadType;
-
-        $paymentMethod = ['miles' => 'miles', 'load' => 'load', 'percent' => 'percent'];
-        $paymentMethod = [null => '- Choose -'] + $paymentMethod;
-
-        $shippers = Shipper::pluck('customerName', 'id')->all();
-        $shippers = [null => '- Choose -'] + $shippers;
-
-        $pickFroms = PickFrom::pluck('name', 'id')->all();
-        $pickFroms = [null => '- Choose -'] + $pickFroms;
-
-        $trucks = Truck::pluck('truckName', 'id')->all();
-        $trucks = [null => '- Choose -'] + $trucks;
-
-        $destinations = Destination::pluck('name', 'id')->all();
-        $destinations = [null => '- Choose -'] + $destinations;
-
-        $drivers = DB::table("drivers")->select("id", DB::raw("CONCAT(firstName, ' ', lastName) as name"))->pluck('name', 'id')->all();
-
-        $drivers = [null => '- Choose -'] + $drivers;
-
-
-
-        return view('loads.edit')->with('load', $load)->with(compact('loadType', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));
-
+        return view('loads.edit')->with('load', $load);
     }
 
     /**

@@ -19,10 +19,12 @@ class CreateDriversTable extends Migration
             $table->string("lastName", 55);
             $table->string("telephone", 55);
             $table->string("email", 55);
-            $table->string("mark", 55);
-            $table->string("truckNumber", 55);
+            $table->unsignedBigInteger('truck_id')->nullable();
+            $table->foreign('truck_id')
+                ->references('id')
+                ->on('trucks')->onDelete('cascade');
             $table->string("fuelCard", 55);
-            $table->text("notes");
+            $table->text("notes")->nullable();
             $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');
             $table->unsignedBigInteger('user_modified')->nullable()->references('id')->on('users');
             $table->timestamps();

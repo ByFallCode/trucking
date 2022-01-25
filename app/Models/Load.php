@@ -5,12 +5,11 @@ namespace App\Models;
 use Eloquent as Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Support\Facades\Auth;
 
 /**
  * Class Load
  * @package App\Models
- * @version January 23, 2022, 12:12 am UTC
+ * @version January 25, 2022, 10:10 pm UTC
  *
  * @property \App\Models\Destination $destination
  * @property \App\Models\Driver $driver
@@ -21,23 +20,22 @@ use Illuminate\Support\Facades\Auth;
  * @property \Illuminate\Database\Eloquent\Collection $lumpers
  * @property \Illuminate\Database\Eloquent\Collection $penalities
  * @property string $loadNumber
- * @property string $loadType
  * @property integer $shipper_id
  * @property integer $driver_id
- * @property string $trailerNumber
- * @property string $timeIn
- * @property integer $pickFrom_id
- * @property string $pickDate
- * @property integer $destination_id
  * @property integer $truck_id
- * @property string $timeOut
- * @property string $dropDate
+ * @property string $trailerNumber
+ * @property integer $pickFrom_id
+ * @property string $PF_timeIn
+ * @property string $PF_timeOut
+ * @property string $PF_pickDate
+ * @property integer $destination_id
+ * @property string $D_timeIn
+ * @property string $D_timeOut
+ * @property string $D_dropDate
  * @property number $rate
  * @property number $miles
- * @property string $paymentMethod
- * @property number $amount
- * @property number $total
  * @property boolean $paid
+ * @property string $notes
  * @property integer $user_created
  * @property integer $user_modified
  */
@@ -48,7 +46,7 @@ class Load extends Model
     use HasFactory;
 
     public $table = 'loads';
-
+    
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
@@ -59,23 +57,22 @@ class Load extends Model
 
     public $fillable = [
         'loadNumber',
-        'loadType',
         'shipper_id',
         'driver_id',
-        'trailerNumber',
-        'timeIn',
-        'pickFrom_id',
-        'pickDate',
-        'destination_id',
         'truck_id',
-        'timeOut',
-        'dropDate',
+        'trailerNumber',
+        'pickFrom_id',
+        'PF_timeIn',
+        'PF_timeOut',
+        'PF_pickDate',
+        'destination_id',
+        'D_timeIn',
+        'D_timeOut',
+        'D_dropDate',
         'rate',
         'miles',
-        'paymentMethod',
-        'amount',
-        'total',
         'paid',
+        'notes',
         'user_created',
         'user_modified'
     ];
@@ -88,23 +85,22 @@ class Load extends Model
     protected $casts = [
         'id' => 'integer',
         'loadNumber' => 'string',
-        'loadType' => 'string',
         'shipper_id' => 'integer',
         'driver_id' => 'integer',
-        'trailerNumber' => 'string',
-        'timeIn' => 'string',
-        'pickFrom_id' => 'integer',
-        'pickDate' => 'date',
-        'destination_id' => 'integer',
         'truck_id' => 'integer',
-        'timeOut' => 'string',
-        'dropDate' => 'date',
+        'trailerNumber' => 'string',
+        'pickFrom_id' => 'integer',
+        'PF_timeIn' => 'string',
+        'PF_timeOut' => 'string',
+        'PF_pickDate' => 'date',
+        'destination_id' => 'integer',
+        'D_timeIn' => 'string',
+        'D_timeOut' => 'string',
+        'D_dropDate' => 'date',
         'rate' => 'float',
         'miles' => 'float',
-        'paymentMethod' => 'string',
-        'amount' => 'float',
-        'total' => 'float',
         'paid' => 'boolean',
+        'notes' => 'string',
         'user_created' => 'integer',
         'user_modified' => 'integer'
     ];
@@ -116,23 +112,22 @@ class Load extends Model
      */
     public static $rules = [
         'loadNumber' => 'required|string|max:55',
-        'loadType' => 'required|string',
         'shipper_id' => 'nullable',
         'driver_id' => 'nullable',
-        'trailerNumber' => 'required|string|max:55',
-        'timeIn' => 'required|string|max:10',
-        'pickFrom_id' => 'nullable',
-        'pickDate' => 'required',
-        'destination_id' => 'nullable',
         'truck_id' => 'nullable',
-        'timeOut' => 'required|string|max:255',
-        'dropDate' => 'required',
+        'trailerNumber' => 'nullable|string|max:55',
+        'pickFrom_id' => 'nullable',
+        'PF_timeIn' => 'nullable|string|max:255',
+        'PF_timeOut' => 'nullable|string|max:255',
+        'PF_pickDate' => 'nullable',
+        'destination_id' => 'nullable',
+        'D_timeIn' => 'nullable|string|max:255',
+        'D_timeOut' => 'nullable|string|max:255',
+        'D_dropDate' => 'nullable',
         'rate' => 'required|numeric',
         'miles' => 'required|numeric',
-        'paymentMethod' => 'required|string',
-        'amount' => 'required|numeric',
-        'total' => 'required|numeric',
         'paid' => 'required|boolean',
+        'notes' => 'nullable|string',
         'user_created' => 'nullable',
         'user_modified' => 'nullable',
         'created_at' => 'nullable',
@@ -203,30 +198,4 @@ class Load extends Model
     {
         return $this->hasMany(\App\Models\Penality::class, 'load_id');
     }
-
-
-    public function created_by(){
-        return $this->belongsTo(User::class,'user_created');
-    }
-
-    public function updated_by(){
-        return $this->belongsTo(User::class,'user_modified');
-    }
-
-    public static function boot()
-    {
-        parent::boot();
-
-        static::creating(function($entity)
-        {
-            $entity->user_created = Auth::user()->id ?? null;
-            $entity->user_modified = Auth::user()->id ?? null;
-        });
-
-        static::updating(function($entity)
-        {
-            $entity->user_modified = Auth::user()->id ?? null;
-        });
-    }
-
 }

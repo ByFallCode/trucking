@@ -60,22 +60,10 @@
         "inView": true
     },
     {
-        "name": "mark",
-        "dbType": "string,55",
-        "htmlType": "text",
-        "validations": "required|string|max:55|string|max:55",
-        "searchable": true,
-        "fillable": true,
-        "primary": false,
-        "inForm": true,
-        "inIndex": true,
-        "inView": true
-    },
-    {
-        "name": "truckNumber",
-        "dbType": "string,55",
-        "htmlType": "text",
-        "validations": "required|string|max:55|string|max:55",
+        "name": "truck_id",
+        "dbType": "bigInteger,false,true",
+        "htmlType": null,
+        "validations": "nullable|nullable",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -97,9 +85,9 @@
     },
     {
         "name": "notes",
-        "dbType": "text,65535",
+        "dbType": "text,65535:nullable",
         "htmlType": "textarea",
-        "validations": "required|string|string",
+        "validations": "nullable|string|nullable|string",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -169,10 +157,18 @@
     },
     {
         "type": "relation",
+        "relation": "mt1,Truck,truck_id"
+    },
+    {
+        "type": "relation",
         "relation": "1tm,Load,driver_id"
     },
     {
         "type": "relation",
         "relation": "1tm,Penality,driver_id"
+    },
+    {
+        "type": "relation",
+        "relation": "1tm,Stock,driver_id"
     }
 ]

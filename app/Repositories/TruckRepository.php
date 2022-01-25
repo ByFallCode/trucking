@@ -8,7 +8,7 @@ use App\Repositories\BaseRepository;
 /**
  * Class TruckRepository
  * @package App\Repositories
- * @version January 22, 2022, 11:32 pm UTC
+ * @version January 25, 2022, 10:12 pm UTC
 */
 
 class TruckRepository extends BaseRepository
@@ -21,6 +21,7 @@ class TruckRepository extends BaseRepository
         'truckName',
         'vinNumber',
         'licensePlate',
+        'miles',
         'user_created',
         'user_modified'
     ];

@@ -4,12 +4,6 @@
     <p>{{ $load->loadNumber }}</p>
 </div>
 
-<!-- Loadtype Field -->
-<div class="col-sm-12">
-    {!! Form::label('loadType', 'Loadtype:') !!}
-    <p>{{ $load->loadType }}</p>
-</div>
-
 <!-- Shipper Id Field -->
 <div class="col-sm-12">
     {!! Form::label('shipper_id', 'Shipper Id:') !!}
@@ -22,16 +16,16 @@
     <p>{{ $load->driver_id }}</p>
 </div>
 
+<!-- Truck Id Field -->
+<div class="col-sm-12">
+    {!! Form::label('truck_id', 'Truck Id:') !!}
+    <p>{{ $load->truck_id }}</p>
+</div>
+
 <!-- Trailernumber Field -->
 <div class="col-sm-12">
     {!! Form::label('trailerNumber', 'Trailernumber:') !!}
     <p>{{ $load->trailerNumber }}</p>
-</div>
-
-<!-- Timein Field -->
-<div class="col-sm-12">
-    {!! Form::label('timeIn', 'Timein:') !!}
-    <p>{{ $load->timeIn }}</p>
 </div>
 
 <!-- Pickfrom Id Field -->
@@ -40,10 +34,22 @@
     <p>{{ $load->pickFrom_id }}</p>
 </div>
 
-<!-- Pickdate Field -->
+<!-- Pf Timein Field -->
 <div class="col-sm-12">
-    {!! Form::label('pickDate', 'Pickdate:') !!}
-    <p>{{ $load->pickDate }}</p>
+    {!! Form::label('PF_timeIn', 'Pf Timein:') !!}
+    <p>{{ $load->PF_timeIn }}</p>
+</div>
+
+<!-- Pf Timeout Field -->
+<div class="col-sm-12">
+    {!! Form::label('PF_timeOut', 'Pf Timeout:') !!}
+    <p>{{ $load->PF_timeOut }}</p>
+</div>
+
+<!-- Pf Pickdate Field -->
+<div class="col-sm-12">
+    {!! Form::label('PF_pickDate', 'Pf Pickdate:') !!}
+    <p>{{ $load->PF_pickDate }}</p>
 </div>
 
 <!-- Destination Id Field -->
@@ -52,22 +58,22 @@
     <p>{{ $load->destination_id }}</p>
 </div>
 
-<!-- Truck Id Field -->
+<!-- D Timein Field -->
 <div class="col-sm-12">
-    {!! Form::label('truck_id', 'Truck Id:') !!}
-    <p>{{ $load->truck_id }}</p>
+    {!! Form::label('D_timeIn', 'D Timein:') !!}
+    <p>{{ $load->D_timeIn }}</p>
 </div>
 
-<!-- Timeout Field -->
+<!-- D Timeout Field -->
 <div class="col-sm-12">
-    {!! Form::label('timeOut', 'Timeout:') !!}
-    <p>{{ $load->timeOut }}</p>
+    {!! Form::label('D_timeOut', 'D Timeout:') !!}
+    <p>{{ $load->D_timeOut }}</p>
 </div>
 
-<!-- Dropdate Field -->
+<!-- D Dropdate Field -->
 <div class="col-sm-12">
-    {!! Form::label('dropDate', 'Dropdate:') !!}
-    <p>{{ $load->dropDate }}</p>
+    {!! Form::label('D_dropDate', 'D Dropdate:') !!}
+    <p>{{ $load->D_dropDate }}</p>
 </div>
 
 <!-- Rate Field -->
@@ -82,28 +88,16 @@
     <p>{{ $load->miles }}</p>
 </div>
 
-<!-- Paymentmethod Field -->
-<div class="col-sm-12">
-    {!! Form::label('paymentMethod', 'Paymentmethod:') !!}
-    <p>{{ $load->paymentMethod }}</p>
-</div>
-
-<!-- Amount Field -->
-<div class="col-sm-12">
-    {!! Form::label('amount', 'Amount:') !!}
-    <p>{{ $load->amount }}</p>
-</div>
-
-<!-- Total Field -->
-<div class="col-sm-12">
-    {!! Form::label('total', 'Total:') !!}
-    <p>{{ $load->total }}</p>
-</div>
-
 <!-- Paid Field -->
 <div class="col-sm-12">
     {!! Form::label('paid', 'Paid:') !!}
     <p>{{ $load->paid }}</p>
+</div>
+
+<!-- Notes Field -->
+<div class="col-sm-12">
+    {!! Form::label('notes', 'Notes:') !!}
+    <p>{{ $load->notes }}</p>
 </div>
 
 <!-- User Created Field -->

@@ -19,6 +19,7 @@ class CreateTrucksTable extends Migration
             $table->string("truckName", 55);
             $table->string("vinNumber", 55)->nullable();
             $table->string("licensePlate", 55)->nullable();
+            $table->float("miles");
             $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');
             $table->unsignedBigInteger('user_modified')->nullable()->references('id')->on('users');
             $table->timestamps();

@@ -22,16 +22,10 @@
     <p>{{ $driver->email }}</p>
 </div>
 
-<!-- Mark Field -->
+<!-- Truck Id Field -->
 <div class="col-sm-12">
-    {!! Form::label('mark', 'Mark:') !!}
-    <p>{{ $driver->mark }}</p>
-</div>
-
-<!-- Trucknumber Field -->
-<div class="col-sm-12">
-    {!! Form::label('truckNumber', 'Trucknumber:') !!}
-    <p>{{ $driver->truckNumber }}</p>
+    {!! Form::label('truck_id', 'Truck Id:') !!}
+    <p>{{ $driver->truck_id }}</p>
 </div>
 
 <!-- Fuelcard Field -->

@@ -15,17 +15,15 @@
 
         @include('adminlte-templates::common.errors')
 
-        @include('flash::message')
-
-
         <div class="card">
 
             {!! Form::open(['route' => 'loads.store']) !!}
 
             <div class="card-body">
 
-
+                <div class="row">
                     @include('loads.fields')
+                </div>
 
             </div>
 

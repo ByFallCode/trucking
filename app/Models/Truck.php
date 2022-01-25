@@ -5,17 +5,19 @@ namespace App\Models;
 use Eloquent as Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Support\Facades\Auth;
 
 /**
  * Class Truck
  * @package App\Models
- * @version January 22, 2022, 11:32 pm UTC
+ * @version January 25, 2022, 10:12 pm UTC
  *
+ * @property \Illuminate\Database\Eloquent\Collection $drivers
+ * @property \Illuminate\Database\Eloquent\Collection $loads
  * @property string $truckNumber
  * @property string $truckName
  * @property string $vinNumber
  * @property string $licensePlate
+ * @property number $miles
  * @property integer $user_created
  * @property integer $user_modified
  */
@@ -26,7 +28,7 @@ class Truck extends Model
     use HasFactory;
 
     public $table = 'trucks';
-
+    
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
@@ -40,6 +42,7 @@ class Truck extends Model
         'truckName',
         'vinNumber',
         'licensePlate',
+        'miles',
         'user_created',
         'user_modified'
     ];
@@ -55,6 +58,7 @@ class Truck extends Model
         'truckName' => 'string',
         'vinNumber' => 'string',
         'licensePlate' => 'string',
+        'miles' => 'float',
         'user_created' => 'integer',
         'user_modified' => 'integer'
     ];
@@ -67,8 +71,9 @@ class Truck extends Model
     public static $rules = [
         'truckNumber' => 'required|string|max:55',
         'truckName' => 'required|string|max:55',
-        'vinNumber' => 'required|string|max:55',
-        'licensePlate' => 'required|string|max:55',
+        'vinNumber' => 'nullable|string|max:55',
+        'licensePlate' => 'nullable|string|max:55',
+        'miles' => 'required|numeric',
         'user_created' => 'nullable',
         'user_modified' => 'nullable',
         'created_at' => 'nullable',
@@ -76,27 +81,19 @@ class Truck extends Model
         'deleted_at' => 'nullable'
     ];
 
-    public function created_by(){
-        return $this->belongsTo(User::class,'user_created');
-    }
-
-    public function updated_by(){
-        return $this->belongsTo(User::class,'user_modified');
-    }
-
-    public static function boot()
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     **/
+    public function drivers()
     {
-        parent::boot();
+        return $this->hasMany(\App\Models\Driver::class, 'truck_id');
+    }
 
-        static::creating(function($entity)
-        {
-            $entity->user_created = Auth::user()->id ?? null;
-            $entity->user_modified = Auth::user()->id ?? null;
-        });
-
-        static::updating(function($entity)
-        {
-            $entity->user_modified = Auth::user()->id ?? null;
-        });
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     **/
+    public function loads()
+    {
+        return $this->hasMany(\App\Models\Load::class, 'truck_id');
     }
 }

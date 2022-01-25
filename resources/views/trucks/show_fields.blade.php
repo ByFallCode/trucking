@@ -22,6 +22,12 @@
     <p>{{ $truck->licensePlate }}</p>
 </div>
 
+<!-- Miles Field -->
+<div class="col-sm-12">
+    {!! Form::label('miles', 'Miles:') !!}
+    <p>{{ $truck->miles }}</p>
+</div>
+
 <!-- User Created Field -->
 <div class="col-sm-12">
     {!! Form::label('user_created', 'User Created:') !!}

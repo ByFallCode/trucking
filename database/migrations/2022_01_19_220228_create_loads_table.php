@@ -18,8 +18,6 @@ class CreateLoadsTable extends Migration
 
             $table->string("loadNumber", 55);
 
-            $table->enum("loadType", ['entry', 'return']);
-
             $table->unsignedBigInteger('shipper_id')->nullable();
             $table->foreign('shipper_id')
                 ->references('id')
@@ -30,42 +28,44 @@ class CreateLoadsTable extends Migration
                 ->references('id')
                 ->on('drivers')->onDelete('cascade');
 
-            $table->string("trailerNumber", 55);
+            $table->unsignedBigInteger('truck_id')->nullable();
+            $table->foreign('truck_id')
+                ->references('id')
+                ->on('trucks')->onDelete('cascade');
 
-            $table->string("timeIn", 10);
+            $table->string("trailerNumber", 55)->nullable();
 
             $table->unsignedBigInteger('pickFrom_id')->nullable();
             $table->foreign('pickFrom_id')
                 ->references('id')
                 ->on('pick_froms')->onDelete('cascade');
 
-            $table->date("pickDate");
+            $table->string("PF_timeIn")->nullable();
+
+            $table->string("PF_timeOut")->nullable();
+
+            $table->date("PF_pickDate")->nullable();
+
 
             $table->unsignedBigInteger('destination_id')->nullable();
             $table->foreign('destination_id')
                 ->references('id')
                 ->on('destinations')->onDelete('cascade');
 
-            $table->unsignedBigInteger('truck_id')->nullable();
-            $table->foreign('truck_id')
-                ->references('id')
-                ->on('trucks')->onDelete('cascade');
+            $table->string("D_timeIn")->nullable();
 
-            $table->string("timeOut");
+            $table->string("D_timeOut")->nullable();
 
-            $table->date("dropDate");
+            $table->date("D_dropDate")->nullable();
+
 
             $table->float("rate");
 
             $table->float("miles");
 
-            $table->enum("paymentMethod", ['miles', 'load', 'percent']);
-
-            $table->float("amount");
-
-            $table->float("total");
-
             $table->boolean("paid")->default(false);
+
+            $table->text("notes")->nullable();
 
             $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');
             $table->unsignedBigInteger('user_modified')->nullable()->references('id')->on('users');

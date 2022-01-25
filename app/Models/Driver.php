@@ -5,21 +5,21 @@ namespace App\Models;
 use Eloquent as Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Support\Facades\Auth;
 
 /**
  * Class Driver
  * @package App\Models
- * @version January 21, 2022, 10:29 pm UTC
+ * @version January 25, 2022, 10:12 pm UTC
  *
+ * @property \App\Models\Truck $truck
  * @property \Illuminate\Database\Eloquent\Collection $loads
  * @property \Illuminate\Database\Eloquent\Collection $penalities
+ * @property \Illuminate\Database\Eloquent\Collection $stocks
  * @property string $firstName
  * @property string $lastName
  * @property string $telephone
  * @property string $email
- * @property string $mark
- * @property string $truckNumber
+ * @property integer $truck_id
  * @property string $fuelCard
  * @property string $notes
  * @property integer $user_created
@@ -32,7 +32,7 @@ class Driver extends Model
     use HasFactory;
 
     public $table = 'drivers';
-
+    
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
@@ -46,8 +46,7 @@ class Driver extends Model
         'lastName',
         'telephone',
         'email',
-        'mark',
-        'truckNumber',
+        'truck_id',
         'fuelCard',
         'notes',
         'user_created',
@@ -65,8 +64,7 @@ class Driver extends Model
         'lastName' => 'string',
         'telephone' => 'string',
         'email' => 'string',
-        'mark' => 'string',
-        'truckNumber' => 'string',
+        'truck_id' => 'integer',
         'fuelCard' => 'string',
         'notes' => 'string',
         'user_created' => 'integer',
@@ -83,16 +81,23 @@ class Driver extends Model
         'lastName' => 'required|string|max:55',
         'telephone' => 'required|string|max:55',
         'email' => 'required|string|max:55',
-        'mark' => 'required|string|max:55',
-        'truckNumber' => 'required|string|max:55',
+        'truck_id' => 'nullable',
         'fuelCard' => 'required|string|max:55',
-        'notes' => 'required|string',
+        'notes' => 'nullable|string',
         'user_created' => 'nullable',
         'user_modified' => 'nullable',
         'created_at' => 'nullable',
         'updated_at' => 'nullable',
         'deleted_at' => 'nullable'
     ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     **/
+    public function truck()
+    {
+        return $this->belongsTo(\App\Models\Truck::class, 'truck_id');
+    }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
@@ -110,28 +115,11 @@ class Driver extends Model
         return $this->hasMany(\App\Models\Penality::class, 'driver_id');
     }
 
-    public function created_by(){
-        return $this->belongsTo(User::class,'user_created');
-    }
-
-    public function updated_by(){
-        return $this->belongsTo(User::class,'user_modified');
-    }
-
-    public static function boot()
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     **/
+    public function stocks()
     {
-        parent::boot();
-
-        static::creating(function($entity)
-        {
-            $entity->user_created = Auth::user()->id ?? null;
-            $entity->user_modified = Auth::user()->id ?? null;
-        });
-
-        static::updating(function($entity)
-        {
-            $entity->user_modified = Auth::user()->id ?? null;
-        });
+        return $this->hasMany(\App\Models\Stock::class, 'driver_id');
     }
-
 }

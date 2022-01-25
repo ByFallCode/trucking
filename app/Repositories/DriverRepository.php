@@ -8,7 +8,7 @@ use App\Repositories\BaseRepository;
 /**
  * Class DriverRepository
  * @package App\Repositories
- * @version January 21, 2022, 10:29 pm UTC
+ * @version January 25, 2022, 10:12 pm UTC
 */
 
 class DriverRepository extends BaseRepository
@@ -21,8 +21,7 @@ class DriverRepository extends BaseRepository
         'lastName',
         'telephone',
         'email',
-        'mark',
-        'truckNumber',
+        'truck_id',
         'fuelCard',
         'notes',
         'user_created',

@@ -26,6 +26,7 @@ class TruckFactory extends Factory
         'truckName' => $this->faker->word,
         'vinNumber' => $this->faker->word,
         'licensePlate' => $this->faker->word,
+        'miles' => $this->faker->randomDigitNotNull,
         'user_created' => $this->faker->word,
         'user_modified' => $this->faker->word,
         'created_at' => $this->faker->date('Y-m-d H:i:s'),

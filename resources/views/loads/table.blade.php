@@ -1,43 +1,63 @@
-<div class="table-responsive px-4 py-4">
-    <table id="example1" class="table table-bordered table-striped text-center">
+<div class="table-responsive">
+    <table class="table" id="loads-table">
         <thead>
         <tr>
-            <th>Load Number</th>
-            <th>Load type</th>
-            <th>Shipper</th>
-            <th>Driver</th>
-            <th>Pick from</th>
-            <th>Destination</th>
-            <th>Miles</th>
-            <th>Amount</th>
-            <th>Paid</th>
-            <th>Action</th>
+            <th>Loadnumber</th>
+        <th>Shipper Id</th>
+        <th>Driver Id</th>
+        <th>Truck Id</th>
+        <th>Trailernumber</th>
+        <th>Pickfrom Id</th>
+        <th>Pf Timein</th>
+        <th>Pf Timeout</th>
+        <th>Pf Pickdate</th>
+        <th>Destination Id</th>
+        <th>D Timein</th>
+        <th>D Timeout</th>
+        <th>D Dropdate</th>
+        <th>Rate</th>
+        <th>Miles</th>
+        <th>Paid</th>
+        <th>Notes</th>
+        <th>User Created</th>
+        <th>User Modified</th>
+            <th colspan="3">Action</th>
         </tr>
         </thead>
         <tbody>
         @foreach($loads as $load)
             <tr>
                 <td>{{ $load->loadNumber }}</td>
-                <td>{{ $load->loadType }}</td>
-                <td>{{ $load->shipper != null ? $load->shipper->customerName : '---' }}</td>
-                <td>{{ $load->driver != null ? $load->driver->firstName : '---' }} {{ $load->driver  != null ? $load->driver->lastName : '---' }}</td>
-                <td>{{ $load->trailerNumber }}</td>
-                <td>{{ $load->pickFrom != null ? $load->pickFrom->name : '---' }}</td>
-                <td>{{ $load->destination != null ? $load->destination->name : '---' }}</td>
-                <td>{{ $load->amount }}</td>
-                <td>{{ $load->paid }}</td>
-                <td>
+            <td>{{ $load->shipper_id }}</td>
+            <td>{{ $load->driver_id }}</td>
+            <td>{{ $load->truck_id }}</td>
+            <td>{{ $load->trailerNumber }}</td>
+            <td>{{ $load->pickFrom_id }}</td>
+            <td>{{ $load->PF_timeIn }}</td>
+            <td>{{ $load->PF_timeOut }}</td>
+            <td>{{ $load->PF_pickDate }}</td>
+            <td>{{ $load->destination_id }}</td>
+            <td>{{ $load->D_timeIn }}</td>
+            <td>{{ $load->D_timeOut }}</td>
+            <td>{{ $load->D_dropDate }}</td>
+            <td>{{ $load->rate }}</td>
+            <td>{{ $load->miles }}</td>
+            <td>{{ $load->paid }}</td>
+            <td>{{ $load->notes }}</td>
+            <td>{{ $load->user_created }}</td>
+            <td>{{ $load->user_modified }}</td>
+                <td width="120">
                     {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>
                         <a href="{{ route('loads.show', [$load->id]) }}"
-                           class='btn btn-primary btn-sm mx-2'>
+                           class='btn btn-default btn-xs'>
                             <i class="far fa-eye"></i>
                         </a>
                         <a href="{{ route('loads.edit', [$load->id]) }}"
-                           class='btn btn-warning btn-sm mx-2'>
+                           class='btn btn-default btn-xs'>
                             <i class="far fa-edit"></i>
                         </a>
-                        {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger mx-2', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                        {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger btn-xs', 'onclick' => "return confirm('Are you sure?')"]) !!}
                     </div>
                     {!! Form::close() !!}
                 </td>

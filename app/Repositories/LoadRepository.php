@@ -8,7 +8,7 @@ use App\Repositories\BaseRepository;
 /**
  * Class LoadRepository
  * @package App\Repositories
- * @version January 23, 2022, 12:12 am UTC
+ * @version January 25, 2022, 10:10 pm UTC
 */
 
 class LoadRepository extends BaseRepository
@@ -18,23 +18,22 @@ class LoadRepository extends BaseRepository
      */
     protected $fieldSearchable = [
         'loadNumber',
-        'loadType',
         'shipper_id',
         'driver_id',
-        'trailerNumber',
-        'timeIn',
-        'pickFrom_id',
-        'pickDate',
-        'destination_id',
         'truck_id',
-        'timeOut',
-        'dropDate',
+        'trailerNumber',
+        'pickFrom_id',
+        'PF_timeIn',
+        'PF_timeOut',
+        'PF_pickDate',
+        'destination_id',
+        'D_timeIn',
+        'D_timeOut',
+        'D_dropDate',
         'rate',
         'miles',
-        'paymentMethod',
-        'amount',
-        'total',
         'paid',
+        'notes',
         'user_created',
         'user_modified'
     ];

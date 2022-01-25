@@ -45,11 +45,6 @@ class TruckController extends AppBaseController
         return view('trucks.create');
     }
 
-    public function createNewTruck()
-    {
-        return view('trucks.createTruck');
-    }
-
     /**
      * Store a newly created Truck in storage.
      *
@@ -66,17 +61,6 @@ class TruckController extends AppBaseController
         Flash::success('Truck saved successfully.');
 
         return redirect(route('trucks.index'));
-    }
-
-    public function saveNewTruck(CreateTruckRequest $request)
-    {
-        $input = $request->all();
-
-        $truck = $this->truckRepository->create($input);
-
-        Flash::success('Truck saved successfully.');
-
-        return redirect()->back();
     }
 
     /**

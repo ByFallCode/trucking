@@ -67,29 +67,31 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @foreach($loadReturns as $load)
-                                        <tr>
-                                            <td>{{ $load->loadNumber }}</td>
-                                            <td>{{ $load->loadType }}</td>
-                                            <td>{{ $load->shipper->customerName }}</td>
-                                            <td>{{ $load->driver->firstName }} {{ $load->driver->lastName }}</td>
-                                            <td>
-                                                {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
-                                                <div class='btn-group'>
-                                                    <a href="{{ route('loads.show', [$load->id]) }}"
-                                                       class='btn btn-primary btn-sm mx-2'>
-                                                        <i class="far fa-eye"></i>
-                                                    </a>
-                                                    <a href="{{ route('loads.edit', [$load->id]) }}"
-                                                       class='btn btn-warning btn-sm mx-2'>
-                                                        <i class="far fa-edit"></i>
-                                                    </a>
-                                                    {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger mx-2', 'onclick' => "return confirm('Are you sure?')"]) !!}
-                                                </div>
-                                                {!! Form::close() !!}
-                                            </td>
-                                        </tr>
-                                    @endforeach
+                                    @isset($loadReturns)
+                                        @foreach($loadReturns as $load)
+                                            <tr>
+                                                <td>{{ $load->loadNumber }}</td>
+                                                <td>{{ $load->loadType }}</td>
+                                                <td>{{ $load->shipper->customerName }}</td>
+                                                <td>{{ $load->driver->firstName }} {{ $load->driver->lastName }}</td>
+                                                <td>
+                                                    {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
+                                                    <div class='btn-group'>
+                                                        <a href="{{ route('loads.show', [$load->id]) }}"
+                                                           class='btn btn-primary btn-sm mx-2'>
+                                                            <i class="far fa-eye"></i>
+                                                        </a>
+                                                        <a href="{{ route('loads.edit', [$load->id]) }}"
+                                                           class='btn btn-warning btn-sm mx-2'>
+                                                            <i class="far fa-edit"></i>
+                                                        </a>
+                                                        {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger mx-2', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                                                    </div>
+                                                    {!! Form::close() !!}
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @endisset
                                     </tbody>
                                 </table>
                             </div>
@@ -123,6 +125,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
+                                    @isset($loadEntries)
                                     @foreach($loadEntries as $load)
                                         <tr>
                                             <td>{{ $load->loadNumber }}</td>
@@ -146,6 +149,7 @@
                                             </td>
                                         </tr>
                                     @endforeach
+                                    @endisset
                                     </tbody>
                                 </table>
                             </div>
@@ -179,6 +183,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
+                                    @isset($stockReturns)
                                     @foreach($stockReturns as $load)
                                         <tr>
                                             <td>{{ $load->loadNumber }}</td>
@@ -202,6 +207,7 @@
                                             </td>
                                         </tr>
                                     @endforeach
+                                    @endisset
                                     </tbody>
                                 </table>
                             </div>
@@ -235,6 +241,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
+                                    @isset($stockEntries)
                                     @foreach($stockEntries as $load)
                                         <tr>
                                             <td>{{ $load->loadNumber }}</td>
@@ -258,6 +265,7 @@
                                             </td>
                                         </tr>
                                     @endforeach
+                                    @endisset
                                     </tbody>
                                 </table>
                             </div>

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateDriverRequest;
 use App\Http\Requests\UpdateDriverRequest;
-use App\Models\Driver;
 use App\Repositories\DriverRepository;
 use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
@@ -62,17 +61,6 @@ class DriverController extends AppBaseController
         Flash::success('Driver saved successfully.');
 
         return redirect(route('drivers.index'));
-    }
-
-    public function saveNewDriver(CreateDriverRequest $request)
-    {
-        $input = $request->all();
-
-        $driver = $this->driverRepository->create($input);
-
-        Flash::success('Driver saved successfully.');
-
-        return redirect()->back();
     }
 
     /**
@@ -164,10 +152,5 @@ class DriverController extends AppBaseController
         Flash::success('Driver deleted successfully.');
 
         return redirect(route('drivers.index'));
-    }
-
-    public function createDriver()
-    {
-        return view('drivers.createDriver');
     }
 }
