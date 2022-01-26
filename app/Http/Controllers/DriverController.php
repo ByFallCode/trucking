@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateDriverRequest;
 use App\Http\Requests\UpdateDriverRequest;
+use App\Models\Truck;
 use App\Repositories\DriverRepository;
 use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
@@ -42,7 +43,16 @@ class DriverController extends AppBaseController
      */
     public function create()
     {
-        return view('drivers.create');
+        $trucks = Truck::pluck('truckName', 'id')->all();
+        $trucks = [null => '- Choose -'] + $trucks;
+        return view('drivers.create')->with(compact('trucks'));
+    }
+
+    public function createNewDriver()
+    {
+        $trucks = Truck::pluck('truckName', 'id')->all();
+        $trucks = [null => '- Choose -'] + $trucks;
+        return view('drivers.createNewDriver')->with(compact('trucks'));
     }
 
     /**
@@ -61,6 +71,17 @@ class DriverController extends AppBaseController
         Flash::success('Driver saved successfully.');
 
         return redirect(route('drivers.index'));
+    }
+
+    public function saveNewDriver(CreateDriverRequest $request)
+    {
+        $input = $request->all();
+
+        $driver = $this->driverRepository->create($input);
+
+        Flash::success('Driver saved successfully.');
+
+        return redirect()->back();
     }
 
     /**

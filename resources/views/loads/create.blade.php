@@ -14,6 +14,8 @@
     <div class="content px-3">
 
         @include('adminlte-templates::common.errors')
+        @include('flash::message')
+
 
         <div class="card">
 
@@ -21,9 +23,7 @@
 
             <div class="card-body">
 
-                <div class="row">
-                    @include('loads.fields')
-                </div>
+                @include('loads.fields')
 
             </div>
 

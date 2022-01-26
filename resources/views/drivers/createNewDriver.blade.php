@@ -1,9 +1,6 @@
 
 
 <div class="content px-3">
-
-    @include('adminlte-templates::common.errors')
-
     <div class="card">
         <div class="card-header bg-primary">
             Create new driver

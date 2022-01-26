@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ config('app.name') }}</title>
-    <link rel="shortcut icon" type="images/png" href="logo.jpeg"/>
+    <link rel="shortcut icon" type="images/png" href="{{url("/" . 'logo.jpeg')}}"/>
     <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
 
     <!-- Font Awesome -->
@@ -137,7 +137,7 @@
                 <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                     <!-- User image -->
                     <li class="user-header bg-primary">
-                        <img src="logo.jpeg"
+                        <img src="{{url("/" . 'logo.jpeg')}}"
                              class="img-circle elevation-2"
                              alt="User Image">
                         <p>

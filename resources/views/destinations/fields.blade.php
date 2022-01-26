@@ -1,5 +1,5 @@
 <!-- Name Field -->
-<div class="form-group col-sm-6">
+<div class="form-group col-sm-6 text-primary">
     {!! Form::label('name', 'Name:') !!}
     {!! Form::text('name', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55]) !!}
 </div>

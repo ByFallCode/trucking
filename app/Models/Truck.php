@@ -5,6 +5,7 @@ namespace App\Models;
 use Eloquent as Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class Truck
@@ -28,7 +29,7 @@ class Truck extends Model
     use HasFactory;
 
     public $table = 'trucks';
-    
+
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
@@ -95,5 +96,29 @@ class Truck extends Model
     public function loads()
     {
         return $this->hasMany(\App\Models\Load::class, 'truck_id');
+    }
+
+    public function created_by(){
+        return $this->belongsTo(User::class,'user_created');
+    }
+
+    public function updated_by(){
+        return $this->belongsTo(User::class,'user_modified');
+    }
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function($entity)
+        {
+            $entity->user_created = Auth::user()->id ?? null;
+            $entity->user_modified = Auth::user()->id ?? null;
+        });
+
+        static::updating(function($entity)
+        {
+            $entity->user_modified = Auth::user()->id ?? null;
+        });
     }
 }

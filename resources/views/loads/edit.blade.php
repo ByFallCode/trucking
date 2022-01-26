@@ -20,9 +20,7 @@
             {!! Form::model($load, ['route' => ['loads.update', $load->id], 'method' => 'patch']) !!}
 
             <div class="card-body">
-                <div class="row">
-                    @include('loads.fields')
-                </div>
+                @include('loads.fields')
             </div>
 
             <div class="card-footer">

@@ -42,7 +42,7 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::resource('loads', App\Http\Controllers\LoadController::class);
 
-    Route::get('createDriver', [DriverController::class, 'createDriver'])->name("createDriver");
+    Route::get('createNewDriver', [DriverController::class, 'createNewDriver'])->name("createNewDriver");
 
     Route::post('saveNewDriver', [DriverController::class, 'saveNewDriver'])->name("saveNewDriver");
 
@@ -66,15 +66,13 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
 
+    Route::resource('trucks', App\Http\Controllers\TruckController::class);
 
 });
 
 Auth::routes();
 
 Route::post('/getmsg',[AjaxController::class, 'index']);
-
-
-Route::resource('trucks', App\Http\Controllers\TruckController::class);
 
 
 Route::resource('stocks', App\Http\Controllers\StockController::class);

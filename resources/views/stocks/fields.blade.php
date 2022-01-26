@@ -43,7 +43,7 @@
         {!! Form::label('driver_id', 'Driver:') !!}
         <a class="btn btn-primary btn-sm float-right mb-2"
            href="#" data-toggle="modal" id="mediumButton1" data-target="#mediumModal1"
-           data-attr="{{ url('createDriver') }}" title="Create a driver">
+           data-attr="{{ url('createNewDriver') }}" title="Create a driver">
             New driver <i class="fa fa-plus-circle text-light"></i>
         </a>
     {!! Form::select('driver_id', $drivers, old('driver_id'), ['class' => 'form-control select2bs4']) !!}

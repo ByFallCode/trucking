@@ -27,12 +27,11 @@ class HomeController extends Controller
     public function index()
     {
         if(count(Load::all()) != 0) {
-            $loadEntries = Load::where('loadType', 'entry')->whereDate("pickDate", Carbon::now())->get();
-            $stockEntries = Stock::where('loadType', 'entry')->whereDate("pickDate", Carbon::now())->get();
-            $loadReturns = Load::where('loadType', 'return')->whereDate("pickDate", Carbon::now())->get();
-            $stockReturns = Stock::where('loadType', 'return')->whereDate("pickDate", Carbon::now())->get();
+            $todayLoads = Load::whereDate("PF_pickDate", Carbon::now())->get();
+            $paidLoads = Load::where('paid', 1)->get();
+            $unpaidLoads = Load::where('paid', 0)->get();
 
-            return view('home')->with(compact('loadEntries', 'loadReturns', 'stockEntries', 'stockReturns'));
+            return view('home')->with(compact('todayLoads', 'paidLoads', 'unpaidLoads'));
         }
 
         return view('home');
