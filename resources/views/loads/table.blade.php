@@ -3,7 +3,7 @@
     <thead>
         <tr>
             <th>Loadnumber</th>
-            <th>Shipper</th>
+            <th>Broker</th>
             <th>Driver</th>
             <th>Truck</th>
             <th>Trailernumber</th>

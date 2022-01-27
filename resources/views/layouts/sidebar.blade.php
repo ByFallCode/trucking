@@ -1,13 +1,13 @@
-<aside class="main-sidebar sidebar-dark-secondary elevation-4">
+<aside class="main-sidebar bg-success elevation-4">
     <a href="{{ url('/home') }}" class="brand-link">
         <img src="{{url("/" . 'logo.jpeg')}}""
              alt="{{ config('app.name') }} Logo"
              class="brand-image img-circle elevation-3">
         <span class="brand-text font-weight-light">{{ config('app.name') }}</span>
     </a>
-    <div class="sidebar">
+    <div class="sidebar text-light">
         <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+            <ul class="nav nav-tabs nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                 @include('layouts.menu')
             </ul>
         </nav>

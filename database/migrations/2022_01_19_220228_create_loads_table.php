@@ -16,7 +16,7 @@ class CreateLoadsTable extends Migration
         Schema::create('loads', function (Blueprint $table) {
             $table->id();
 
-            $table->string("loadNumber", 55);
+            $table->string("loadNumber", 55)->unique();
 
             $table->unsignedBigInteger('shipper_id')->nullable();
             $table->foreign('shipper_id')
@@ -66,6 +66,11 @@ class CreateLoadsTable extends Migration
             $table->boolean("paid")->default(false);
 
             $table->text("notes")->nullable();
+
+            $table->string('rateConfirmation')->nullable();
+            $table->string('buildOfLoading')->nullable();
+            $table->string('invoice')->nullable();
+
 
             $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');
             $table->unsignedBigInteger('user_modified')->nullable()->references('id')->on('users');
