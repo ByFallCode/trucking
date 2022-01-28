@@ -71,7 +71,11 @@
            data-attr="{{ url('createNewTruck') }}" title="Create a new truck">
             New truck <i class="fa fa-plus-circle text-light"></i>
         </a>
-    {!! Form::select('truck_id', $trucks, old('truck_id'), ['class' => 'form-control select2bs4']) !!}
+        <select name="truck_id" id="truck_id">
+            @foreach($trucks as $t)
+                <option value="{{$t->id}}">{{$t->truckName}}</option>
+             @endforeach
+        </select>
     <!-- medium modal -->
         <div class="modal fade" id="mediumModal5" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel"
              aria-hidden="true">
@@ -268,10 +272,7 @@
     <!-- Paid Field -->
     <div class="form-group col-sm-4 text-dark">
         {!! Form::label('paid', 'Paid') !!}
-        <select name="paid"  class="form-control">
-            <option value="0">NON</option>
-            <option value="1">OUI</option>
-        </select>
+        {!! Form::select('paid', $paid, old('paid'), ['class' => 'form-control select2bs4']) !!}
     </div>
 </div>
 
@@ -293,20 +294,20 @@
 
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('type_document_id', 'Rate confirmation') !!}
-        <input type="file" name="fichier" class="form-control">
+        {!! Form::label('rateConfirmation', 'Rate confirmation') !!}
+        <input type="file" name="rateConfirmation" class="form-control">
     </div>
 
     <!-- Miles Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('type_document_id', 'Build of loading') !!}
-        <input type="file" name="fichier" class="form-control">
+        {!! Form::label('buildOfLoading', 'Build of loading') !!}
+        <input type="file" name="buildOfLoading" class="form-control">
     </div>
 
     <!-- Paid Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('type_document_id', 'Invoice') !!}
-        <input type="file" name="fichier" class="form-control">
+        {!! Form::label('invoice', 'Invoice') !!}
+        <input type="file" name="invoice" class="form-control">
     </div>
 </div>
 
@@ -459,5 +460,24 @@
             }
         });
     }
+
+    $(document).ready(function(){
+
+        $("#driver_id").change(function() {
+            var driver = $(this).val();
+            $.ajax({
+                type:'GET',
+                url:'/getDriverById/'+driver,
+                success:function(data) {
+                    console.log(data['id'])
+                    console.log($("#truck_id option:eq(" +1+")").val());
+                    $("#truck_id option:eq(" +data['id']+")").prop('selected', true);
+                },
+                error:function (err) {
+                    console.log(err)
+                }
+            });
+        });
+    });
 </script>
 

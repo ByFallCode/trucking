@@ -60,8 +60,10 @@
                                     <thead>
                                     <tr>
                                         <th>Load Number</th>
-                                        <th>Shipper</th>
+                                        <th>Broker</th>
                                         <th>Driver</th>
+                                        <th>Pick from</th>
+                                        <th>Destination</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -70,8 +72,10 @@
                                         @foreach($todayLoads as $load)
                                             <tr>
                                                 <td>{{ $load->loadNumber }}</td>
-                                                <td>{{ $load->shipper->customerName }}</td>
-                                                <td>{{ $load->driver->firstName }} {{ $load->driver->lastName }}</td>
+                                                <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
+                                                <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
+                                                <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
+                                                <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                                 <td>
                                                     {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                                                     <div class='btn-group'>
@@ -116,8 +120,10 @@
                                     <thead>
                                     <tr>
                                         <th>Load Number</th>
-                                        <th>Shipper</th>
+                                        <th>Broker</th>
                                         <th>Driver</th>
+                                        <th>Pick from</th>
+                                        <th>Destination</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -126,8 +132,10 @@
                                     @foreach($paidLoads as $load)
                                         <tr>
                                             <td>{{ $load->loadNumber }}</td>
-                                            <td>{{ $load->shipper->customerName }}</td>
-                                            <td>{{ $load->driver->firstName }} {{ $load->driver->lastName }}</td>
+                                            <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
+                                            <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
+                                            <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
+                                            <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                             <td>
                                                 {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                                                 <div class='btn-group'>
@@ -172,8 +180,10 @@
                                     <thead>
                                     <tr>
                                         <th>Load Number</th>
-                                        <th>Shipper</th>
+                                        <th>Broker</th>
                                         <th>Driver</th>
+                                        <th>Pick from</th>
+                                        <th>Destination</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -182,8 +192,10 @@
                                     @foreach($unpaidLoads as $load)
                                         <tr>
                                             <td>{{ $load->loadNumber }}</td>
-                                            <td>{{ $load->shipper->customerName }}</td>
-                                            <td>{{ $load->driver->firstName }} {{ $load->driver->lastName }}</td>
+                                            <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
+                                            <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
+                                            <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
+                                            <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                             <td>
                                                 {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                                                 <div class='btn-group'>

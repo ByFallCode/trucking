@@ -10,10 +10,13 @@ use App\Models\Shipper;
 use App\Models\Truck;
 use App\Repositories\LoadRepository;
 use App\Http\Controllers\AppBaseController;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Flash;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Response;
+use function Symfony\Component\String\toString;
 
 class LoadController extends AppBaseController
 {
@@ -50,6 +53,8 @@ class LoadController extends AppBaseController
         $loadType = ['entry' => 'entry', 'return' => 'return'];
         $loadType = [null => '- Choose -'] + $loadType;
 
+        $paid = ['0' => 'No', '1' => 'Yes'];
+
         $paymentMethod = ['miles' => 'miles', 'load' => 'load', 'percent' => 'percent'];
         $paymentMethod = [null => '- Choose -'] + $paymentMethod;
 
@@ -59,8 +64,7 @@ class LoadController extends AppBaseController
         $pickFroms = PickFrom::pluck('name', 'id')->all();
         $pickFroms = [null => '- Choose -'] + $pickFroms;
 
-        $trucks = Truck::pluck('truckName', 'id')->all();
-        $trucks = [null => '- Choose -'] + $trucks;
+        $trucks = Truck::all();
 
         $destinations = Destination::pluck('name', 'id')->all();
         $destinations = [null => '- Choose -'] + $destinations;
@@ -70,7 +74,7 @@ class LoadController extends AppBaseController
         $drivers = [null => '- Choose -'] + $drivers;
 
 
-        return view('loads.create')->with(compact('loadType', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));
+        return view('loads.create')->with(compact('loadType', 'paid', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));
     }
 
     /**
@@ -84,7 +88,39 @@ class LoadController extends AppBaseController
     {
         $input = $request->all();
 
+        //dd($request);
+
         $load = $this->loadRepository->create($input);
+
+        if ($request->file('rateConfirmation')) {
+            $rateConfirmation = $request->file('rateConfirmation');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $rateConfirmation->getClientOriginalName(). "-" . $current;
+            $rateConfirmation->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $load->rateConfirmation = $path;
+            $load->save();
+        }
+
+        if ($request->file('buildOfLoading')) {
+            $buildOfLoading = $request->file('buildOfLoading');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $buildOfLoading->getClientOriginalName(). "-" . $current;
+            $buildOfLoading->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $load->buildOfLoading = $path;
+            $load->save();
+        }
+
+        if ($request->file('invoice')) {
+            $invoice = $request->file('invoice');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $invoice->getClientOriginalName(). "-" . $current;
+            $invoice->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $load->invoice = $path;
+            $load->save();
+        }
 
         Flash::success('Load saved successfully.');
 
@@ -139,6 +175,8 @@ class LoadController extends AppBaseController
         $pickFroms = PickFrom::pluck('name', 'id')->all();
         $pickFroms = [null => '- Choose -'] + $pickFroms;
 
+        $paid = ['0' => 'No', '1' => 'Yes'];
+
         $trucks = Truck::pluck('truckName', 'id')->all();
         $trucks = [null => '- Choose -'] + $trucks;
 
@@ -150,7 +188,7 @@ class LoadController extends AppBaseController
         $drivers = [null => '- Choose -'] + $drivers;
 
 
-        return view('loads.edit')->with('load', $load)->with(compact('loadType', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));;
+        return view('loads.edit')->with('load', $load)->with(compact('loadType', 'paid', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));;
     }
 
     /**
@@ -172,6 +210,37 @@ class LoadController extends AppBaseController
         }
 
         $load = $this->loadRepository->update($request->all(), $id);
+
+        if ($request->file('rateConfirmation')) {
+            $rateConfirmation = $request->file('rateConfirmation');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $rateConfirmation->getClientOriginalName(). "-" . $current;
+            $rateConfirmation->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $load->rateConfirmation = $path;
+            $load->save();
+        }
+
+        if ($request->file('buildOfLoading')) {
+            $buildOfLoading = $request->file('buildOfLoading');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $buildOfLoading->getClientOriginalName(). "-" . $current;
+            $buildOfLoading->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $load->buildOfLoading = $path;
+            $load->save();
+        }
+
+        if ($request->file('invoice')) {
+            $invoice = $request->file('invoice');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $invoice->getClientOriginalName(). "-" . $current;
+            $invoice->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $load->invoice = $path;
+            $load->save();
+        }
+
 
         Flash::success('Load updated successfully.');
 

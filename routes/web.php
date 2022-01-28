@@ -44,6 +44,8 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('createNewDriver', [DriverController::class, 'createNewDriver'])->name("createNewDriver");
 
+    Route::get('getDriverById/{id}', [DriverController::class, 'getDriverById'])->name("getDriverById");
+
     Route::post('saveNewDriver', [DriverController::class, 'saveNewDriver'])->name("saveNewDriver");
 
     Route::get('createShipper', [ShipperController::class, 'createShipper'])->name("createShipper");

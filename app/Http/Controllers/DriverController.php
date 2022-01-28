@@ -104,6 +104,19 @@ class DriverController extends AppBaseController
         return view('drivers.show')->with('driver', $driver);
     }
 
+    public function getDriverById($id)
+    {
+        $driver = $this->driverRepository->find($id);
+
+        if (empty($driver)) {
+            Flash::error('Driver not found');
+
+            return redirect(route('drivers.index'));
+        }
+
+        return response()->json($driver, 200);
+    }
+
     /**
      * Show the form for editing the specified Driver.
      *

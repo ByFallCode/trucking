@@ -2,32 +2,28 @@
     <table id="example1" class="table table-bordered table-striped text-center">
     <thead>
         <tr>
+            <th>Paid</th>
             <th>Loadnumber</th>
             <th>Broker</th>
             <th>Driver</th>
-            <th>Truck</th>
-            <th>Trailernumber</th>
             <th>Pickfrom</th>
             <th>Destination</th>
             <th>Rate</th>
             <th>Miles</th>
-            <th>Paid</th>
             <th>Action</th>
         </tr>
         </thead>
         <tbody>
         @foreach($loads as $load)
             <tr>
+                <td class="{{ $load->paid == 1 ? 'bg-success' : 'bg-danger'}}">{{ $load->paid == 1 ? 'PAID' : 'NOT PAID'}}</td>
                 <td>{{ $load->loadNumber }}</td>
                 <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
                 <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
-                <td>{{ $load->truck_id != null ? $load->truck->truckName : '---'  }}</td>
-                <td>{{ $load->trailerNumber }}</td>
                 <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                 <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                 <td>{{ $load->rate }}</td>
                 <td>{{ $load->miles }}</td>
-                <td class="{{ $load->paid == 1 ? 'bg-success' : 'bg-danger'}}">{{ $load->paid == 1 ? 'PAID' : 'NOT PAID'}}</td>
                 <td>
                     {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>

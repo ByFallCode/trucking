@@ -74,6 +74,9 @@ class Load extends Model
         'miles',
         'paid',
         'notes',
+        'rateConfirmation',
+        'buildOfLoading',
+        'invoice',
         'user_created',
         'user_modified'
     ];
@@ -133,8 +136,11 @@ class Load extends Model
         'user_modified' => 'nullable',
         'created_at' => 'nullable',
         'updated_at' => 'nullable',
-        'deleted_at' => 'nullable'
+        'rateConfirmation' => 'nullable',
+        'buildOfLoading' => 'nullable',
+        'invoice' => 'nullable',
     ];
+
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo

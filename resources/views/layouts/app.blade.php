@@ -100,7 +100,7 @@
         <span class="font-weight-bold">Kaddu Modou Modou Trucking</span>
     </div>
     <!-- Default to the left -->
-    <strong>Design and developped by <a href="https://byfallcode.com" target="_blank" class="text-primary text-bold">ByFall Code. </a></strong>Copyright K2MTV 2022, All rights reserved.
+    <strong>Design and developped by <a href="https://byfallcode.com" target="_blank" class="text-dark text-bold">ByFall Code. </a></strong>Copyright K2MTV 2022, All rights reserved.
 
 </footer>
 

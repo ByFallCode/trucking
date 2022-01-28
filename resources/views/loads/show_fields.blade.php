@@ -1,114 +1,145 @@
-<!-- Loadnumber Field -->
-<div class="col-sm-12">
-    {!! Form::label('loadNumber', 'Loadnumber:') !!}
-    <p>{{ $load->loadNumber }}</p>
+<div class="card-body">
+    <div class="row">
+        <div class="col-12 col-md-12 col-lg-12 order-2 order-md-1">
+            <div class="row">
+                <div class="col-12 col-sm-2">
+                    <div class="info-box bg-light">
+                        <div class="info-box-content">
+                            <span class="info-box-text text-center text-muted">Loadnumber</span>
+                            <span class="info-box-number text-center text-muted mb-0">{{ $load->loadNumber }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-2">
+                    <div class="info-box bg-light">
+                        <div class="info-box-content">
+                            <span class="info-box-text text-center text-muted">Broker</span>
+                            <span class="info-box-number text-center text-muted mb-0">{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-2">
+                    <div class="info-box bg-light">
+                        <div class="info-box-content">
+                            <span class="info-box-text text-center text-muted">Driver</span>
+                            <span class="info-box-number text-center text-muted mb-0">{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-2">
+                    <div class="info-box bg-light">
+                        <div class="info-box-content">
+                            <span class="info-box-text text-center text-muted">Destination</span>
+                            <span class="info-box-number text-center text-muted mb-0">{{ $load->destination_id != null ? $load->destination->name : '---'  }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-2">
+                    <div class="info-box bg-light">
+                        <div class="info-box-content">
+                            <span class="info-box-text text-center text-muted">Pick From</span>
+                            <span class="info-box-number text-center text-muted mb-0">{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-2">
+                    <div class="info-box bg-light">
+                        <div class="info-box-content">
+                            <span class="info-box-text text-center text-muted">Rate</span>
+                            <span class="info-box-number text-center text-muted mb-0">{{ $load->rate }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row border-top py-3">
+                <div class="col-6 border p-3">
+                    <h5 class="text-dark">Pick from</h5>
+                    <ul class="list-group list-group-unbordered mb-3">
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold">Pick Date</b> <span class="float-right text-primary">{{ $load->PF_pickDate }}</span>
+                        </li>
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold">Time In</b> <span class="float-right text-primary">{{ $load->PF_timeIn }}</span>
+                        </li>
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold">Time out</b> <span class="float-right text-primary">{{ $load->PF_timeOut }}</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-6 border p-3">
+                    <h5 class="text-dark">Destination</h5>
+                    <ul class="list-group list-group-unbordered mb-3">
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold">Drop date</b> <span class="float-right text-primary">{{ $load->D_dropDate }}</span>
+                        </li>
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold">Time In</b> <span class="float-right text-primary">{{ $load->D_timeIn }}</span>
+                        </li>
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold" >Time out</b> <span class="float-right text-primary">{{ $load->D_timeOut }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row py-1">
+                <div class="col-6 border p-3">
+                    <ul class="list-group list-group-unbordered mb-3">
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold">Mile</b> <span class="float-right text-primary">{{ $load->miles }}</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-6 border p-3">
+                    <ul class="list-group list-group-unbordered mb-3">
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold">Trailer number</b> <span class="float-right text-primary">{{ $load->trailerNumber }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+<div class="row invoice-info border order-2 order-md-1">
+    <div class="col-sm-2 invoice-col border-right text-dark text-bold">
+        Rate confirmation
+        <address>
+            @if($load->rateConfirmation != null)
+                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->rateConfirmation) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+            @else
+                <span class="text-danger">Not inserted</span>
+            @endif
+        </address>
+    </div>
+    <!-- /.col -->
+    <div class="col-sm-2 invoice-col border-right text-dark text-bold">
+        Build of loading
+        <address>
+            @if($load->buildOfLoading != null)
+                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->buildOfLoading) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+            @else
+                <span class="text-danger">Not inserted</span>
+            @endif
+        </address>
+    </div>
+    <!-- /.col -->
+    <div class="col-sm-2 invoice-col border-right text-dark text-bold">
+        Invoice :
+        <address>
+            @if($load->invoice != null)
+                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->invoice) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+            @else
+                <span class="text-danger">Not inserted</span>
+            @endif
+        </address>
 
-<!-- Shipper Id Field -->
-<div class="col-sm-12">
-    {!! Form::label('shipper_id', 'Shipper Id:') !!}
-    <p>{{ $load->shipper_id }}</p>
+    </div>
+    <!-- /.col -->
+    <div class="col-sm-6 invoice-col  text-dark text-bold">
+        <b>Notes : </b><br>
+        <!-- /.col -->
+        <textarea name="" id="" cols="30" rows="1" class="form-control">
+            {{ $load->notes }}
+        </textarea>
+    </div>
 </div>
-
-<!-- Driver Id Field -->
-<div class="col-sm-12">
-    {!! Form::label('driver_id', 'Driver Id:') !!}
-    <p>{{ $load->driver_id }}</p>
-</div>
-
-<!-- Truck Id Field -->
-<div class="col-sm-12">
-    {!! Form::label('truck_id', 'Truck Id:') !!}
-    <p>{{ $load->truck_id }}</p>
-</div>
-
-<!-- Trailernumber Field -->
-<div class="col-sm-12">
-    {!! Form::label('trailerNumber', 'Trailernumber:') !!}
-    <p>{{ $load->trailerNumber }}</p>
-</div>
-
-<!-- Pickfrom Id Field -->
-<div class="col-sm-12">
-    {!! Form::label('pickFrom_id', 'Pickfrom Id:') !!}
-    <p>{{ $load->pickFrom_id }}</p>
-</div>
-
-<!-- Pf Timein Field -->
-<div class="col-sm-12">
-    {!! Form::label('PF_timeIn', 'Pf Timein:') !!}
-    <p>{{ $load->PF_timeIn }}</p>
-</div>
-
-<!-- Pf Timeout Field -->
-<div class="col-sm-12">
-    {!! Form::label('PF_timeOut', 'Pf Timeout:') !!}
-    <p>{{ $load->PF_timeOut }}</p>
-</div>
-
-<!-- Pf Pickdate Field -->
-<div class="col-sm-12">
-    {!! Form::label('PF_pickDate', 'Pf Pickdate:') !!}
-    <p>{{ $load->PF_pickDate }}</p>
-</div>
-
-<!-- Destination Id Field -->
-<div class="col-sm-12">
-    {!! Form::label('destination_id', 'Destination Id:') !!}
-    <p>{{ $load->destination_id }}</p>
-</div>
-
-<!-- D Timein Field -->
-<div class="col-sm-12">
-    {!! Form::label('D_timeIn', 'D Timein:') !!}
-    <p>{{ $load->D_timeIn }}</p>
-</div>
-
-<!-- D Timeout Field -->
-<div class="col-sm-12">
-    {!! Form::label('D_timeOut', 'D Timeout:') !!}
-    <p>{{ $load->D_timeOut }}</p>
-</div>
-
-<!-- D Dropdate Field -->
-<div class="col-sm-12">
-    {!! Form::label('D_dropDate', 'D Dropdate:') !!}
-    <p>{{ $load->D_dropDate }}</p>
-</div>
-
-<!-- Rate Field -->
-<div class="col-sm-12">
-    {!! Form::label('rate', 'Rate:') !!}
-    <p>{{ $load->rate }}</p>
-</div>
-
-<!-- Miles Field -->
-<div class="col-sm-12">
-    {!! Form::label('miles', 'Miles:') !!}
-    <p>{{ $load->miles }}</p>
-</div>
-
-<!-- Paid Field -->
-<div class="col-sm-12">
-    {!! Form::label('paid', 'Paid:') !!}
-    <p>{{ $load->paid }}</p>
-</div>
-
-<!-- Notes Field -->
-<div class="col-sm-12">
-    {!! Form::label('notes', 'Notes:') !!}
-    <p>{{ $load->notes }}</p>
-</div>
-
-<!-- User Created Field -->
-<div class="col-sm-12">
-    {!! Form::label('user_created', 'User Created:') !!}
-    <p>{{ $load->user_created }}</p>
-</div>
-
-<!-- User Modified Field -->
-<div class="col-sm-12">
-    {!! Form::label('user_modified', 'User Modified:') !!}
-    <p>{{ $load->user_modified }}</p>
-</div>
-
