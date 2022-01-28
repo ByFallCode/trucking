@@ -1,13 +1,13 @@
 <div class="row mb-4 border p-3  bg-success">
     <!-- Loadnumber Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('loadNumber', 'Loadnumber:') !!}
+        {!! Form::label('loadNumber', 'Loadnumber:', ['class' => 'text-light']) !!}
         {!! Form::text('loadNumber', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55]) !!}
     </div>
 
     <!-- Shipper Id Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('shipper_id', 'Broker:') !!}
+        {!! Form::label('shipper_id', 'Broker:', ['class' => 'text-light']) !!}
         <a class="btn btn-primary text-dark btn-sm float-right mb-2"
            href="#" data-toggle="modal" id="mediumButton2" data-target="#mediumModal2"
            data-attr="{{ url('createShipper') }}" title="Create a shipper">
@@ -36,7 +36,7 @@
 
     <!-- Driver Id Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('driver_id', 'Driver:') !!}
+        {!! Form::label('driver_id', 'Driver:', ['class' => 'text-light']) !!}
         <a class="btn btn-primary text-dark btn-sm float-right mb-2"
            href="#" data-toggle="modal" id="mediumButton1" data-target="#mediumModal1"
            data-attr="{{ url('createNewDriver') }}" title="Create a driver">
@@ -65,7 +65,7 @@
 
     <!-- Pickfrom Id Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('truck_id', 'Truck:') !!}
+        {!! Form::label('truck_id', 'Truck:', ['class' => 'text-light']) !!}
         <a class="btn btn-primary text-dark btn-sm float-right"
            href="#" data-toggle="modal" id="mediumButton5" data-target="#mediumModal5"
            data-attr="{{ url('createNewTruck') }}" title="Create a new truck">
@@ -74,7 +74,7 @@
         <select name="truck_id" id="truck_id" class="form-control">
             <option>-- Choose --</option>
             @foreach($trucks as $t)
-                <option value="{{$t->id}}">{{$t->truckName}}</option>
+                <option {{ old('truck_id') == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->truckName}}</option>
              @endforeach
         </select>
     <!-- medium modal -->
@@ -101,7 +101,7 @@
 
     <!-- Pickfrom Id Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('pickFrom_id', 'Pickfrom:') !!}
+        {!! Form::label('pickFrom_id', 'Pickfrom:', ['class' => 'text-light']) !!}
         <a class="btn btn-primary text-dark btn-sm float-right mb-2"
            href="#" data-toggle="modal" id="mediumButton4" data-target="#mediumModal4"
            data-attr="{{ url('createPickFrom') }}" title="Create a pick from">
@@ -128,7 +128,7 @@
 
     <!-- Pf Pickdate Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('PF_pickDate', 'Pf Pickdate:') !!}
+        {!! Form::label('PF_pickDate', 'Pf Pickdate:', ['class' => 'text-light']) !!}
         {!! Form::text('PF_pickDate', null, ['class' => 'form-control','id'=>'PF_pickDate']) !!}
     </div>
 
@@ -145,7 +145,7 @@
 
 <!-- Pf Timein Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('PF_timeIn', 'Pf Timein:') !!}
+        {!! Form::label('PF_timeIn', 'Pf Timein:', ['class' => 'text-light']) !!}
         {!! Form::text('PF_timeIn', null, ['class' => 'form-control','maxlength' => 255,'maxlength' => 255]) !!}
     </div>
 
@@ -162,7 +162,7 @@
 
 <!-- Pf Timeout Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('PF_timeOut', 'Pf Timeout:') !!}
+        {!! Form::label('PF_timeOut', 'Pf Timeout:', ['class' => 'text-light']) !!}
         {!! Form::text('PF_timeOut', null, ['class' => 'form-control','maxlength' => 255,'maxlength' => 255]) !!}
     </div>
 
@@ -182,7 +182,7 @@
 
     <!-- Destination Id Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('destination_id', 'Destination:') !!}
+        {!! Form::label('destination_id', 'Destination:', ['class' => 'text-light']) !!}
         <a class="btn btn-primary text-dark btn-sm float-right mb-2"
            href="#" data-toggle="modal" id="mediumButton3" data-target="#mediumModal3"
            data-attr="{{ url('createNewDestination') }}" title="Create a destination">
@@ -210,7 +210,7 @@
 
     <!-- D Dropdate Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('D_dropDate', 'D Dropdate:') !!}
+        {!! Form::label('D_dropDate', 'D Dropdate:', ['class' => 'text-light']) !!}
         {!! Form::text('D_dropDate', null, ['class' => 'form-control','id'=>'D_dropDate']) !!}
     </div>
 
@@ -226,7 +226,7 @@
 
     <!-- D Timein Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('D_timeIn', 'D Timein:') !!}
+        {!! Form::label('D_timeIn', 'D Timein:', ['class' => 'text-light']) !!}
         {!! Form::text('D_timeIn', null, ['class' => 'form-control','maxlength' => 255,'maxlength' => 255]) !!}
     </div>
     @push('page_scripts')
@@ -241,7 +241,7 @@
 
     <!-- D Timeout Field -->
     <div class="form-group col-sm-3 text-dark">
-        {!! Form::label('D_timeOut', 'D Timeout:') !!}
+        {!! Form::label('D_timeOut', 'D Timeout:', ['class' => 'text-light']) !!}
         {!! Form::text('D_timeOut', null, ['class' => 'form-control','maxlength' => 255,'maxlength' => 255]) !!}
     </div>
     @push('page_scripts')
@@ -260,19 +260,19 @@
 
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('rate', 'Rate:') !!}
+        {!! Form::label('rate', 'Rate:', ['class' => 'text-light']) !!}
         {!! Form::number('rate', null, ['class' => 'form-control']) !!}
     </div>
 
     <!-- Miles Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('miles', 'Miles:') !!}
+        {!! Form::label('miles', 'Miles:', ['class' => 'text-light']) !!}
         {!! Form::number('miles', null, ['class' => 'form-control']) !!}
     </div>
 
     <!-- Paid Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('paid', 'Paid') !!}
+        {!! Form::label('paid', 'Paid', ['class' => 'text-light']) !!}
         {!! Form::select('paid', $paid, old('paid'), ['class' => 'form-control select2bs4']) !!}
     </div>
 </div>
@@ -280,13 +280,13 @@
 <div class="row border mt-4 p-3  bg-success">
     <!-- Trailernumber Field -->
     <div class="form-group col-sm-6 text-dark">
-        {!! Form::label('trailerNumber', 'Trailernumber:') !!}
+        {!! Form::label('trailerNumber', 'Trailernumber:', ['class' => 'text-light']) !!}
         {!! Form::text('trailerNumber', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55]) !!}
     </div>
 
     <!-- Notes Field -->
     <div class="form-group col-sm-6 col-lg-6 text-dark">
-        {!! Form::label('notes', 'Notes:') !!}
+        {!! Form::label('notes', 'Notes:', ['class' => 'text-light']) !!}
         {!! Form::textarea('notes', null, ['class' => 'form-control', 'rows' =>1]) !!}
     </div>
 </div>
@@ -295,19 +295,19 @@
 
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('rateConfirmation', 'Rate confirmation') !!}
+        {!! Form::label('rateConfirmation', 'Rate confirmation', ['class' => 'text-light']) !!}
         <input type="file" name="rateConfirmation" class="form-control">
     </div>
 
     <!-- Miles Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('buildOfLoading', 'Build of loading') !!}
+        {!! Form::label('buildOfLoading', 'Build of loading', ['class' => 'text-light']) !!}
         <input type="file" name="buildOfLoading" class="form-control">
     </div>
 
     <!-- Paid Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('invoice', 'Invoice') !!}
+        {!! Form::label('invoice', 'Invoice', ['class' => 'text-light']) !!}
         <input type="file" name="invoice" class="form-control">
     </div>
 </div>
