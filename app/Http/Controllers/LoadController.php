@@ -177,8 +177,7 @@ class LoadController extends AppBaseController
 
         $paid = ['0' => 'No', '1' => 'Yes'];
 
-        $trucks = Truck::pluck('truckName', 'id')->all();
-        $trucks = [null => '- Choose -'] + $trucks;
+        $trucks = Truck::orderBy('miles', 'desc')->get();
 
         $destinations = Destination::pluck('name', 'id')->all();
         $destinations = [null => '- Choose -'] + $destinations;

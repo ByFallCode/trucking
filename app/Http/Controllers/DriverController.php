@@ -127,6 +127,8 @@ class DriverController extends AppBaseController
     public function edit($id)
     {
         $driver = $this->driverRepository->find($id);
+        $trucks = Truck::pluck('truckName', 'id')->all();
+        $trucks = [null => '- Choose -'] + $trucks;
 
         if (empty($driver)) {
             Flash::error('Driver not found');
@@ -134,7 +136,7 @@ class DriverController extends AppBaseController
             return redirect(route('drivers.index'));
         }
 
-        return view('drivers.edit')->with('driver', $driver);
+        return view('drivers.edit')->with('driver', $driver)->with(compact('trucks'));
     }
 
     /**
