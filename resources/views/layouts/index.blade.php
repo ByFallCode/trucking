@@ -64,6 +64,7 @@
                                         <th>Driver</th>
                                         <th>Pick from</th>
                                         <th>Destination</th>
+                                        <th>Rate</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -76,6 +77,7 @@
                                                 <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                                 <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                                 <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
+                                                <td>{{ $load->rate }}</td>
                                                 <td>
                                                     {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                                                     <div class='btn-group'>
@@ -124,6 +126,7 @@
                                         <th>Driver</th>
                                         <th>Pick from</th>
                                         <th>Destination</th>
+                                        <th>Rate</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -136,6 +139,7 @@
                                             <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                             <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                             <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
+                                            <td>{{ $load->rate }}</td>
                                             <td>
                                                 {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                                                 <div class='btn-group'>
@@ -184,6 +188,7 @@
                                         <th>Driver</th>
                                         <th>Pick from</th>
                                         <th>Destination</th>
+                                        <th>Rate</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -196,6 +201,7 @@
                                             <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                             <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                             <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
+                                            <td>{{ $load->rate }}</td>
                                             <td>
                                                 {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                                                 <div class='btn-group'>

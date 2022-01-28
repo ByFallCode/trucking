@@ -1,4 +1,4 @@
-<div class="row mb-4 border p-3 bg-primary">
+<div class="row mb-4 border p-3  bg-success">
     <!-- Loadnumber Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('loadNumber', 'Loadnumber:') !!}
@@ -97,7 +97,7 @@
 
 </div>
 
-<div class="row mb-4 border p-3 bg-primary">
+<div class="row mb-4 border p-3  bg-success">
 
     <!-- Pickfrom Id Field -->
     <div class="form-group col-sm-3 text-dark">
@@ -178,7 +178,7 @@
 
 </div>
 
-<div class="row mb-4 border p-3 bg-primary">
+<div class="row mb-4 border p-3  bg-success">
 
     <!-- Destination Id Field -->
     <div class="form-group col-sm-3 text-dark">
@@ -256,7 +256,7 @@
 
 </div>
 
-<div class="row border p-3 bg-primary">
+<div class="row border p-3  bg-success">
 
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">
@@ -277,7 +277,7 @@
     </div>
 </div>
 
-<div class="row border mt-4 p-3 bg-primary">
+<div class="row border mt-4 p-3  bg-success">
     <!-- Trailernumber Field -->
     <div class="form-group col-sm-6 text-dark">
         {!! Form::label('trailerNumber', 'Trailernumber:') !!}
@@ -291,7 +291,7 @@
     </div>
 </div>
 
-<div class="row border p-3 mt-3 bg-primary">
+<div class="row border p-3 mt-3  bg-success">
 
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">
