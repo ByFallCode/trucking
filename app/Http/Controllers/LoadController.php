@@ -64,7 +64,7 @@ class LoadController extends AppBaseController
         $pickFroms = PickFrom::pluck('name', 'id')->all();
         $pickFroms = [null => '- Choose -'] + $pickFroms;
 
-        $trucks = Truck::all();
+        $trucks = Truck::orderBy('miles', 'desc')->get();
 
         $destinations = Destination::pluck('name', 'id')->all();
         $destinations = [null => '- Choose -'] + $destinations;

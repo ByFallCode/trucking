@@ -66,12 +66,13 @@
     <!-- Pickfrom Id Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('truck_id', 'Truck:') !!}
-        <a class="btn btn-primary text-dark btn-sm float-right mb-2"
+        <a class="btn btn-primary text-dark btn-sm float-right"
            href="#" data-toggle="modal" id="mediumButton5" data-target="#mediumModal5"
            data-attr="{{ url('createNewTruck') }}" title="Create a new truck">
             New truck <i class="fa fa-plus-circle text-light"></i>
         </a>
-        <select name="truck_id" id="truck_id">
+        <select name="truck_id" id="truck_id" class="form-control">
+            <option>-- Choose --</option>
             @foreach($trucks as $t)
                 <option value="{{$t->id}}">{{$t->truckName}}</option>
              @endforeach
@@ -469,9 +470,11 @@
                 type:'GET',
                 url:'/getDriverById/'+driver,
                 success:function(data) {
-                    console.log(data['id'])
-                    console.log($("#truck_id option:eq(" +1+")").val());
-                    $("#truck_id option:eq(" +data['id']+")").prop('selected', true);
+                    let truck = $("#truck_id option:eq(" +data['truck_id']+")").val();
+                    //console.log($("#truck_id option[value="+truck+"]"))
+                    //console.log($("#truck_id option:eq(" +data['truck_id']+")").val());
+                    // $("#truck_id").val($("#truck_id option:eq(" +data['truck_id']+")").val());
+                    $("#truck_id option[value="+truck+"]").prop('selected', true);
                 },
                 error:function (err) {
                     console.log(err)

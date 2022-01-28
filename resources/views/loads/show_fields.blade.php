@@ -1,4 +1,14 @@
 <div class="card-body">
+    <div class="row mb-3">
+        <div class="col-sm-6 text-center border {{ $load->paid == 1 ? 'bg-success' : 'bg-danger'}}">
+            {!! Form::label('name', "State payment:") !!}
+            <p>{{ $load->paid == 1 ? 'PAID' : 'NOT PAID'}}</p>
+        </div>
+        <div class="col-sm-6 text-center border">
+            {!! Form::label('etat', "Date :") !!}
+            <p> <span class="text-dark font-weight-bold px-3 h5">{{date_format( $load->created_at , 'd-M-Y')  }}</span></p>
+        </div>
+    </div>
     <div class="row">
         <div class="col-12 col-md-12 col-lg-12 order-2 order-md-1">
             <div class="row">
@@ -29,6 +39,14 @@
                 <div class="col-12 col-sm-2">
                     <div class="info-box bg-light">
                         <div class="info-box-content">
+                            <span class="info-box-text text-center text-muted">Truck</span>
+                            <span class="info-box-number text-center text-muted mb-0">{{ $load->truck_id != null ? $load->truck->truckName : '---' }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-2">
+                    <div class="info-box bg-light">
+                        <div class="info-box-content">
                             <span class="info-box-text text-center text-muted">Destination</span>
                             <span class="info-box-number text-center text-muted mb-0">{{ $load->destination_id != null ? $load->destination->name : '---'  }}</span>
                         </div>
@@ -42,17 +60,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-sm-2">
-                    <div class="info-box bg-light">
-                        <div class="info-box-content">
-                            <span class="info-box-text text-center text-muted">Rate</span>
-                            <span class="info-box-number text-center text-muted mb-0">{{ $load->rate }}</span>
-                        </div>
-                    </div>
-                </div>
             </div>
-            <div class="row border-top py-3">
-                <div class="col-6 border p-3">
+            <div class="row border-top py-1">
+                <div class="col-6 border p-1">
                     <h5 class="text-dark">Pick from</h5>
                     <ul class="list-group list-group-unbordered mb-3">
                         <li class="list-group-item p-2">
@@ -82,14 +92,21 @@
                 </div>
             </div>
             <div class="row py-1">
-                <div class="col-6 border p-3">
+                <div class="col-4 border p-3">
+                    <ul class="list-group list-group-unbordered mb-3">
+                        <li class="list-group-item p-2">
+                            <b class=" text-dark text-bold">Rate</b> <span class="float-right text-primary">{{ $load->rate }}</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-4 border p-3">
                     <ul class="list-group list-group-unbordered mb-3">
                         <li class="list-group-item p-2">
                             <b class=" text-dark text-bold">Mile</b> <span class="float-right text-primary">{{ $load->miles }}</span>
                         </li>
                     </ul>
                 </div>
-                <div class="col-6 border p-3">
+                <div class="col-4 border p-3">
                     <ul class="list-group list-group-unbordered mb-3">
                         <li class="list-group-item p-2">
                             <b class=" text-dark text-bold">Trailer number</b> <span class="float-right text-primary">{{ $load->trailerNumber }}</span>
