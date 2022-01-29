@@ -317,7 +317,7 @@
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">
         {!! Form::label('rateConfirmation', 'Rate confirmation', ['class' => 'text-light']) !!}<br>
-        @if($load->rateConfirmation != null)
+        @if(isset($load) && $load->rateConfirmation != null)
             <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->rateConfirmation) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
         @else
             <span class="text-warning">file not inserted</span>
@@ -329,7 +329,7 @@
     <!-- Miles Field -->
     <div class="form-group col-sm-4 text-dark">
         {!! Form::label('buildOfLoading', 'Build of loading', ['class' => 'text-light']) !!}<br>
-        @if($load->buildOfLoading != null)
+        @if(isset($load) && $load->buildOfLoading != null)
             <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->buildOfLoading) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
         @else
             <span class="text-warning">file not inserted</span>
@@ -340,7 +340,7 @@
     <!-- Paid Field -->
     <div class="form-group col-sm-4 text-dark">
         {!! Form::label('invoice', 'Invoice', ['class' => 'text-light']) !!}<br>
-        @if($load->invoice != null)
+        @if(isset($load) && $load->invoice != null)
             <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->invoice) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
         @else
             <span class="text-warning">file not inserted</span>
