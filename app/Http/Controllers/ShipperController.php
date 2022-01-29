@@ -76,7 +76,9 @@ class ShipperController extends AppBaseController
 
         Flash::success('Shipper saved successfully.');
 
-        return redirect()->back();
+        $shippers = $this->shipperRepository->all();
+
+        return response()->json(['shippers' => $shippers, 'shipper' => $shipper->id]);
     }
 
     /**

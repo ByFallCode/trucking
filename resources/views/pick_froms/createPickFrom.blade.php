@@ -10,7 +10,7 @@
         </div>
 
         <div class="card-body">
-            <form class="col" method="POST" action="{{ url('saveNewPickFrom') }}">
+            <form class="col" method="POST" action="{{ url('saveNewPickFrom') }}" id="myForm3">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <div class="row">
                     @include('pick_froms.fields')
@@ -22,5 +22,32 @@
 </div>
 <script>
 
+    $("#myForm3").submit(function(e){
+        e.preventDefault(); //empêcher une action par défaut
+        var form_url = $(this).attr("action"); //récupérer l'URL du formulaire
+        var form_method = $(this).attr("method"); //récupérer la méthode GET/POST du formulaire
+        var form_data = $(this).serialize(); //Encoder les éléments du formulaire pour la soumission
 
+        $.ajax({
+            url : form_url,
+            type: form_method,
+            data : form_data
+        }).done(function(response){
+            $('#mediumModal4').modal("hide");
+            let pickFroms = response['pickFroms'];
+            let pickFrom = response['pickFrom'];
+            var htmlOptions = [];
+            html = '<option>-- Choose --</option>';
+            htmlOptions[htmlOptions.length] = html;
+            for( let i = 0; i<pickFroms.length; i++) {
+                //console.log(trucks[i]);
+                html = '<option value="' + pickFroms[i].id + '">' + pickFroms[i].name + '</option>';
+                htmlOptions[htmlOptions.length] = html;
+            }
+
+            // here you will empty the pre-existing data from you selectbox and will append the htmlOption created in the loop result
+            $("#pickFrom_id").empty().append( htmlOptions.join('') );
+            $("#pickFrom_id option[value="+pickFrom+"]").prop('selected', true);
+        });
+    });
 </script>

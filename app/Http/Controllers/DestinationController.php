@@ -76,7 +76,10 @@ class DestinationController extends AppBaseController
 
         Flash::success('Destination saved successfully.');
 
-        return redirect()->back();
+        $destinations = $this->destinationRepository->all();
+
+        return response()->json(['destinations' => $destinations, 'destination' => $destination->id]);
+
     }
 
     /**

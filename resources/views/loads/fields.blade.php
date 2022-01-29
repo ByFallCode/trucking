@@ -8,12 +8,17 @@
     <!-- Shipper Id Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('shipper_id', 'Broker:', ['class' => 'text-light']) !!}
-        <a class="btn btn-primary text-dark btn-sm float-right mb-2"
+        <a class="btn btn-primary text-light btn-sm float-right"
            href="#" data-toggle="modal" id="mediumButton2" data-target="#mediumModal2"
            data-attr="{{ url('createShipper') }}" title="Create a shipper">
             New shipper <i class="fa fa-plus-circle text-light"></i>
         </a>
-    {!! Form::select('shipper_id', $shippers, old('shipper_id'), ['class' => 'form-control select2bs4']) !!}
+        <select name="shipper_id" id="shipper_id" class="form-control">
+            <option>-- Choose --</option>
+            @foreach($shippers as $t)
+                <option  value="{{$t->id}}" {{ (isset($load) && $load->shipper_id == $t->id) ? 'selected' : '' }}>{{$t->customerName}}</option>
+            @endforeach
+        </select>
 
     <!-- medium modal -->
         <div class="modal fade" id="mediumModal2" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel"
@@ -37,12 +42,17 @@
     <!-- Driver Id Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('driver_id', 'Driver:', ['class' => 'text-light']) !!}
-        <a class="btn btn-primary text-dark btn-sm float-right mb-2"
+        <a class="btn btn-primary text-light btn-sm float-right"
            href="#" data-toggle="modal" id="mediumButton1" data-target="#mediumModal1"
            data-attr="{{ url('createNewDriver') }}" title="Create a driver">
             New driver <i class="fa fa-plus-circle text-light"></i>
         </a>
-    {!! Form::select('driver_id', $drivers, old('driver_id'), ['class' => 'form-control select2bs4']) !!}
+        <select name="driver_id" id="driver_id" class="form-control">
+            <option>-- Choose --</option>
+            @foreach($drivers as $t)
+                <option {{ (isset($load) && $load->driver_id == $t->id) ? "selected" : "" }} value="{{$t->id}}">{{$t->firstName}} {{$t->lastName}}</option>
+            @endforeach
+        </select>
 
     <!-- medium modal -->
         <div class="modal fade" id="mediumModal1" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel"
@@ -66,7 +76,7 @@
     <!-- Pickfrom Id Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('truck_id', 'Truck:', ['class' => 'text-light']) !!}
-        <a class="btn btn-primary text-dark btn-sm float-right"
+        <a class="btn btn-primary text-light btn-sm float-right"
            href="#" data-toggle="modal" id="mediumButton5" data-target="#mediumModal5"
            data-attr="{{ url('createNewTruck') }}" title="Create a new truck">
             New truck <i class="fa fa-plus-circle text-light"></i>
@@ -74,7 +84,7 @@
         <select name="truck_id" id="truck_id" class="form-control">
             <option>-- Choose --</option>
             @foreach($trucks as $t)
-                <option {{ old('truck_id') == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->truckName}}</option>
+                <option {{ (isset($load) && $load->truck_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->truckName}}</option>
              @endforeach
         </select>
     <!-- medium modal -->
@@ -102,12 +112,17 @@
     <!-- Pickfrom Id Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('pickFrom_id', 'Pickfrom:', ['class' => 'text-light']) !!}
-        <a class="btn btn-primary text-dark btn-sm float-right mb-2"
+        <a class="btn btn-primary text-light btn-sm float-right"
            href="#" data-toggle="modal" id="mediumButton4" data-target="#mediumModal4"
            data-attr="{{ url('createPickFrom') }}" title="Create a pick from">
             New pick from <i class="fa fa-plus-circle text-light"></i>
         </a>
-    {!! Form::select('pickFrom_id', $pickFroms, old('pickFrom_id'), ['class' => 'form-control select2bs4']) !!}
+        <select name="pickFrom_id" id="pickFrom_id" class="form-control">
+            <option>-- Choose --</option>
+            @foreach($pickFroms as $t)
+                <option {{ (isset($load) && $load->pickFrom_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
+            @endforeach
+        </select>
     <!-- medium modal -->
         <div class="modal fade" id="mediumModal4" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel"
              aria-hidden="true">
@@ -183,12 +198,18 @@
     <!-- Destination Id Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('destination_id', 'Destination:', ['class' => 'text-light']) !!}
-        <a class="btn btn-primary text-dark btn-sm float-right mb-2"
+        <a class="btn btn-primary text-light btn-sm float-right"
            href="#" data-toggle="modal" id="mediumButton3" data-target="#mediumModal3"
            data-attr="{{ url('createNewDestination') }}" title="Create a destination">
             New destination <i class="fa fa-plus-circle text-light"></i>
         </a>
-    {!! Form::select('destination_id', $destinations, old('destination_id'), ['class' => 'form-control select2bs4']) !!}
+        <select name="destination_id" id="destination_id" class="form-control">
+            <option>-- Choose --</option>
+            @foreach($destinations as $t)
+                <option {{ (isset($load) && $load->destination_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
+            @endforeach
+        </select>
+
     <!-- medium modal -->
         <div class="modal fade" id="mediumModal3" tabindex="-1" role="dialog" aria-labelledby="mediumModalLabel"
              aria-hidden="true">
@@ -295,20 +316,37 @@
 
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('rateConfirmation', 'Rate confirmation', ['class' => 'text-light']) !!}
-        <input type="file" name="rateConfirmation" class="form-control">
+        {!! Form::label('rateConfirmation', 'Rate confirmation', ['class' => 'text-light']) !!}<br>
+        @if($load->rateConfirmation != null)
+            <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->rateConfirmation) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+        @else
+            <span class="text-warning">file not inserted</span>
+        @endif
+        {{ (isset($load) && $load->rateConfirmation != null) ? $load->rateConfirmation : null}}
+        <input type="file" value="{{ (isset($load) && $load->rateConfirmation != null) ? $load->rateConfirmation : null}}" name="rateConfirmation" class="form-control">
     </div>
 
     <!-- Miles Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('buildOfLoading', 'Build of loading', ['class' => 'text-light']) !!}
-        <input type="file" name="buildOfLoading" class="form-control">
+        {!! Form::label('buildOfLoading', 'Build of loading', ['class' => 'text-light']) !!}<br>
+        @if($load->buildOfLoading != null)
+            <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->buildOfLoading) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+        @else
+            <span class="text-warning">file not inserted</span>
+        @endif
+        <input type="file" value="{{ (isset($load) && $load->buildOfLoading != null) ? $load->buildOfLoading : null}}" name="buildOfLoading" class="form-control">
     </div>
 
     <!-- Paid Field -->
     <div class="form-group col-sm-4 text-dark">
-        {!! Form::label('invoice', 'Invoice', ['class' => 'text-light']) !!}
-        <input type="file" name="invoice" class="form-control">
+        {!! Form::label('invoice', 'Invoice', ['class' => 'text-light']) !!}<br>
+        @if($load->invoice != null)
+            <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->invoice) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+        @else
+            <span class="text-warning">file not inserted</span>
+        @endif
+        {{ (isset($load) && $load->invoice != null) ? $load->invoice : null}}
+        <input type="file" value="{{ (isset($load) && $load->invoice != null) ? $load->invoice : null}}" name="invoice" class="form-control">
     </div>
 </div>
 
@@ -328,7 +366,7 @@
             },
             // return the result
             success: function(result) {
-                console.log(result)
+                //console.log(result)
                 $('#mediumModal1').modal("show");
                 $('#mediumBody1').html(result).show();
             },
@@ -354,7 +392,7 @@
             },
             // return the result
             success: function(result) {
-                console.log(result)
+                //console.log(result)
                 $('#mediumModal2').modal("show");
                 $('#mediumBody2').html(result).show();
             },
@@ -380,12 +418,12 @@
             },
             // return the result
             success: function(result) {
-                console.log(result)
+                //console.log(result)
                 $('#mediumModal5').modal("show");
                 $('#mediumBody5').html(result).show();
             },
             error: function(jqXHR, testStatus, error) {
-                console.log(error);
+                //console.log(error);
                 alert("Page " + href + " cannot open. Error:" + error);
                 $('#loader').hide();
             },
@@ -406,7 +444,7 @@
             },
             // return the result
             success: function(result) {
-                console.log(result)
+                //console.log(result)
                 $('#mediumModal3').modal("show");
                 $('#mediumBody3').html(result).show();
             },
@@ -432,7 +470,7 @@
             },
             // return the result
             success: function(result) {
-                console.log(result)
+                //console.log(result)
                 $('#mediumModal4').modal("show");
                 $('#mediumBody4').html(result).show();
             },

@@ -7,10 +7,9 @@
                 <div class="col-sm-6">
                     <h4>Load Details</h4>
                 </div>
-                <div class="col-sm-6">
-                    <a class="btn btn-default float-right"
-                       href="{{ route('loads.index') }}">
-                        Back
+                <div class="col-sm-6 text-right">
+                    <a href="{{ route('loads.index') }}" class="btn btn-success mr-3">
+                        <i class="fa fa-chevron-left"></i> Back
                     </a>
                 </div>
             </div>

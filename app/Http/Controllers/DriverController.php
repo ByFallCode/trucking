@@ -10,6 +10,7 @@ use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
 use Flash;
 use Response;
+use Symfony\Component\Console\Input\Input;
 
 class DriverController extends AppBaseController
 {
@@ -81,7 +82,9 @@ class DriverController extends AppBaseController
 
         Flash::success('Driver saved successfully.');
 
-        return redirect()->back();
+        $drivers = $this->driverRepository->all();
+
+        return response()->json(['drivers' => $drivers, 'driver' => $driver->id]);
     }
 
     /**

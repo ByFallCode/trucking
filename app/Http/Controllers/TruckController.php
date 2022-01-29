@@ -76,7 +76,9 @@ class TruckController extends AppBaseController
 
         Flash::success('Truck saved successfully.');
 
-        return redirect()->back();
+        $trucks = $this->truckRepository->all();
+
+        return response()->json(['trucks' => $trucks, 'truck' => $truck->id]);
     }
 
     /**

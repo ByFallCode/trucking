@@ -76,7 +76,10 @@ class PickFromController extends AppBaseController
 
         Flash::success('Pick From saved successfully.');
 
-        return redirect()->back();
+        $pickFroms = $this->pickFromRepository->all();
+
+        return response()->json(['pickFroms' => $pickFroms, 'pickFrom' => $pickFrom->id]);
+
     }
 
     /**

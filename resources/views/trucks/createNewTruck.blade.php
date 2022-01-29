@@ -21,7 +21,7 @@
 </div>
 
 <script>
-   /* $("#myForm").submit(function(e){
+    $("#myForm").submit(function(e){
         e.preventDefault(); //empêcher une action par défaut
         var form_url = $(this).attr("action"); //récupérer l'URL du formulaire
         var form_method = $(this).attr("method"); //récupérer la méthode GET/POST du formulaire
@@ -32,11 +32,21 @@
             type: form_method,
             data : form_data
         }).done(function(response){
-            $("#res").html(response);
             $('#mediumModal5').modal("hide");
-            $('#truck_id').load(document.URL +  ' #truck_id');
-            //$('#truck_id').val(response['trucks']);
+            let trucks = response['trucks'];
+            let truck = response['truck'];
+            var htmlOptions = [];
+            html = '<option>-- Choose --</option>';
+            htmlOptions[htmlOptions.length] = html;
+            for( let i = 0; i<trucks.length; i++) {
+                //console.log(trucks[i]);
+                html = '<option value="' + trucks[i].id + '">' + trucks[i].truckName + '</option>';
+                htmlOptions[htmlOptions.length] = html;
+            }
+
+            // here you will empty the pre-existing data from you selectbox and will append the htmlOption created in the loop result
+            $("#truck_id").empty().append( htmlOptions.join('') );
+            $("#truck_id option[value="+truck+"]").prop('selected', true);
         });
     });
-*/
 </script>
