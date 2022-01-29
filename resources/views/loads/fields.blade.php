@@ -1,4 +1,4 @@
-<div class="row mb-4 border p-3  bg-success">
+<div class="row mb-2 border p-2  bg-success">
     <!-- Loadnumber Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('loadNumber', 'Loadnumber:', ['class' => 'text-light']) !!}
@@ -107,7 +107,26 @@
 
 </div>
 
-<div class="row mb-4 border p-3  bg-success">
+<div class="row border mb-2 p-2  bg-success">
+    <!-- Trailernumber Field -->
+    <div class="form-group col-sm-3 col-lg-3 text-dark">
+        {!! Form::label('carrier_id', 'Carrier:', ['class' => 'text-light']) !!}<br>
+        <select name="carrier_id" id="carrier_id" class="form-control">
+            <option>-- Choose --</option>
+            @foreach($carriers as $t)
+                <option {{ (isset($load) && $load->carrier_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
+            @endforeach
+        </select>
+    </div>
+
+    <!-- Notes Field -->
+    <div class="form-group col-sm-9 col-lg-9 text-dark">
+        {!! Form::label('notes', 'Notes:', ['class' => 'text-light']) !!}
+        {!! Form::textarea('notes', null, ['class' => 'form-control', 'rows' =>1]) !!}
+    </div>
+</div>
+
+<div class="row mb-2 border p-2  bg-success">
 
     <!-- Pickfrom Id Field -->
     <div class="form-group col-sm-3 text-dark">
@@ -193,7 +212,7 @@
 
 </div>
 
-<div class="row mb-4 border p-3  bg-success">
+<div class="row mb-2 border p-2  bg-success">
 
     <!-- Destination Id Field -->
     <div class="form-group col-sm-3 text-dark">
@@ -277,7 +296,7 @@
 
 </div>
 
-<div class="row border p-3  bg-success">
+<div class="row border p-2  bg-success">
 
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">
@@ -298,21 +317,7 @@
     </div>
 </div>
 
-<div class="row border mt-4 p-3  bg-success">
-    <!-- Trailernumber Field -->
-    <div class="form-group col-sm-6 text-dark">
-        {!! Form::label('trailerNumber', 'Trailernumber:', ['class' => 'text-light']) !!}
-        {!! Form::text('trailerNumber', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55]) !!}
-    </div>
-
-    <!-- Notes Field -->
-    <div class="form-group col-sm-6 col-lg-6 text-dark">
-        {!! Form::label('notes', 'Notes:', ['class' => 'text-light']) !!}
-        {!! Form::textarea('notes', null, ['class' => 'form-control', 'rows' =>1]) !!}
-    </div>
-</div>
-
-<div class="row border p-3 mt-3  bg-success">
+<div class="row border p-2 mt-2  bg-success">
 
     <!-- Rate Field -->
     <div class="form-group col-sm-4 text-dark">

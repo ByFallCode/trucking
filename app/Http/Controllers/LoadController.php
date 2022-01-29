@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateLoadRequest;
 use App\Http\Requests\UpdateLoadRequest;
+use App\Models\Carriers;
 use App\Models\Destination;
 use App\Models\Driver;
 use App\Models\PickFrom;
@@ -69,7 +70,9 @@ class LoadController extends AppBaseController
 
         $drivers = Driver::orderBy('firstName', 'desc')->get();
 
-        return view('loads.create')->with(compact('loadType', 'paid', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));
+        $carriers = Carriers::all();
+
+        return view('loads.create')->with(compact('carriers', 'loadType', 'paid', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));
     }
 
     /**
@@ -117,6 +120,12 @@ class LoadController extends AppBaseController
             $load->save();
         }
 
+        if($request->truck_id != null && $request->miles != null) {
+            $truck = Truck::where('id', $request->truck_id)->first();
+            $truck->miles -= $request->miles;
+            $truck->save();
+        }
+
         Flash::success('Load saved successfully.');
 
         return redirect(route('loads.index'));
@@ -158,6 +167,9 @@ class LoadController extends AppBaseController
 
             return redirect(route('loads.index'));
         }
+
+        $carriers = Carriers::all();
+
         $loadType = ['entry' => 'entry', 'return' => 'return'];
         $loadType = [null => '- Choose -'] + $loadType;
 
@@ -176,7 +188,7 @@ class LoadController extends AppBaseController
 
         $paid = ['0' => 'No', '1' => 'Yes'];
 
-        return view('loads.edit')->with('load', $load)->with(compact('loadType', 'paid', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));;
+        return view('loads.edit')->with('load', $load)->with(compact('carriers','loadType', 'paid', 'trucks', 'paymentMethod', 'shippers', 'drivers', 'destinations', 'pickFroms'));;
     }
 
     /**

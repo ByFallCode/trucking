@@ -33,7 +33,10 @@ class CreateLoadsTable extends Migration
                 ->references('id')
                 ->on('trucks')->onDelete('cascade');
 
-            $table->string("trailerNumber", 55)->nullable();
+            $table->unsignedBigInteger('carrier_id')->nullable();
+            $table->foreign('carrier_id')
+                ->references('id')
+                ->on('carriers')->onDelete('cascade');
 
             $table->unsignedBigInteger('pickFrom_id')->nullable();
             $table->foreign('pickFrom_id')

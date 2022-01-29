@@ -61,7 +61,7 @@ class Load extends Model
         'shipper_id',
         'driver_id',
         'truck_id',
-        'trailerNumber',
+        'carrier_id',
         'pickFrom_id',
         'PF_timeIn',
         'PF_timeOut',
@@ -92,7 +92,7 @@ class Load extends Model
         'shipper_id' => 'integer',
         'driver_id' => 'integer',
         'truck_id' => 'integer',
-        'trailerNumber' => 'string',
+        'carrier_id' => 'string',
         'pickFrom_id' => 'integer',
         'PF_timeIn' => 'string',
         'PF_timeOut' => 'string',
@@ -119,7 +119,7 @@ class Load extends Model
         'shipper_id' => 'nullable',
         'driver_id' => 'nullable',
         'truck_id' => 'nullable',
-        'trailerNumber' => 'nullable|string|max:55',
+        'carrier_id' => 'nullable|string|max:55',
         'pickFrom_id' => 'nullable',
         'PF_timeIn' => 'nullable|string|max:255',
         'PF_timeOut' => 'nullable|string|max:255',
@@ -148,6 +148,11 @@ class Load extends Model
     public function destination()
     {
         return $this->belongsTo(\App\Models\Destination::class, 'destination_id');
+    }
+
+    public function carrier()
+    {
+        return $this->belongsTo(\App\Models\Carriers::class, 'carrier_id');
     }
 
     /**

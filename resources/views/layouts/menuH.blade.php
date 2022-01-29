@@ -74,12 +74,12 @@
             </li>
         </ul>
         <span class="nav-item dropdown user-menu">
-            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+            <a href="#" class="nav-link dropdown-toggle text-light" data-toggle="dropdown">
                 <img src="{{url("/" . 'logo.jpeg')}}" style="height: 50px; width: 50px;"
                      class="user-image img-circle elevation-2" alt="User Image">
-                <span class="d-none d-md-inline">{{ Auth::user()->name }}</span>
+                <span class="d-none d-md-inline text-light">{{ Auth::user()->name }}</span>
             </a>
-            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right p-2">
                 <!-- User image -->
                 <li class="user-header bg-primary text-center">
                     <img src="{{url("/" . 'logo.jpeg')}}" style="height: 150px; width: 150px;"
@@ -91,8 +91,10 @@
                     </p>
                 </li>
                 <!-- Menu Footer-->
-                <li class="user-footer">
+                <li class="user-footer mt-2">
+{{--
                     <a href="#" class="btn btn-default btn-flat">Profile</a>
+--}}
                     <a href="#" class="btn btn-default btn-flat float-right"
                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                         Sign out

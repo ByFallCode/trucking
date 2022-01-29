@@ -3,6 +3,7 @@
     <thead>
         <tr>
             <th>Paid</th>
+            <th>Carrier</th>
             <th>Loadnumber</th>
             <th>Broker</th>
             <th>Driver</th>
@@ -17,6 +18,7 @@
         @foreach($loads as $load)
             <tr>
                 <td class="{{ $load->paid == 1 ? 'bg-success' : 'bg-danger'}}">{{ $load->paid == 1 ? 'PAID' : 'NOT PAID'}}</td>
+                <td>{{ $load->carrier_id  != null ? $load->carrier->name : '---'  }}</td>
                 <td>{{ $load->loadNumber }}</td>
                 <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
                 <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
