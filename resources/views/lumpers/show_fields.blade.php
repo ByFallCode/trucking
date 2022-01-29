@@ -10,10 +10,10 @@
     <p>{{ $lumper->lumper }}</p>
 </div>
 
-<!-- Repair Field -->
+<!-- Notes Field -->
 <div class="col-sm-12">
-    {!! Form::label('repair', 'Repair:') !!}
-    <p>{{ $lumper->repair }}</p>
+    {!! Form::label('notes', 'Notes:') !!}
+    <p>{{ $lumper->notes }}</p>
 </div>
 
 <!-- User Created Field -->

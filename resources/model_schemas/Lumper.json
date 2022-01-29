@@ -25,9 +25,9 @@
     },
     {
         "name": "lumper",
-        "dbType": "string,55",
-        "htmlType": "text",
-        "validations": "required|string|max:55|string|max:55",
+        "dbType": "integer,false",
+        "htmlType": null,
+        "validations": "required|integer|integer",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -36,10 +36,10 @@
         "inView": true
     },
     {
-        "name": "repair",
-        "dbType": "string,55",
-        "htmlType": "text",
-        "validations": "required|string|max:55|string|max:55",
+        "name": "notes",
+        "dbType": "text,65535:nullable",
+        "htmlType": "textarea",
+        "validations": "nullable|string|nullable|string",
         "searchable": true,
         "fillable": true,
         "primary": false,
@@ -106,9 +106,5 @@
         "inForm": false,
         "inIndex": false,
         "inView": false
-    },
-    {
-        "type": "relation",
-        "relation": "mt1,Load,load_id"
     }
 ]

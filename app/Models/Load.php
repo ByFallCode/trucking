@@ -11,15 +11,6 @@ use Illuminate\Support\Facades\Auth;
  * Class Load
  * @package App\Models
  * @version January 25, 2022, 10:10 pm UTC
- *
- * @property \App\Models\Destination $destination
- * @property \App\Models\Driver $driver
- * @property \App\Models\PickFrom $pickfrom
- * @property \App\Models\Shipper $shipper
- * @property \App\Models\Truck $truck
- * @property \Illuminate\Database\Eloquent\Collection $loadDepenses
- * @property \Illuminate\Database\Eloquent\Collection $lumpers
- * @property \Illuminate\Database\Eloquent\Collection $penalities
  * @property string $loadNumber
  * @property integer $shipper_id
  * @property integer $driver_id
@@ -190,27 +181,10 @@ class Load extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      **/
-    public function loadDepenses()
-    {
-        return $this->hasMany(\App\Models\LoadDepense::class, 'load_id');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     **/
     public function lumpers()
     {
         return $this->hasMany(\App\Models\Lumper::class, 'load_id');
     }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     **/
-    public function penalities()
-    {
-        return $this->hasMany(\App\Models\Penality::class, 'load_id');
-    }
-
 
     public function created_by(){
         return $this->belongsTo(User::class,'user_created');

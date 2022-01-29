@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreatePenalitiesTable extends Migration
+class CreateDriverPaysTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,21 +13,18 @@ class CreatePenalitiesTable extends Migration
      */
     public function up()
     {
-        Schema::create('penalities', function (Blueprint $table) {
+        Schema::create('driver_pays', function (Blueprint $table) {
             $table->id();
-            $table->string("selectType", 55);
-            $table->unsignedBigInteger('driver_id')->nullable();
-            $table->foreign('driver_id')
-                ->references('id')
-                ->on('drivers')->onDelete('cascade');
             $table->unsignedBigInteger('load_id')->nullable();
             $table->foreign('load_id')
                 ->references('id')
                 ->on('loads')->onDelete('cascade');
-            $table->enum("typePenality", ['Update at shipper', 'Update ETA after 6 hours', 'Update at receiver', 'Update at return shipper',
-                'Update after 6 hours return', 'Update back to shipper', 'Late fees moye changé']);
-            $table->float("penality");
-            $table->float("leftWith");
+            $table->enum("paymentMethod",['miles', 'load', 'percent']);
+            $table->unsignedBigInteger("amount");
+            $table->integer("trailerPay")->nullable();
+            $table->integer("fuel")->nullable();
+            $table->integer("advance")->nullable();
+
             $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');
             $table->unsignedBigInteger('user_modified')->nullable()->references('id')->on('users');
             $table->timestamps();
@@ -42,6 +39,6 @@ class CreatePenalitiesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('penalities');
+        Schema::dropIfExists('driver_pays');
     }
 }

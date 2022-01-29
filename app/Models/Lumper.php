@@ -10,12 +10,11 @@ use Illuminate\Support\Facades\Auth;
 /**
  * Class Lumper
  * @package App\Models
- * @version January 23, 2022, 10:01 pm UTC
+ * @version January 29, 2022, 6:11 pm UTC
  *
- * @property \App\Models\Load $load
  * @property integer $load_id
- * @property string $lumper
- * @property string $repair
+ * @property integer $lumper
+ * @property string $notes
  * @property integer $user_created
  * @property integer $user_modified
  */
@@ -38,7 +37,7 @@ class Lumper extends Model
     public $fillable = [
         'load_id',
         'lumper',
-        'repair',
+        'notes',
         'user_created',
         'user_modified'
     ];
@@ -51,8 +50,8 @@ class Lumper extends Model
     protected $casts = [
         'id' => 'integer',
         'load_id' => 'integer',
-        'lumper' => 'string',
-        'repair' => 'string',
+        'lumper' => 'integer',
+        'notes' => 'string',
         'user_created' => 'integer',
         'user_modified' => 'integer'
     ];
@@ -64,14 +63,22 @@ class Lumper extends Model
      */
     public static $rules = [
         'load_id' => 'nullable',
-        'lumper' => 'required|string|max:55',
-        'repair' => 'required|string|max:55',
+        'lumper' => 'required|integer',
+        'notes' => 'nullable|string',
         'user_created' => 'nullable',
         'user_modified' => 'nullable',
         'created_at' => 'nullable',
         'updated_at' => 'nullable',
         'deleted_at' => 'nullable'
     ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     **/
+    public function loadModel()
+    {
+        return $this->belongsTo(\App\Models\Load::class, 'load_id');
+    }
 
 
     public function created_by(){
@@ -97,4 +104,5 @@ class Lumper extends Model
             $entity->user_modified = Auth::user()->id ?? null;
         });
     }
+
 }

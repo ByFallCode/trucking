@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateLumperRequest;
 use App\Http\Requests\UpdateLumperRequest;
+use App\Models\Load;
 use App\Repositories\LumperRepository;
 use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
@@ -31,8 +32,20 @@ class LumperController extends AppBaseController
     {
         $lumpers = $this->lumperRepository->all();
 
+        $unLumperLoads = Load::all();
+
         return view('lumpers.index')
-            ->with('lumpers', $lumpers);
+            ->with(compact('lumpers', 'unLumperLoads'));
+    }
+
+    public function listeLumperPay(Request $request)
+    {
+        $lumpers = $this->lumperRepository->all();
+
+        $unLumperLoads = Load::all();
+
+        return view('lumpers.listeLumperPay')
+            ->with(compact('lumpers', 'unLumperLoads'));
     }
 
     /**
@@ -45,6 +58,14 @@ class LumperController extends AppBaseController
         return view('lumpers.create');
     }
 
+    public function addLumper($id)
+    {
+        $load = Load::where('id', $id)->first();
+        return view('lumpers.addLumper')->with(compact('load'));
+    }
+
+
+
     /**
      * Store a newly created Lumper in storage.
      *
@@ -55,6 +76,13 @@ class LumperController extends AppBaseController
     public function store(CreateLumperRequest $request)
     {
         $input = $request->all();
+
+        if($request->load_id != null) {
+            $load = Load::where('id', $request->load_id)->first();
+            //$load->isLumper = 1;
+            $load->rate += $request->lumper;
+            $load->save();
+        }
 
         $lumper = $this->lumperRepository->create($input);
 

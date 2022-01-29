@@ -3,6 +3,8 @@
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\DriverController;
+use App\Http\Controllers\DriverPayController;
+use App\Http\Controllers\LumperController;
 use App\Http\Controllers\PickFromController;
 use App\Http\Controllers\ShipperController;
 use App\Http\Controllers\TruckController;
@@ -70,6 +72,18 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::resource('trucks', App\Http\Controllers\TruckController::class);
 
+    Route::resource('lumpers', LumperController::class);
+
+    Route::get('addLumper/{id}', [LumperController::class, 'addLumper'])->name("addLumper");
+
+    Route::get('listeLumperPay', [LumperController::class, 'listeLumperPay'])->name("listeLumperPay");
+
+    Route::get('addDriverPay/{id}', [DriverPayController::class, 'addDriverPay'])->name("addDriverPay");
+
+    Route::get('listeDriverPay', [DriverPayController::class, 'listeDriverPay'])->name("listeDriverPay");
+
+    Route::resource('driverPays', DriverPayController::class);
+
 });
 
 Auth::routes();
@@ -77,7 +91,7 @@ Auth::routes();
 Route::post('/getmsg',[AjaxController::class, 'index']);
 
 
-Route::resource('stocks', App\Http\Controllers\StockController::class);
+Route::resource('driverPays', App\Http\Controllers\DriverPayController::class);
 
 
-Route::resource('lumpers', App\Http\Controllers\LumperController::class);
+Route::resource('params', App\Http\Controllers\ParamController::class);

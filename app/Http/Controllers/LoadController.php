@@ -93,7 +93,7 @@ class LoadController extends AppBaseController
         if ($request->file('rateConfirmation')) {
             $rateConfirmation = $request->file('rateConfirmation');
             $current = Carbon::now()->format('YmdHs');
-            $name = $rateConfirmation->getClientOriginalName(). "-" . $current;
+            $name = $rateConfirmation->getClientOriginalName();
             $rateConfirmation->move("fichiers", $name);
             $path = "fichiers/".$name;
             $load->rateConfirmation = $path;
@@ -103,7 +103,7 @@ class LoadController extends AppBaseController
         if ($request->file('buildOfLoading')) {
             $buildOfLoading = $request->file('buildOfLoading');
             $current = Carbon::now()->format('YmdHs');
-            $name = $buildOfLoading->getClientOriginalName(). "-" . $current;
+            $name = $buildOfLoading->getClientOriginalName();
             $buildOfLoading->move("fichiers", $name);
             $path = "fichiers/".$name;
             $load->buildOfLoading = $path;
@@ -113,7 +113,7 @@ class LoadController extends AppBaseController
         if ($request->file('invoice')) {
             $invoice = $request->file('invoice');
             $current = Carbon::now()->format('YmdHs');
-            $name = $invoice->getClientOriginalName(). "-" . $current;
+            $name = $invoice->getClientOriginalName();
             $invoice->move("fichiers", $name);
             $path = "fichiers/".$name;
             $load->invoice = $path;
@@ -214,7 +214,7 @@ class LoadController extends AppBaseController
         if ($request->file('rateConfirmation')) {
             $rateConfirmation = $request->file('rateConfirmation');
             $current = Carbon::now()->format('YmdHs');
-            $name = $rateConfirmation->getClientOriginalName(). "-" . $current;
+            $name = $rateConfirmation->getClientOriginalName();
             $rateConfirmation->move("fichiers", $name);
             $path = "fichiers/".$name;
             $load->rateConfirmation = $path;
@@ -224,7 +224,7 @@ class LoadController extends AppBaseController
         if ($request->file('buildOfLoading')) {
             $buildOfLoading = $request->file('buildOfLoading');
             $current = Carbon::now()->format('YmdHs');
-            $name = $buildOfLoading->getClientOriginalName(). "-" . $current;
+            $name = $buildOfLoading->getClientOriginalName();
             $buildOfLoading->move("fichiers", $name);
             $path = "fichiers/".$name;
             $load->buildOfLoading = $path;
@@ -234,7 +234,7 @@ class LoadController extends AppBaseController
         if ($request->file('invoice')) {
             $invoice = $request->file('invoice');
             $current = Carbon::now()->format('YmdHs');
-            $name = $invoice->getClientOriginalName(). "-" . $current;
+            $name = $invoice->getClientOriginalName();
             $invoice->move("fichiers", $name);
             $path = "fichiers/".$name;
             $load->invoice = $path;

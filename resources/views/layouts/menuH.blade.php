@@ -59,49 +59,69 @@
             </li>
 
 
-            <li class="nav-item border mr-1"">
+            <li class="nav-item border mr-1">
                 <a href="{{ route('trucks.index') }}"
                    class=" nav-link font-weight-bold {{ Request::is('trucks*') ? 'active' : '' }}">
                     &nbsp;Trucks
                 </a>
             </li>
 
-            <li class="nav-item border">
-                <a href="{{ route('lumpers.index') }}"
-                   class=" nav-link font-weight-bold {{ Request::is('lumpers*') ? 'active' : '' }}">
-                    &nbsp;Lumpers
-                </a>
+            <li class="nav-item dropdown nav-item border mr-1">
+                <a class="nav-link font-weight-bold {{ Request::is('lumpers*') ? 'active' : '' }} dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bank</a>
+                <div class="dropdown-menu bg-success" aria-labelledby="dropdown08">
+                    <a class="dropdown-item text-light border" href="#">BALANCES</a>
+                    <a class="dropdown-item text-light border" href="{{ route('lumpers.index') }}">LUMPER</a>
+                    <a class="dropdown-item text-light border" href="{{ route('driverPays.index') }}">DRIVER PAY</a>
+                    <a class="dropdown-item text-light border" href="#">CARRIER PAY</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown nav-item border mr-1">
+                <a class="nav-link font-weight-bold {{ Request::is('lumpers*') ? 'active' : '' }} dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Views</a>
+                <div class="dropdown-menu bg-success" aria-labelledby="dropdown08">
+                    <a class="dropdown-item text-light border" href="{{ route('listeLumperPay') }}">LUMPER</a>
+                    <a class="dropdown-item text-light border" href="{{ route('listeDriverPay') }}">DRIVER PAY</a>
+                </div>
             </li>
         </ul>
         <span class="nav-item dropdown user-menu">
-            <a href="#" class="nav-link dropdown-toggle text-light" data-toggle="dropdown">
-                <img src="{{url("/" . 'logo.jpeg')}}" style="height: 50px; width: 50px;"
-                     class="user-image img-circle elevation-2" alt="User Image">
-                <span class="d-none d-md-inline text-light">{{ Auth::user()->name }}</span>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right p-2">
-                <!-- User image -->
-                <li class="user-header bg-primary text-center">
-                    <img src="{{url("/" . 'logo.jpeg')}}" style="height: 150px; width: 150px;"
-                         class="img-circle elevation-2"
-                         alt="User Image">
-                    <p class="text-bold">
-                        {{ Auth::user()->name }}
-                        <small>Member since {{ Auth::user()->created_at->format('M. Y') }}</small>
-                    </p>
-                </li>
-                <!-- Menu Footer-->
-                <li class="user-footer mt-2">
-{{--
-                    <a href="#" class="btn btn-default btn-flat">Profile</a>
---}}
-                    <a href="#" class="btn btn-default btn-flat float-right"
-                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                        Sign out
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="#" class="nav-link dropdown-toggle text-light" data-toggle="dropdown">
+                        <img src="{{url("/" . 'logo.jpeg')}}" style="height: 40px; width: 40px;"
+                             class="user-image img-circle elevation-2" alt="User Image">
+                        <span class="d-none d-md-inline text-light">{{ Auth::user()->name }}</span>
                     </a>
-                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                        @csrf
-                    </form>
+                    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right p-2">
+                        <!-- User image -->
+                        <li class="user-header bg-primary text-center">
+                            <img src="{{url("/" . 'logo.jpeg')}}" style="height: 150px; width: 150px;"
+                                 class="img-circle elevation-2"
+                                 alt="User Image">
+                            <p class="text-bold">
+                                {{ Auth::user()->name }}
+                                <small>Member since {{ Auth::user()->created_at->format('M. Y') }}</small>
+                            </p>
+                        </li>
+                        <!-- Menu Footer-->
+                        <li class="user-footer mt-2">
+        {{--
+                            <a href="#" class="btn btn-default btn-flat">Profile</a>
+        --}}
+                            <a href="#" class="btn btn-default btn-flat float-right"
+                               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                Sign out
+                            </a>
+                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item border ">
+                    <a href="{{ route('params.index') }}" class="nav-link text-light">
+                        <i class="fa fa-cogs fa-2x"></i>
+                        Param
+                    </a>
                 </li>
             </ul>
         </span>

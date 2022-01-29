@@ -80,3 +80,19 @@
 </li>
 
 
+<li class="nav-item">
+    <a href="{{ route('driverPays.index') }}"
+       class="nav-link {{ Request::is('driverPays*') ? 'active' : '' }}">
+        <p>Driver Pays</p>
+    </a>
+</li>
+
+
+<li class="nav-item">
+    <a href="{{ route('params.index') }}"
+       class="nav-link {{ Request::is('params*') ? 'active' : '' }}">
+        <p>Params</p>
+    </a>
+</li>
+
+

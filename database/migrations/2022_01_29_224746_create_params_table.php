@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateLoadBeneficesTable extends Migration
+class CreateParamsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,11 @@ class CreateLoadBeneficesTable extends Migration
      */
     public function up()
     {
-        Schema::create('load_benefices', function (Blueprint $table) {
+        Schema::create('params', function (Blueprint $table) {
             $table->id();
-            $table->float("lumper")->nullable();
-            $table->float("detention")->nullable();
+            $table->string("name", 15);
+            $table->integer("value");
+
             $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');
             $table->unsignedBigInteger('user_modified')->nullable()->references('id')->on('users');
             $table->timestamps();
@@ -31,6 +32,6 @@ class CreateLoadBeneficesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('load_benefices');
+        Schema::dropIfExists('params');
     }
 }

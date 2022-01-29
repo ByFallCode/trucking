@@ -8,7 +8,7 @@ use App\Repositories\BaseRepository;
 /**
  * Class LumperRepository
  * @package App\Repositories
- * @version January 23, 2022, 10:01 pm UTC
+ * @version January 29, 2022, 6:11 pm UTC
 */
 
 class LumperRepository extends BaseRepository
@@ -19,7 +19,7 @@ class LumperRepository extends BaseRepository
     protected $fieldSearchable = [
         'load_id',
         'lumper',
-        'repair',
+        'notes',
         'user_created',
         'user_modified'
     ];

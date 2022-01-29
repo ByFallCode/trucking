@@ -7,13 +7,13 @@
 <!-- Lumper Field -->
 <div class="form-group col-sm-6">
     {!! Form::label('lumper', 'Lumper:') !!}
-    {!! Form::text('lumper', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55]) !!}
+    {!! Form::number('lumper', null, ['class' => 'form-control']) !!}
 </div>
 
-<!-- Repair Field -->
-<div class="form-group col-sm-6">
-    {!! Form::label('repair', 'Repair:') !!}
-    {!! Form::text('repair', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55]) !!}
+<!-- Notes Field -->
+<div class="form-group col-sm-12 col-lg-12">
+    {!! Form::label('notes', 'Notes:') !!}
+    {!! Form::textarea('notes', null, ['class' => 'form-control', 'rows'=>2]) !!}
 </div>
 
 <!-- User Created Field -->
