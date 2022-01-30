@@ -96,7 +96,7 @@ class DriverPayController extends AppBaseController
 
         if($request->load_id != null) {
             $load = Load::where('id', $request->load_id)->first();
-            //$load->isPayDriver = 1;
+            $load->isPayDriver = 1;
             $load->save();
         }
 
