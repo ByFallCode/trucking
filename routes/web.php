@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AjaxController;
+use App\Http\Controllers\BalanceController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\DriverPayController;
@@ -83,6 +84,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('listeDriverPay', [DriverPayController::class, 'listeDriverPay'])->name("listeDriverPay");
 
     Route::resource('driverPays', DriverPayController::class);
+
+    Route::get('balance', [BalanceController::class, 'balance'])->name("balance");
 
 });
 

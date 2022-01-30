@@ -29,6 +29,7 @@
                             <th>Broker</th>
                             <th>Driver</th>
                             <th>Rate</th>
+                            <th>Miles</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -47,12 +48,13 @@
                                 <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
                                 <td>{{ $load->driver_id != null ? $load->driver->firstName : '---' }} {{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                 <td>{{ $load->rate }}</td>
+                                <td>{{ $load->miles }}</td>
                                 <td>
 
                                     <div class='btn-group'>
                                         @if($load->isPayDriver == 0 )
                                             <a id="smallButton" data-target="#smallModal" href="#"
-                                               data-attr="{{ url('addDriverPay', [$load->id]) }}" title="Add lumper" class='btn btn-primary btn-sm mx-2'>
+                                               data-attr="{{ url('addDriverPay', [$load->id]) }}" title="Add driver pay" class='btn btn-primary btn-sm mx-2'>
                                                 <i class="fa fa-money-bill"></i>
                                             </a>
                                         @else

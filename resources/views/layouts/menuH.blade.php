@@ -67,9 +67,9 @@
             </li>
 
             <li class="nav-item dropdown nav-item border mr-1">
-                <a class="nav-link font-weight-bold {{ Request::is('lumpers*') ? 'active' : '' }} dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bank</a>
+                <a class="nav-link font-weight-bold dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bank</a>
                 <div class="dropdown-menu bg-success" aria-labelledby="dropdown08">
-                    <a class="dropdown-item text-light border" href="#">BALANCES</a>
+                    <a class="dropdown-item text-light border" href="{{ route('balance') }}">BALANCES</a>
                     <a class="dropdown-item text-light border" href="{{ route('lumpers.index') }}">LUMPER</a>
                     <a class="dropdown-item text-light border" href="{{ route('driverPays.index') }}">DRIVER PAY</a>
                     <a class="dropdown-item text-light border" href="#">CARRIER PAY</a>

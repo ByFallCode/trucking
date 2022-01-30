@@ -2,12 +2,15 @@
     <table id="example1" class="table table-bordered table-striped text-center">
      <thead>
         <tr>
-            <th>Load Id</th>
+            <th>Load Number</th>
+            <th>Load Rate</th>
             <th>Payment method</th>
             <th>Amount</th>
             <th>Trailer pay</th>
             <th>Fuel</th>
             <th>Advance</th>
+            <th>Insurance</th>
+            <th>Dentention</th>
             <th>Total</th>
         </tr>
         </thead>
@@ -21,12 +24,17 @@
 
                     </a>
                 </td>
+                <td>
+                        {{ $driverPay->loadModel->rate }}
+                </td>
             <td>{{ $driverPay->paymentMethod }}</td>
             <td>{{ $driverPay->amount }}</td>
             <td>{{ $driverPay->trailerPay }}</td>
             <td>{{ $driverPay->fuel }}</td>
             <td>{{ $driverPay->advance }}</td>
-            <td class="bg-success">{{ $driverPay->amount - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
+            <td>{{ $driverPay->insurance }}</td>
+            <td>{{ $driverPay->detention }}</td>
+            <td class="bg-success">{{ $driverPay->amount + $driverPay->detention - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
 
             </tr>
         @endforeach

@@ -25,6 +25,7 @@
                         <tr>
                             <th>Carrier</th>
                             <th>Loadnumber</th>
+                            <th>Rate</th>
                             <th>Broker</th>
                             <th>Lumper</th>
                             <th>Action</th>
@@ -41,6 +42,7 @@
 
                                     </a>
                                 </td>
+                                <td>{{ $load->rate }}</td>
                                 <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
                                 <td>{{ count($load->lumpers) }}</td>
                                 <td>

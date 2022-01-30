@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CreateDriverPayRequest;
 use App\Http\Requests\UpdateDriverPayRequest;
 use App\Models\Load;
+use App\Models\Lumper;
 use App\Repositories\DriverPayRepository;
 use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
@@ -42,6 +43,13 @@ class DriverPayController extends AppBaseController
     {
         $driverPays = $this->driverPayRepository->all();
 
+        foreach ($driverPays as $d) {
+            $lumpers = Lumper::where('load_id', $d->loadModel->id)->get();
+            foreach ($lumpers as $l) {
+                $d->loadModel->rate -= $l->lumper;
+            }
+        }
+
         $unPayDriverLoads = Load::all();
 
         return view('driver_pays.listeDriverPay')
@@ -61,7 +69,13 @@ class DriverPayController extends AppBaseController
     public function addDriverPay($id)
     {
         $load = Load::where('id', $id)->first();
-        $paymentMethod = ['miles' => 'miles', 'load' => 'load', 'percent' => 'percent'];
+        $lumpers = Lumper::where('load_id', $load->id)->get();
+        foreach ($lumpers as $l) {
+            $load->rate -= $l->lumper;
+        }
+
+        //dd($load);
+        $paymentMethod = ['miles' => 'miles', 'load' => 'load', 'percent' => '%'];
         $paymentMethod = [null => '- Choose -'] + $paymentMethod;
         return view('driver_pays.addDriverPay')->with(compact('load', 'paymentMethod'));
     }
@@ -78,17 +92,33 @@ class DriverPayController extends AppBaseController
 
         $input = $request->all();
 
+        //dd($request);
+
         if($request->load_id != null) {
             $load = Load::where('id', $request->load_id)->first();
-            $load->isPayDriver = 1;
+            //$load->isPayDriver = 1;
             $load->save();
         }
 
         $driverPay = $this->driverPayRepository->create($input);
 
+
+        if($request->paymentMethod == "load") {
+            $driverPay->amount = $request->amount + $request->detention;
+        }
+        if($request->paymentMethod == "miles") {
+            $driverPay->amount = $request->amount * $request->miles;
+        }
+        if($request->paymentMethod == "percent") {
+            $driverPay->amount = ($request->amount * $request->rate)/100;
+        }
+        //dd($driverPay);
+        $driverPay->amount += $request->detention;
+        $driverPay->save();
+
         Flash::success('Driver Pay saved successfully.');
 
-        return redirect(route('driverPays.index'));
+        return redirect(route('listeDriverPay'));
     }
 
     /**

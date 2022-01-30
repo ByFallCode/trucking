@@ -45,6 +45,8 @@ class DriverPay extends Model
         'trailerPay',
         'fuel',
         'advance',
+        'insurance',
+        'detention',
         'user_created',
         'user_modified'
     ];
@@ -62,6 +64,8 @@ class DriverPay extends Model
         'trailerPay' => 'integer',
         'fuel' => 'integer',
         'advance' => 'integer',
+        'insurance' => 'integer',
+        'detention' => 'integer',
         'user_created' => 'integer',
         'user_modified' => 'integer'
     ];
@@ -78,6 +82,8 @@ class DriverPay extends Model
         'trailerPay' => 'nullable|integer',
         'fuel' => 'nullable|integer',
         'advance' => 'nullable|integer',
+        'insurance' => 'nullable|integer',
+        'detention' => 'nullable|integer',
         'user_created' => 'nullable',
         'user_modified' => 'nullable',
         'created_at' => 'nullable',
