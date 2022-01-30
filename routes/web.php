@@ -5,6 +5,7 @@ use App\Http\Controllers\BalanceController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\DriverPayController;
+use App\Http\Controllers\LoadController;
 use App\Http\Controllers\LumperController;
 use App\Http\Controllers\PickFromController;
 use App\Http\Controllers\ShipperController;
@@ -76,6 +77,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('lumpers', LumperController::class);
 
     Route::get('addLumper/{id}', [LumperController::class, 'addLumper'])->name("addLumper");
+
+    Route::get('showLoad/{id}', [BalanceController::class, 'showLoad'])->name("showLoad");
 
     Route::get('listeLumperPay', [LumperController::class, 'listeLumperPay'])->name("listeLumperPay");
 

@@ -117,12 +117,12 @@
                         </li>
                     </ul>
                 </li>
-                <li class="nav-item border ">
+                {{--<li class="nav-item border ">
                     <a href="{{ route('params.index') }}" class="nav-link text-light">
                         <i class="fa fa-cogs fa-2x"></i>
                         Param
                     </a>
-                </li>
+                </li>--}}
             </ul>
         </span>
     </div>

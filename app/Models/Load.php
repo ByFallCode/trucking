@@ -186,6 +186,14 @@ class Load extends Model
         return $this->hasMany(\App\Models\Lumper::class, 'load_id');
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     **/
+    public function driverPays()
+    {
+        return $this->hasMany(\App\Models\DriverPay::class, 'load_id');
+    }
+
     public function created_by(){
         return $this->belongsTo(User::class,'user_created');
     }

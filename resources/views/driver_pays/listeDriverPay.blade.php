@@ -4,7 +4,7 @@
     <section class="content-header">
         <div class="container-fluid">
             <div class="row mb-2">
-                <div class="col-sm-6">
+                <div class="col-sm-12 text-center">
                     <h1>List of Driver Pay</h1>
                 </div>
             </div>

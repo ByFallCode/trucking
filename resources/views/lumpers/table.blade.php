@@ -1,6 +1,6 @@
 <div class="table-responsive px-4 py-4">
     <table id="example1" class="table table-bordered table-striped text-center">
-     <thead>
+        <thead>
         <tr>
             <th>Load Number</th>
             <th>Amount</th>

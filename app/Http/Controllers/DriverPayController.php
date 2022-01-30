@@ -104,12 +104,12 @@ class DriverPayController extends AppBaseController
 
 
         if($request->paymentMethod == "load") {
-            $driverPay->amount = $request->amount + $request->detention;
+            $driverPay->amount = $request->amount;
         }
-        if($request->paymentMethod == "miles") {
+        elseif($request->paymentMethod == "miles") {
             $driverPay->amount = $request->amount * $request->miles;
         }
-        if($request->paymentMethod == "percent") {
+        elseif($request->paymentMethod == "percent") {
             $driverPay->amount = ($request->amount * $request->rate)/100;
         }
         //dd($driverPay);

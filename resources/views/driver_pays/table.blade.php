@@ -4,7 +4,8 @@
         <tr>
             <th>Load Number</th>
             <th>Load Rate</th>
-            <th>Payment method</th>
+            <th>Load driver</th>
+            <th>Paid by</th>
             <th>Amount</th>
             <th>Trailer pay</th>
             <th>Fuel</th>
@@ -27,6 +28,9 @@
                 <td>
                         {{ $driverPay->loadModel->rate }}
                 </td>
+                <td>
+                        {{ $driverPay->loadModel->driver->firstName }} {{ $driverPay->loadModel->driver->lastName }}
+                </td>
             <td>{{ $driverPay->paymentMethod }}</td>
             <td>{{ $driverPay->amount }}</td>
             <td>{{ $driverPay->trailerPay }}</td>
@@ -34,7 +38,7 @@
             <td>{{ $driverPay->advance }}</td>
             <td>{{ $driverPay->insurance }}</td>
             <td>{{ $driverPay->detention }}</td>
-            <td class="bg-success">{{ $driverPay->amount + $driverPay->detention - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
+            <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
 
             </tr>
         @endforeach

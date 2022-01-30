@@ -90,16 +90,3 @@
     {!! Form::close() !!}
 
 </div>
-
-<script>
-
-    $(document).ready(function(){
-        var total = $("#total").val()
-        //alert(montant_facture)
-        $("#amount").keyup(function() {
-            var amount = this.value;
-            console.log(amount);
-            $("#total").val(amount)
-        });
-    });
-</script>
