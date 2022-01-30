@@ -31,6 +31,9 @@ class BalanceController extends Controller
                 $sumab += $l->rate;
             }
         }
+        foreach ($availablebalance as $load) {
+            $sumab -= $load->driverPays[0]->amount;
+        }
 
         return view('balance.index')->with(compact('availablebalance', 'pendingbalance', 'sumpb', 'sumab'));
     }
