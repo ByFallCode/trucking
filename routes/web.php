@@ -80,6 +80,8 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('showLoad/{id}', [BalanceController::class, 'showLoad'])->name("showLoad");
 
+    Route::get('printLoad/{id}', [BalanceController::class, 'printLoad'])->name("printLoad");
+
     Route::get('listeLumperPay', [LumperController::class, 'listeLumperPay'])->name("listeLumperPay");
 
     Route::get('addDriverPay/{id}', [DriverPayController::class, 'addDriverPay'])->name("addDriverPay");

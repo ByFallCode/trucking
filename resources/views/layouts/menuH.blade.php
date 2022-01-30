@@ -82,6 +82,9 @@
                     <a class="dropdown-item text-light border" href="{{ route('listeDriverPay') }}">DRIVER PAY</a>
                 </div>
             </li>
+            <li class="nav-item border mr-1">
+                <a class=" nav-link font-weight-bold {{ Request::is('trucks*') ? 'active' : '' }}" href="{{ route('balance') }}">Virtual bank</a>
+            </li>
         </ul>
         <span class="nav-item dropdown user-menu">
             <ul class="navbar-nav">

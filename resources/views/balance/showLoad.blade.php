@@ -7,6 +7,8 @@
                href="{{ route('balance') }}">
                 <i class="fa fa-th-list text-light"></i> liste
             </a>
+            <a href="{{ route('printLoad', $load->id) }}" target="_blank" class="btn btn-warning">Print load <i class="fa fa-print"></i></a>
+
             <div class="row">
                 <div class="col-md-6 text-center border-right h5">Détail of load number {{ $load->loadNumber }}</div>
                 <div class="col-md-6">
@@ -235,6 +237,9 @@
                 </div>
             </div>
         </div>
+        <p class="mt-2">
+            <a href="{{ route('printLoad', $load->id) }}" target="_blank" class="btn btn-outline-success">Print load <i class="fa fa-print"></i></a>
+        </p>
 
     </div>
 @endsection
