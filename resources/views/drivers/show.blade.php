@@ -25,15 +25,15 @@
             <div class="card-body">
                 <div class="row mb-3">
                     <div class="col-sm-4 text-center border">
-                        {!! Form::label('etat', "Number of load :") !!}
+                        {!! Form::label('etat', "Number of load not paid:") !!}
                         <p> <span class="badge-success font-weight-bold px-3 h5">{{count($loads)  }}</span></p>
                     </div>
                     <div class="col-sm-4 border">
-                        {!! Form::label('name', "Amount of this week:") !!}
+                        {!! Form::label('name', "Amount paid for this week:") !!}
                         <p class="h3 text-success">{{ $sumDP}}</p>
                     </div>
                     <div class="col-sm-4 border">
-                        {!! Form::label('name', "Driver Details for week :") !!}
+                        {!! Form::label('name', "The week :") !!}
                         <p>
                             <h5  class="text-success">{{ date_format($start, 'm-d-Y') }} to  {{ date_format($end, 'm-d-Y') }}</h5>
                         </p>
