@@ -95,7 +95,7 @@
                     <h1>Driver Details</h1>
                 </div>
                 <div class="col-sm-6">
-                    <a href="{{ route('printLoad', $driver    ->id) }}" target="_blank" class="btn btn-warning">Print load <i class="fa fa-print"></i></a>
+                    <a href="{{ route('printDriverByWeek', $driver->id) }}" target="_blank" class="btn btn-warning">Print load <i class="fa fa-print"></i></a>
 
                     <a class="btn btn-success float-right"
                        href="{{ route('drivers.index') }}">
