@@ -266,7 +266,7 @@ class LoadController extends AppBaseController
             return redirect(route('loads.index'));
         }
 
-        $this->loadRepository->delete($id);
+        $this->loadRepository->find($id)->forceDelete();
 
         Flash::success('Load deleted successfully.');
 
