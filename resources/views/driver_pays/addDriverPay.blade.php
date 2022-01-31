@@ -72,7 +72,7 @@
                 {!! Form::number('detention', null, ['class' => 'form-control']) !!}
             </div>
 
-        <!-- Advance Field -->
+            <!-- Advance Field -->
             <div class="form-group col-sm-8" hidden>
                 {!! Form::label('total', 'Total:') !!}
                 {!! Form::number('total', null, ['class' => 'form-control', 'disabled']) !!}

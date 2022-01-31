@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateDriverRequest;
 use App\Http\Requests\UpdateDriverRequest;
+use App\Models\DriverPay;
+use App\Models\Load;
 use App\Models\Truck;
 use App\Repositories\DriverRepository;
 use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
 use Flash;
+use Illuminate\Support\Carbon;
 use Response;
 use Symfony\Component\Console\Input\Input;
 
@@ -98,13 +101,38 @@ class DriverController extends AppBaseController
     {
         $driver = $this->driverRepository->find($id);
 
+        $loads = Load::where("driver_id", $driver->id)->where('isPayDriver', 0)->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])->get();
+
+        $paidLoads = Load::where("driver_id", $driver->id)->where('isPayDriver', 1)->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])->get();
+
+        $sumDP = 0;
+        $driverPays = [];
+        //dd($loads);
+        foreach ($paidLoads as $load) {
+            $driverPay = DriverPay::where('load_id', $load->id)->first();
+            if($driverPay != null) {
+                array_push($driverPays, $driverPay);
+                $sumDP += $driverPay->amount;
+            }
+        }
+
+        foreach ($loads as $load) {
+            $driverPay = DriverPay::where('load_id', $load->id)->first();
+            if($driverPay != null) {
+                array_push($driverPays, $driverPay);
+                $sumDP += $driverPay->amount;
+            }
+        }
+
+        //dd($driverPays);
+
         if (empty($driver)) {
             Flash::error('Driver not found');
 
             return redirect(route('drivers.index'));
         }
 
-        return view('drivers.show')->with('driver', $driver);
+        return view('drivers.show')->with(compact('driver', 'sumDP', 'loads', 'driverPays'));
     }
 
     public function getDriverById($id)

@@ -31,7 +31,6 @@ Route::get('/', function () {
 Route::group(['middleware' => ['auth']], function() {
     Route::resource('pickFroms', PickFromController::class);
 
-
     Route::resource('destinations', App\Http\Controllers\DestinationController::class);
 
 

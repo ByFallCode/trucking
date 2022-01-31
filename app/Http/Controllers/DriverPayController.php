@@ -106,13 +106,12 @@ class DriverPayController extends AppBaseController
         if($request->paymentMethod == "load") {
             $driverPay->amount = $request->amount;
         }
-        elseif($request->paymentMethod == "miles") {
+        if($request->paymentMethod == "miles") {
             $driverPay->amount = $request->amount * $request->miles;
         }
-        elseif($request->paymentMethod == "percent") {
+        if($request->paymentMethod == "percent") {
             $driverPay->amount = ($request->amount * $request->rate)/100;
         }
-        //dd($driverPay);
         $driverPay->amount += $request->detention;
         $driverPay->save();
 
@@ -158,7 +157,11 @@ class DriverPayController extends AppBaseController
             return redirect(route('driverPays.index'));
         }
 
-        return view('driver_pays.edit')->with('driverPay', $driverPay);
+        $paymentMethod = ['miles' => 'miles', 'load' => 'load', 'percent' => '%'];
+        $paymentMethod = [null => '- Choose -'] + $paymentMethod;
+
+
+        return view('driver_pays.edit')->with(compact('driverPay', 'paymentMethod'));
     }
 
     /**
@@ -180,6 +183,20 @@ class DriverPayController extends AppBaseController
         }
 
         $driverPay = $this->driverPayRepository->update($request->all(), $id);
+
+
+        if($request->paymentMethod == "load") {
+            $driverPay->amount = $request->amount;
+        }
+        if($request->paymentMethod == "miles") {
+            $driverPay->amount = $request->amount * $request->miles;
+        }
+        if($request->paymentMethod == "percent") {
+            $driverPay->amount = ($request->amount * $request->rate)/100;
+        }
+        //$driverPay->amount += $request->detention;
+        $driverPay->save();
+
 
         Flash::success('Driver Pay updated successfully.');
 

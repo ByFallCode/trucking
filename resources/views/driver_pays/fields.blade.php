@@ -1,35 +1,67 @@
-<!-- Load Id Field -->
-<div class="form-group col-sm-6">
-    {!! Form::label('load_id', 'Load Id:') !!}
-    {!! Form::number('load_id', null, ['class' => 'form-control']) !!}
-</div>
+<div class="row">
+    <!-- Load Id Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('load_id', 'Load:') !!}
+        <input type="text" class="form-control" disabled value="{{$driverPay->loadModel->loadNumber}}">
+        <input type="text" name="load_id" hidden value=" {{$driverPay->loadModel->id}}">
+    </div>
+    <!-- Load Id Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('load_id', 'Load Rate:') !!}
+        <input type="text" class="form-control" disabled value="{{$driverPay->loadModel->rate}}">
+        <input type="text" id="rate" name="rate" hidden value=" {{$driverPay->loadModel->rate}}">
+    </div>
 
-<!-- Paymentmethod Field -->
-<div class="form-group col-sm-6">
-    {!! Form::label('paymentMethod', 'Paymentmethod:') !!}
-    {!! Form::text('paymentMethod', null, ['class' => 'form-control']) !!}
-</div>
+    <!-- Load Id Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('load_id', 'Load Miles:') !!}
+        <input type="text" class="form-control" disabled value="{{$driverPay->loadModel->miles}}">
+        <input type="text" id="miles" name="miles" hidden value=" {{$driverPay->loadModel->miles}}">
+    </div>
 
-<!-- Amount Field -->
-<div class="form-group col-sm-6">
-    {!! Form::label('amount', 'Amount:') !!}
-    {!! Form::number('amount', null, ['class' => 'form-control']) !!}
-</div>
+    <!-- Paymentmethod Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('paymentMethod', 'Paymentmethod:') !!}
+        {!! Form::select('paymentMethod', $paymentMethod, null, ['class' => 'form-control']) !!}
+    </div>
 
-<!-- Trailerpay Field -->
-<div class="form-group col-sm-6">
-    {!! Form::label('trailerPay', 'Trailerpay:') !!}
-    {!! Form::number('trailerPay', null, ['class' => 'form-control']) !!}
-</div>
+    <!-- Amount Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('amount', 'Amount:') !!}
+        {!! Form::number('amount', null, ['class' => 'form-control']) !!}
+    </div>
 
-<!-- Fuel Field -->
-<div class="form-group col-sm-6">
-    {!! Form::label('fuel', 'Fuel:') !!}
-    {!! Form::number('fuel', null, ['class' => 'form-control']) !!}
-</div>
+    <!-- Trailerpay Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('trailerPay', 'Trailerpay:') !!}
+        {!! Form::number('trailerPay', null, ['class' => 'form-control']) !!}
+    </div>
 
-<!-- Advance Field -->
-<div class="form-group col-sm-6">
-    {!! Form::label('advance', 'Advance:') !!}
-    {!! Form::number('advance', null, ['class' => 'form-control']) !!}
-</div>
+    <div class="form-group col-sm-4">
+        {!! Form::label('fuel', 'Fuel:') !!}
+        {!! Form::number('fuel', null, ['class' => 'form-control']) !!}
+    </div>
+
+    <!-- Advance Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('advance', 'Advance:') !!}
+        {!! Form::number('advance', null, ['class' => 'form-control']) !!}
+    </div>
+
+    <!-- Advance Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('insurance', 'Insurance:') !!}
+        {!! Form::number('insurance', null, ['class' => 'form-control']) !!}
+    </div>
+
+    <!-- Advance Field -->
+    <div class="form-group col-sm-4">
+        {!! Form::label('detention', 'Detention:') !!}
+        {!! Form::number('detention', null, ['class' => 'form-control']) !!}
+    </div>
+
+    <!-- Advance Field -->
+    <div class="form-group col-sm-8" hidden>
+        {!! Form::label('total', 'Total:') !!}
+        {!! Form::number('total', null, ['class' => 'form-control', 'disabled']) !!}
+    </div>

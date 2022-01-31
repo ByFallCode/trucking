@@ -5,6 +5,7 @@
             <th>Load Number</th>
             <th>Load Rate</th>
             <th>Load driver</th>
+            <th>Load miles</th>
             <th>Paid by</th>
             <th>Amount</th>
             <th>Trailer pay</th>
@@ -13,6 +14,7 @@
             <th>Insurance</th>
             <th>Dentention</th>
             <th>Total</th>
+            <th>Action</th>
         </tr>
         </thead>
         <tbody>
@@ -31,6 +33,9 @@
                 <td>
                         {{ $driverPay->loadModel->driver->firstName }} {{ $driverPay->loadModel->driver->lastName }}
                 </td>
+                <td>
+                        {{ $driverPay->loadModel->miles }}
+                </td>
             <td>{{ $driverPay->paymentMethod }}</td>
             <td>{{ $driverPay->amount }}</td>
             <td>{{ $driverPay->trailerPay }}</td>
@@ -39,7 +44,17 @@
             <td>{{ $driverPay->insurance }}</td>
             <td>{{ $driverPay->detention }}</td>
             <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
+                @if($driverPay->loadModel->isPayDriver == 1 )
+                    <td>
+                        <a id="smallButton" href="{{ route('driverPays.edit', $driverPay->id) }}" class='btn btn-warning btn-sm mx-2'>
+                            <i class="fa fa-edit"></i>
+                        </a>
+                    </td>
+                    @else
+                    <td>
 
+                    </td>
+                @endif
             </tr>
         @endforeach
         </tbody>
