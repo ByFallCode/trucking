@@ -63,6 +63,7 @@
             <thead>
             <tr>
                 <th>Saved at</th>
+                <th>Pick from balance</th>
                 <th>Carrier</th>
                 <th>Payment type</th>
                 <th>Amount</th>
@@ -72,7 +73,8 @@
             <tbody>
             @foreach($carrierPays as $carrierPay)
                 <tr>
-                    <td>{{ $load->created_at }}</td>
+                    <td>{{ $carrierPay->created_at }}</td>
+                    <td>{{ $carrierPay->balancePay }}</td>
                     <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
                     <td>{{ $carrierPay->paymentType }}</td>
                     <td>{{ $carrierPay->amount }}</td>

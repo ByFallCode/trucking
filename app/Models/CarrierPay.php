@@ -39,6 +39,7 @@ class CarrierPay extends Model
         'carrier_id',
         'paymentType',
         'amount',
+        'balancePay',
         'user_created',
         'user_modified'
     ];
@@ -53,6 +54,7 @@ class CarrierPay extends Model
         'carrier_id' => 'integer',
         'paymentType' => 'string',
         'amount' => 'integer',
+        'balancePay' => 'string',
         'user_created' => 'integer',
         'user_modified' => 'integer'
     ];
@@ -66,6 +68,7 @@ class CarrierPay extends Model
         'carrier_id' => 'required|integer',
         'paymentType' => 'required|string',
         'amount' => 'required',
+        'balancePay' => 'required',
         'user_created' => 'nullable',
         'user_modified' => 'nullable',
         'created_at' => 'nullable',

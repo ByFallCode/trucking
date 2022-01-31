@@ -2,7 +2,8 @@
     <table id="example1" class="table table-bordered table-striped text-center">
         <thead>
         <tr>
-            <th>Carrier Id</th>
+            <th>Balance pick from</th>
+            <th>Carrier</th>
         <th>Paymenttype</th>
         <th>Amount</th>
             <th>Action</th>
@@ -11,6 +12,7 @@
         <tbody>
         @foreach($carrierPays as $carrierPay)
             <tr>
+                <td>{{ $carrierPay->balancePay }}</td>
                 <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
             <td>{{ $carrierPay->paymentType }}</td>
             <td>{{ $carrierPay->amount }}</td>

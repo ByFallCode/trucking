@@ -50,6 +50,68 @@ class BalanceController extends Controller
         return view('balance.index')->with(compact('availablebalance', 'pendingbalance', 'sumpb', 'sumab'));
     }
 
+    public function othersBalance()
+    {
+        $pendingbalance = [];
+        $availablebalance = [];
+
+        $pendingbalance = Load::where('carrier_id','!=', 1)->where('paid', 0)->get();
+        $sumpb = 0;
+        if (count($pendingbalance) != 0) {
+            foreach ($pendingbalance as $l) {
+                $sumpb += $l->rate;
+            }
+        }
+        $availablebalance = Load::where('carrier_id','!=', 1)->where('paid', 1)->get();
+        $sumab = 0;
+
+
+        $carrierPays = CarrierPay::where('carrier_id','!=', 1)->where('balancePay', 'others')->get();
+        if ($carrierPays != null) {
+            foreach ($carrierPays as $carrierPay) {
+                $sumab -= $carrierPay->amount;
+            }
+        }
+
+        return view('balance.othersBalance')->with(compact('availablebalance', 'pendingbalance', 'sumpb', 'sumab'));
+    }
+
+    public function k2mBalance()
+    {
+        $pendingbalance = [];
+        $availablebalance = [];
+
+        $pendingbalance = Load::where('carrier_id', 1)->where('paid', 0)->get();
+        $sumpb = 0;
+        if (count($pendingbalance) != 0) {
+            foreach ($pendingbalance as $l) {
+                $sumpb += $l->rate;
+            }
+        }
+        $availablebalance = Load::where('carrier_id', 1)->where('paid', 1)->get();
+        $sumab = 0;
+        if (count($availablebalance) != 0) {
+            foreach ($availablebalance as $l) {
+                $sumab += $l->rate;
+            }
+
+            foreach ($availablebalance as $load) {
+                $driverPay = DriverPay::where('load_id', $load->id)->first();
+                $sumab -= $driverPay->amount;
+            }
+        }
+
+        $carrierPays = CarrierPay::where('balancePay', 'k2m')->get();
+
+        if ($carrierPays != null) {
+            foreach ($carrierPays as $carrierPay) {
+                $sumab -= $carrierPay->amount;
+            }
+        }
+
+        return view('balance.k2mBalance')->with(compact('availablebalance', 'pendingbalance', 'sumpb', 'sumab'));
+    }
+
     public function showLoad($id)
     {
         $load = Load::where('id', $id)->first();

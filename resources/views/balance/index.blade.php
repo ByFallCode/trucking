@@ -8,6 +8,10 @@
         <h5>Virtual Bank</h5>
     </div>
     <div class="card-body">
+        <div class="text-right mb-2">
+            <a href="{{route('k2mBalance')}}" class="btn btn-info mr-2">K2M bank</a>
+            <a href="{{route('othersBalance')}}" class="btn btn-secondary">Others bank</a>
+        </div>
         <div class="row">
             <div class="col-12 col-md-12 col-lg-12 order-2 order-md-1">
                 <div class="row">

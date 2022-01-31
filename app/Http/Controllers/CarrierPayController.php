@@ -49,7 +49,9 @@ class CarrierPayController extends AppBaseController
         $paymentType = ['advance'=>'advance', 'toPay'=>'toPay'];
         $paymentType = [null => '- Choose -'] + $paymentType;
 
-        return view('carrier_pays.create')->with(compact('carriers', 'paymentType'));
+        $balancePay = [null => '- Choose -', 'k2m' => 'k2m', 'others' => 'others'];
+
+        return view('carrier_pays.create')->with(compact('carriers', 'balancePay', 'paymentType'));
     }
 
     /**
@@ -106,11 +108,16 @@ class CarrierPayController extends AppBaseController
 
             return redirect(route('carrierPays.index'));
         }
+        $carriers = Carriers::pluck("name", "id")->all();
+        $carriers = [null => '- Choose -'] + $carriers;
 
         $paymentType = ['advance'=>'advance', 'toPay'=>'toPay'];
         $paymentType = [null => '- Choose -'] + $paymentType;
 
-        return view('carrier_pays.edit')->with(compact('carriers', 'paymentType'))->with('carrierPay', $carrierPay);
+        $balancePay = ['k2m' => 'k2m', 'others' => 'others'];
+        $balancePay = [null => '- Choose -'] + $balancePay;
+
+        return view('carrier_pays.edit')->with(compact('carriers', 'balancePay', 'paymentType'))->with('carrierPay', $carrierPay);
     }
 
     /**

@@ -98,6 +98,10 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('balance', [BalanceController::class, 'balance'])->name("balance");
 
+    Route::get('k2mBalance', [BalanceController::class, 'k2mBalance'])->name("k2mBalance");
+
+    Route::get('othersBalance', [BalanceController::class, 'othersBalance'])->name("othersBalance");
+
     Route::resource('driverPays', App\Http\Controllers\DriverPayController::class);
 
 
