@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\BalanceController;
+use App\Http\Controllers\CarriersController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\DriverPayController;
@@ -67,6 +68,8 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::post('saveNewTruck', [TruckController::class, 'saveNewTruck'])->name("saveNewTruck");
 
+    Route::post('searchBy2Date', [CarriersController::class, 'searchBy2Date'])->name("searchBy2Date");
+
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
     Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
@@ -78,6 +81,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('addLumper/{id}', [LumperController::class, 'addLumper'])->name("addLumper");
 
     Route::get('showLoad/{id}', [BalanceController::class, 'showLoad'])->name("showLoad");
+
+    Route::get('printCarrier/{id}', [CarriersController::class, 'printCarrier'])->name("printCarrier");
 
     Route::get('printLoad/{id}', [BalanceController::class, 'printLoad'])->name("printLoad");
 
@@ -93,14 +98,16 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('balance', [BalanceController::class, 'balance'])->name("balance");
 
+    Route::resource('driverPays', App\Http\Controllers\DriverPayController::class);
+
+
+    Route::resource('params', App\Http\Controllers\ParamController::class);
+
+
+    Route::resource('carrierPays', App\Http\Controllers\CarrierPayController::class);
+
 });
 
 Auth::routes();
 
 Route::post('/getmsg',[AjaxController::class, 'index']);
-
-
-Route::resource('driverPays', App\Http\Controllers\DriverPayController::class);
-
-
-Route::resource('params', App\Http\Controllers\ParamController::class);

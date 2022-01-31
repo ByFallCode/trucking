@@ -1,0 +1,32 @@
+<div class="table-responsive px-4 py-4">
+    <table id="example1" class="table table-bordered table-striped text-center">
+        <thead>
+        <tr>
+            <th>Carrier Id</th>
+        <th>Paymenttype</th>
+        <th>Amount</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach($carrierPays as $carrierPay)
+            <tr>
+                <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
+            <td>{{ $carrierPay->paymentType }}</td>
+            <td>{{ $carrierPay->amount }}</td>
+                <td>
+                    {!! Form::open(['route' => ['carrierPays.destroy', $carrierPay->id], 'method' => 'delete']) !!}
+                    <div class='btn-group'>
+                        <a href="{{ route('carrierPays.edit', [$carrierPay->id]) }}"
+                           class='btn btn-warning'>
+                            <i class="far fa-edit"></i>
+                        </a>
+                        {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                    </div>
+                    {!! Form::close() !!}
+                </td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
+</div>

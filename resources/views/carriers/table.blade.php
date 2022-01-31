@@ -3,7 +3,6 @@
         <thead>
         <tr>
             <th>Name</th>
-        <th>Created by</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -11,7 +10,6 @@
         @foreach($carriers as $carriers)
             <tr>
                 <td>{{ $carriers->name }}</td>
-                <td>{{ $carriers->user_created }}</td>
                 <td>
                     {!! Form::open(['route' => ['carriers.destroy', $carriers->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>

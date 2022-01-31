@@ -96,3 +96,11 @@
 </li>
 
 
+<li class="nav-item">
+    <a href="{{ route('carrierPays.index') }}"
+       class="nav-link {{ Request::is('carrierPays*') ? 'active' : '' }}">
+        <p>Carrier Pays</p>
+    </a>
+</li>
+
+

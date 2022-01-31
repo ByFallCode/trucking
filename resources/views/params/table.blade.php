@@ -16,11 +16,11 @@
                     {!! Form::open(['route' => ['params.destroy', $param->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>
                         <a href="{{ route('params.show', [$param->id]) }}"
-                           class='btn btn-default mr-2'>
+                           class='btn btn-success mr-2'>
                             <i class="far fa-eye"></i>
                         </a>
                         <a href="{{ route('params.edit', [$param->id]) }}"
-                           class='btn btn-default mr-2'>
+                           class='btn btn-warning mr-2'>
                             <i class="far fa-edit"></i>
                         </a>
                         {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger ', 'onclick' => "return confirm('Are you sure?')"]) !!}

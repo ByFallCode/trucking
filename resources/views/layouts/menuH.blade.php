@@ -72,7 +72,7 @@
                     <a class="dropdown-item text-light border" href="{{ route('balance') }}">BALANCES</a>
                     <a class="dropdown-item text-light border" href="{{ route('lumpers.index') }}">LUMPER</a>
                     <a class="dropdown-item text-light border" href="{{ route('driverPays.index') }}">DRIVER PAY</a>
-                    <a class="dropdown-item text-light border" href="#">CARRIER PAY</a>
+                    <a class="dropdown-item text-light border" href="{{route('carrierPays.index')}}">CARRIER PAY</a>
                 </div>
             </li>
             <li class="nav-item dropdown nav-item border mr-1">

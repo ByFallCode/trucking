@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateCarriersRequest;
 use App\Http\Requests\UpdateCarriersRequest;
+use App\Models\CarrierPay;
+use App\Models\Load;
 use App\Repositories\CarriersRepository;
 use App\Http\Controllers\AppBaseController;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Flash;
 use Response;
@@ -45,6 +48,22 @@ class CarriersController extends AppBaseController
         return view('carriers.create');
     }
 
+    public function searchBy2Date(Request $request)
+    {
+        $carriers = $this->carriersRepository->find($request->id);
+
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $carrierPays = CarrierPay::whereBetween('created_at', [Carbon::create($first), Carbon::create($second)])->get();
+        //dd($carrierPays);
+
+        $loads = Load::whereBetween('created_at', [Carbon::create($first), Carbon::create($second)])->where('carrier_id', $request->id)->get();
+
+        //dd($request);
+        return view('carriers.show')->with(compact('carriers', 'loads', 'carrierPays', 'first', 'second'));
+
+    }
+
     /**
      * Store a newly created Carriers in storage.
      *
@@ -80,7 +99,28 @@ class CarriersController extends AppBaseController
             return redirect(route('carriers.index'));
         }
 
-        return view('carriers.show')->with('carriers', $carriers);
+        $loads = Load::where('carrier_id', $id)->get();
+
+        $carrierPays = CarrierPay::where('carrier_id', $id)->get();
+
+        return view('carriers.show')->with(compact('carriers', 'loads', 'carrierPays'));
+    }
+
+    public function printCarrier($id)
+    {
+        $carriers = $this->carriersRepository->find($id);
+
+        if (empty($carriers)) {
+            Flash::error('Carriers not found');
+
+            return redirect(route('carriers.index'));
+        }
+
+        $loads = Load::where('carrier_id', $id)->get();
+
+        $carrierPays = CarrierPay::where('carrier_id', $id)->get();
+
+        return view('carriers.printCarrier')->with(compact('carriers', 'loads', 'carrierPays'));
     }
 
     /**

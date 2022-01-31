@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CarrierPay;
 use App\Models\DriverPay;
 use App\Models\Load;
 use App\Models\Lumper;
@@ -39,6 +40,12 @@ class BalanceController extends Controller
             }
         }
 
+        $carrierPays = CarrierPay::all();
+        if ($carrierPays != null) {
+            foreach ($carrierPays as $carrierPay) {
+                $sumab -= $carrierPay->amount;
+            }
+        }
 
         return view('balance.index')->with(compact('availablebalance', 'pendingbalance', 'sumpb', 'sumab'));
     }
