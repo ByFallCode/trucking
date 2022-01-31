@@ -42,7 +42,6 @@ class LumperController extends AppBaseController
     {
         $lumpers = $this->lumperRepository->all();
 
-
         $unLumperLoads = Load::all();
 
         return view('lumpers.listeLumperPay')

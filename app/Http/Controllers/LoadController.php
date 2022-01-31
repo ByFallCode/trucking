@@ -7,6 +7,8 @@ use App\Http\Requests\UpdateLoadRequest;
 use App\Models\Carriers;
 use App\Models\Destination;
 use App\Models\Driver;
+use App\Models\DriverPay;
+use App\Models\Lumper;
 use App\Models\PickFrom;
 use App\Models\Shipper;
 use App\Models\Truck;
@@ -266,7 +268,23 @@ class LoadController extends AppBaseController
             return redirect(route('loads.index'));
         }
 
+        $lumpers = Lumper::where('load_id', $load->id)->get();
+        //dd($lumpers);
+        if (count($lumpers) > 0) {
+            foreach ($lumpers as $l) {
+                Lumper::find($l->id)->forceDelete();
+            }
+        }
+        $driverPays = DriverPay::where('load_id', $load->id)->get();
+        if (count($driverPays) > 0) {
+            foreach ($driverPays as $l) {
+                DriverPay::find($l->id)->forceDelete();
+            }
+        }
+
         $this->loadRepository->find($id)->forceDelete();
+
+
 
         Flash::success('Load deleted successfully.');
 

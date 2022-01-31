@@ -32,10 +32,13 @@ class BalanceController extends Controller
             foreach ($availablebalance as $l) {
                 $sumab += $l->rate;
             }
+
+            foreach ($availablebalance as $load) {
+                $driverPay = DriverPay::where('load_id', $load->id)->first();
+                $sumab -= $driverPay->amount;
+            }
         }
-        foreach ($availablebalance as $load) {
-            $sumab -= $load->driverPays[0]->amount;
-        }
+
 
         return view('balance.index')->with(compact('availablebalance', 'pendingbalance', 'sumpb', 'sumab'));
     }

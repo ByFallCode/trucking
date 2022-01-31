@@ -2,7 +2,7 @@
     <!-- Loadnumber Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('loadNumber', 'Loadnumber:', ['class' => 'text-light']) !!}
-        {!! Form::text('loadNumber', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55]) !!}
+        {!! Form::text('loadNumber', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55, 'autofocus'=>true]) !!}
     </div>
 
     <!-- Shipper Id Field -->
