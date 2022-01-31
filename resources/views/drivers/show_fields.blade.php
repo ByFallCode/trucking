@@ -173,7 +173,7 @@
                         <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
                         @if($driverPay->loadModel->isPayDriver == 1 )
                             <td>
-                                <a id="smallButton" href="{{ route('driverPays.edit', $driverPay->id) }}" class='btn btn-warning btn-sm mx-2'>
+                                <a href="{{ route('driverPays.edit', $driverPay->id) }}" class='btn btn-warning btn-sm mx-2'>
                                     <i class="fa fa-edit"></i>
                                 </a>
                             </td>
