@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DriverPay;
 use App\Models\Load;
 use App\Models\Lumper;
 use App\Models\Truck;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use function Symfony\Component\String\length;
 
 class BalanceController extends Controller
 {
@@ -41,7 +43,8 @@ class BalanceController extends Controller
     public function showLoad($id)
     {
         $load = Load::where('id', $id)->first();
-        $driverPay = $load->driverPays[0];
+        //dd(count($load->driverPays));
+        $driverPay = count($load->driverPays) > 0 ? $load->driverPays[0] : new DriverPay();
         $lumpers = Lumper::where('load_id', $load->id)->get();
         $sumLumper = 0;
         foreach ($lumpers as $l) {
