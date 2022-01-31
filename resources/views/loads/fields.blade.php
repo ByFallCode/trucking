@@ -2,7 +2,7 @@
     <!-- Loadnumber Field -->
     <div class="form-group col-sm-3 text-dark">
         {!! Form::label('loadNumber', 'Loadnumber:', ['class' => 'text-light']) !!}
-        {!! Form::text('loadNumber', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55, 'autofocus'=>true]) !!}
+        {!! Form::text('loadNumber', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55, 'required', 'autofocus'=>true]) !!}
     </div>
 
     <!-- Shipper Id Field -->
@@ -13,7 +13,7 @@
            data-attr="{{ url('createShipper') }}" title="Create a shipper">
             New shipper <i class="fa fa-plus-circle text-light"></i>
         </a>
-        <select name="shipper_id" id="shipper_id" class="form-control">
+        <select name="shipper_id" id="shipper_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($shippers as $t)
                 <option  value="{{$t->id}}" {{ (isset($load) && $load->shipper_id == $t->id) ? 'selected' : '' }}>{{$t->customerName}}</option>
@@ -47,7 +47,7 @@
            data-attr="{{ url('createNewDriver') }}" title="Create a driver">
             New driver <i class="fa fa-plus-circle text-light"></i>
         </a>
-        <select name="driver_id" id="driver_id" class="form-control">
+        <select name="driver_id" id="driver_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($drivers as $t)
                 <option {{ (isset($load) && $load->driver_id == $t->id) ? "selected" : "" }} value="{{$t->id}}">{{$t->firstName}} {{$t->lastName}}</option>
@@ -81,7 +81,7 @@
            data-attr="{{ url('createNewTruck') }}" title="Create a new truck">
             New truck <i class="fa fa-plus-circle text-light"></i>
         </a>
-        <select name="truck_id" id="truck_id" class="form-control">
+        <select name="truck_id" id="truck_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($trucks as $t)
                 <option {{ (isset($load) && $load->truck_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->truckName}}</option>
@@ -111,7 +111,7 @@
     <!-- Trailernumber Field -->
     <div class="form-group col-sm-3 col-lg-3 text-dark">
         {!! Form::label('carrier_id', 'Carrier:', ['class' => 'text-light']) !!}<br>
-        <select name="carrier_id" id="carrier_id" class="form-control">
+        <select name="carrier_id" id="carrier_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($carriers as $t)
                 <option {{ (isset($load) && $load->carrier_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
@@ -136,7 +136,7 @@
            data-attr="{{ url('createPickFrom') }}" title="Create a pick from">
             New pick from <i class="fa fa-plus-circle text-light"></i>
         </a>
-        <select name="pickFrom_id" id="pickFrom_id" class="form-control">
+        <select name="pickFrom_id" id="pickFrom_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($pickFroms as $t)
                 <option {{ (isset($load) && $load->pickFrom_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
@@ -222,7 +222,7 @@
            data-attr="{{ url('createNewDestination') }}" title="Create a destination">
             New destination <i class="fa fa-plus-circle text-light"></i>
         </a>
-        <select name="destination_id" id="destination_id" class="form-control">
+        <select name="destination_id" id="destination_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($destinations as $t)
                 <option {{ (isset($load) && $load->destination_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>

@@ -147,7 +147,9 @@ class CarriersController extends AppBaseController
             return redirect(route('carriers.index'));
         }
 
-        $this->carriersRepository->delete($id);
+        $carriers->forceDelete();
+
+        //$this->carriersRepository->delete($id);
 
         Flash::success('Carriers deleted successfully.');
 

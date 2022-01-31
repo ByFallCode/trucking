@@ -9,6 +9,7 @@ use App\Http\Controllers\AppBaseController;
 use Illuminate\Http\Request;
 use Flash;
 use Response;
+use function Psy\sh;
 
 class ShipperController extends AppBaseController
 {
@@ -165,7 +166,9 @@ class ShipperController extends AppBaseController
             return redirect(route('shippers.index'));
         }
 
-        $this->shipperRepository->delete($id);
+        $shipper->forceDelete();
+
+        //$this->shipperRepository->delete($id);
 
         Flash::success('Shipper deleted successfully.');
 

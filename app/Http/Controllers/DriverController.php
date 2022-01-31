@@ -186,7 +186,9 @@ class DriverController extends AppBaseController
             return redirect(route('drivers.index'));
         }
 
-        $this->driverRepository->delete($id);
+        $driver->forceDelete();
+
+        //$this->driverRepository->delete($id);
 
         Flash::success('Driver deleted successfully.');
 

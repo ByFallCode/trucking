@@ -166,7 +166,8 @@ class PickFromController extends AppBaseController
             return redirect(route('pickFroms.index'));
         }
 
-        $this->pickFromRepository->delete($id);
+        $pickFrom->forceDelete();
+        //$this->pickFromRepository->delete($id);
 
         Flash::success('Pick From deleted successfully.');
 

@@ -166,7 +166,9 @@ class DestinationController extends AppBaseController
             return redirect(route('destinations.index'));
         }
 
-        $this->destinationRepository->delete($id);
+        $destination->forceDelete();
+
+        //$this->destinationRepository->delete($id);
 
         Flash::success('Destination deleted successfully.');
 

@@ -165,7 +165,9 @@ class TruckController extends AppBaseController
             return redirect(route('trucks.index'));
         }
 
-        $this->truckRepository->delete($id);
+        $truck->forceDelete();
+
+        //$this->truckRepository->delete($id);
 
         Flash::success('Truck deleted successfully.');
 

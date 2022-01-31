@@ -25,6 +25,7 @@
         <div class="card">
 
             <form action="{{ route('loads.store') }}" method="post" enctype="multipart/form-data">
+
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
 
 

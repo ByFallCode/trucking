@@ -282,7 +282,9 @@ class LoadController extends AppBaseController
             }
         }
 
-        $this->loadRepository->find($id)->forceDelete();
+        $load->forceDelete();
+
+        //$this->loadRepository->find($id)->forceDelete();
 
 
 

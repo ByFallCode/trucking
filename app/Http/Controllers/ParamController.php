@@ -147,7 +147,9 @@ class ParamController extends AppBaseController
             return redirect(route('params.index'));
         }
 
-        $this->paramRepository->delete($id);
+        $param->forceDelete();
+
+        //$this->paramRepository->delete($id);
 
         Flash::success('Param deleted successfully.');
 
