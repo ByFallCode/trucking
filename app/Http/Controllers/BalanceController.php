@@ -61,7 +61,8 @@ class BalanceController extends Controller
     public function printLoad($id)
     {
         $load = Load::where('id', $id)->first();
-        $driverPay = $load->driverPays[0];
+        //dd(count($load->driverPays));
+        $driverPay = count($load->driverPays) > 0 ? $load->driverPays[0] : new DriverPay();
         $lumpers = Lumper::where('load_id', $load->id)->get();
         $sumLumper = 0;
         foreach ($lumpers as $l) {
