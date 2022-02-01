@@ -36,7 +36,9 @@ class BalanceController extends Controller
 
             foreach ($availablebalance as $load) {
                 $driverPay = DriverPay::where('load_id', $load->id)->first();
-                $sumab -= $driverPay->amount;
+                if($driverPay != null) {
+                    $sumab -= $driverPay->amount;
+                }
             }
         }
 
