@@ -150,7 +150,7 @@ class BalanceController extends Controller
     public function inOut($month = null)
     {
 
-        if($month == 0) {
+        if($month == 0 && $month != null) {
             $month = 12;
         } else {
             $month = $month%12;
