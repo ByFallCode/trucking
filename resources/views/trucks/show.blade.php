@@ -20,9 +20,17 @@
     <div class="content px-3">
         <div class="card">
             <div class="card-body">
-                <div class="row">
-                    @include('trucks.show_fields')
+                <div class="row mb-3">
+                    <div class="col-sm-6 text-center border">
+                        {!! Form::label('etat', "Number of load of this truck :") !!}
+                        <p> <span class="badge-success font-weight-bold px-3 h5">{{count($truck->loads)  }}</span></p>
+                    </div>
+                    <div class="col-sm-6 text-center border">
+                        {!! Form::label('etat', "Miles :") !!}
+                        <p> <span class="badge-success font-weight-bold px-3 h5">{{$truck->miles  }}</span></p>
+                    </div>
                 </div>
+                    @include('trucks.show_fields')
             </div>
         </div>
     </div>

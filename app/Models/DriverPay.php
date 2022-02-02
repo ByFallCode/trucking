@@ -47,6 +47,7 @@ class DriverPay extends Model
         'advance',
         'insurance',
         'detention',
+        'notes',
         'user_created',
         'user_modified'
     ];
@@ -84,6 +85,7 @@ class DriverPay extends Model
         'advance' => 'nullable|integer',
         'insurance' => 'nullable|integer',
         'detention' => 'nullable|integer',
+        'notes' => 'nullable',
         'user_created' => 'nullable',
         'user_modified' => 'nullable',
         'created_at' => 'nullable',

@@ -3,7 +3,7 @@
         <thead>
         <tr>
             <th>Name</th>
-            <th>User Created</th>
+            <th>Load from here</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -11,14 +11,22 @@
         @foreach($pickFroms as $pickFrom)
             <tr>
                 <td>{{ $pickFrom->name }}</td>
-                <td>{{ $pickFrom->created_by != null ? $pickFrom->created_by->name : '---' }}</td>
+                <td>
+                    <ul class="list-group">
+                        @foreach($pickFrom->loads as $load)
+                            <li class="list-group-item">
+                                <a target="_blank" href="{{ route('loads.show', [$load->id]) }}" style="text-decoration: underline;">
+                                    {{ $load->loadNumber }}
+                                    <i class="fa fa-external-link-alt"></i>
+
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </td>
                 <td>
                     {!! Form::open(['route' => ['pickFroms.destroy', $pickFrom->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>
-                        <a href="{{ route('pickFroms.show', [$pickFrom->id]) }}"
-                           class='btn btn-primary btn-sm mx-2'>
-                            <i class="far fa-eye"></i>
-                        </a>
                         <a href="{{ route('pickFroms.edit', [$pickFrom->id]) }}"
                            class='btn btn-warning btn-sm mx-2'>
                             <i class="far fa-edit"></i>
