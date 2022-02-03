@@ -7,6 +7,7 @@
             <th>Loadnumber</th>
             <th>Broker</th>
             <th>Driver</th>
+            <th>Truck</th>
             <th>Pickfrom</th>
             <th>Destination</th>
             <th>Rate</th>
@@ -22,6 +23,7 @@
                 <td>{{ $load->loadNumber }}</td>
                 <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
                 <td>{{ $load->driver_id != null ? "" .$load->driver->lastName." " .$load->driver->firstName : '---' }}</td>
+                <td>{{ $load->truck_id != null ? $load->truck->truckName : '---' }}</td>
                 <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                 <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                 <td>{{ $load->rate }}</td>
