@@ -21,7 +21,7 @@
                 <td>{{ $load->carrier_id  != null ? $load->carrier->name : '---'  }}</td>
                 <td>{{ $load->loadNumber }}</td>
                 <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
-                <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
+                <td>{{ $load->driver_id != null ? "" .$load->driver->lastName." " .$load->driver->firstName : '---' }}</td>
                 <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                 <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                 <td>{{ $load->rate }}</td>

@@ -84,7 +84,7 @@
         <select name="truck_id" id="truck_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($trucks as $t)
-                <option {{ (isset($load) && $load->truck_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->truckName}}</option>
+                <option {{ (isset($load) && $load->truck_id == $t->id ) ? "selected" : "" }} value="{{$t->id}}">{{$t->truckName}}</option>
              @endforeach
         </select>
     <!-- medium modal -->
@@ -114,7 +114,7 @@
         <select name="carrier_id" id="carrier_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($carriers as $t)
-                <option {{ (isset($load) && $load->carrier_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
+                <option {{ (isset($load) && $load->carrier_id == $t->id )? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
             @endforeach
         </select>
     </div>
@@ -139,7 +139,7 @@
         <select name="pickFrom_id" id="pickFrom_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($pickFroms as $t)
-                <option {{ (isset($load) && $load->pickFrom_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
+                <option {{ (isset($load) && $load->pickFrom_id == $t->id) ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
             @endforeach
         </select>
     <!-- medium modal -->
@@ -225,7 +225,7 @@
         <select name="destination_id" id="destination_id" class="form-control" required>
             <option>-- Choose --</option>
             @foreach($destinations as $t)
-                <option {{ (isset($load) && $load->destination_id) == $t->id ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
+                <option {{ (isset($load) && $load->destination_id == $t->id) ? "selected" : "" }} value="{{$t->id}}">{{$t->name}}</option>
             @endforeach
         </select>
 
