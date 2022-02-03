@@ -102,6 +102,8 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('othersBalance', [BalanceController::class, 'othersBalance'])->name("othersBalance");
 
+    Route::get('inOut/{month?}', [BalanceController::class, 'inOut'])->name("inOut");
+
     Route::resource('driverPays', App\Http\Controllers\DriverPayController::class);
 
 

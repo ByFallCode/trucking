@@ -6,6 +6,7 @@
             <th>Carrier</th>
         <th>Paymenttype</th>
         <th>Amount</th>
+        <th>Notes</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -14,8 +15,9 @@
             <tr>
                 <td>{{ $carrierPay->balancePay }}</td>
                 <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
-            <td>{{ $carrierPay->paymentType }}</td>
-            <td>{{ $carrierPay->amount }}</td>
+                <td>{{ $carrierPay->paymentType }}</td>
+                <td>{{ $carrierPay->amount }}</td>
+                <td>{{ $carrierPay->notes }}</td>
                 <td>
                     {!! Form::open(['route' => ['carrierPays.destroy', $carrierPay->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>

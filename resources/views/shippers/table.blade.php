@@ -6,7 +6,6 @@
         <th>Adresse</th>
         <th>City</th>
         <th>Telephone</th>
-        <th>Created by</th>
         <th>Created at</th>
             <th>Action</th>
         </tr>
@@ -18,7 +17,6 @@
             <td>{{ $shipper->adresse }}</td>
             <td>{{ $shipper->city }}</td>
             <td>{{ $shipper->telephone }}</td>
-            <td>{{ $shipper->created_by->name }}</td>
             <td>{{ $shipper->created_at }}</td>
                 <td>
                     {!! Form::open(['route' => ['shippers.destroy', $shipper->id], 'method' => 'delete']) !!}

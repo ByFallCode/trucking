@@ -13,6 +13,7 @@
             <th>Advance</th>
             <th>Insurance</th>
             <th>Dentention</th>
+            <th>Notes</th>
             <th>Total</th>
             <th>Action</th>
         </tr>
@@ -43,7 +44,8 @@
             <td>{{ $driverPay->advance }}</td>
             <td>{{ $driverPay->insurance }}</td>
             <td>{{ $driverPay->detention }}</td>
-            <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
+                <td>{{ $driverPay->notes }}</td>
+                <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
                 @if($driverPay->loadModel->isPayDriver == 1 )
                     <td>
                         <a href="{{ route('driverPays.edit', $driverPay->id) }}" class='btn btn-warning btn-sm mx-2'>
