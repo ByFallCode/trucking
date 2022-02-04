@@ -21,6 +21,10 @@
                 <td>
                     {!! Form::open(['route' => ['carrierPays.destroy', $carrierPay->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>
+                        {{--<a href="{{ route('carrierPays.show', [$carrierPay->id]) }}"
+                           class='btn btn-success'>
+                            <i class="far fa-eye"></i>
+                        </a>--}}
                         <a href="{{ route('carrierPays.edit', [$carrierPay->id]) }}"
                            class='btn btn-warning'>
                             <i class="far fa-edit"></i>
