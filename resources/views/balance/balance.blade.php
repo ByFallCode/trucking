@@ -121,7 +121,7 @@
                         <!-- /.card-header -->
                         <div class="card-body table-responsive">
                             <div class="row">
-                                <div class="col-md-9">
+                                <div class="col-md-6">
                                     <h3 class="text-center">Loads paids</h3>
                                     <div class="table-responsive border p-2"  style="height: 270px;">
                                         <table class="table example2 table-head-fixed text-nowrap table-bordered table-striped text-center">
@@ -129,40 +129,30 @@
                                             <tr>
                                                 <th>Load Number</th>
                                                 <th>Broker</th>
-                                                <th>Driver</th>
-                                                <th>Pick from</th>
-                                                <th>Destination</th>
                                                 <th>Rate</th>
                                                 <th>Saved at</th>
-                                                <th>Action</th>
                                             </tr>
                                             </thead>
                                             <tbody>
                                             @isset($availablebalance)
                                                 @foreach($availablebalance as $load)
                                                     <tr>
-                                                        <td>{{ $load->loadNumber }}</td>
-                                                        <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
-                                                        <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
-                                                        <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
-                                                        <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
-                                                        <td>{{ $load->rate }}</td>
-                                                        <td>{{ $load->create_at }}</td>
                                                         <td>
-                                                            <div class='btn-group'>
-                                                                <a href="{{ route('showLoad', [$load->id]) }}"
-                                                                   class='btn btn-primary btn-sm mx-2'>
-                                                                    <i class="far fa-eye"></i>
-                                                                </a>
-                                                            </div>
-                                                            {!! Form::close() !!}
+                                                            <a target="_blank" class="text-dark" href="{{ route('loads.show', [$load->loadNumber]) }}" style="text-decoration: underline;">
+                                                                {{ $load->loadNumber }}
+                                                                <i class="fa fa-external-link-alt"></i>
+
+                                                            </a>
                                                         </td>
+                                                        <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
+                                                        <td>{{ $load->rate }}</td>
+                                                        <td>{{ date_format($load->created_at, 'm-d-Y') }}</td>
                                                     </tr>
                                                 @endforeach
                                             @endisset
                                             <tr class="border">
-                                                <td colspan="5" class="bg-success"><h5>Total</h5></td>
-                                                <td colspan="3" class="text-bold text-light bg-info">{{$availablebalanceM}}</td>
+                                                <td colspan="2" class="bg-success"><h5>Total</h5></td>
+                                                <td colspan="2" class="text-bold text-light bg-info">{{$availablebalanceM}}</td>
                                             </tr>
                                             </tbody>
                                         </table>
@@ -195,6 +185,40 @@
                                             <tr class="border">
                                                 <td class="bg-warning"><h5>Total</h5></td>
                                                 <td class="text-bold text-light bg-teal">{{$sumDriverPaids}}</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <h3 class="text-center">Assurance</h3>
+                                    <div class="table-responsive border p-2"  style="height: 270px;">
+                                        <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                            <thead>
+                                            <tr class="text-dark">
+                                                <th>Load Number</th>
+                                                <th>Amount</th>
+                                                <th>Date</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach($driverPays as $driverPay)
+                                                <tr>
+                                                    <td>
+                                                        <a target="_blank" class="text-dark" href="{{ route('driverPays.show', [$driverPay->id]) }}" style="text-decoration: underline;">
+                                                            {{ $driverPay->loadModel->loadNumber }}
+                                                            <i class="fa fa-external-link-alt"></i>
+
+                                                        </a>
+                                                    </td>
+                                                    <td>{{ $driverPay->insurance != null ? $driverPay->insurance : 0 }}</td>
+                                                    <td>{{ date_format($driverPay->created_at, 'm-d-Y') }}</td>
+                                                </tr>
+                                            @endforeach
+                                            <tr class="border">
+                                                <td class="bg-warning"><h5>Total</h5></td>
+                                                <td class="text-bold text-light bg-teal" colspan="2">{{$sumInsurance}}</td>
                                             </tr>
                                             </tbody>
                                         </table>

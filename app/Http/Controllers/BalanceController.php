@@ -80,20 +80,30 @@ class BalanceController extends Controller
             foreach ($availablebalance as $load) {
                 $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if ($driverPay != null) {
-                    $sumab -= $driverPay->amount;
+                    $sumab -= ($driverPay->amount - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay);
                     array_push($driverPays, $driverPay);
                 }
             }
         }
 
         $sumDriverPaids = 0;
+        $sumInsurance = 0;
         if(count($driverPays) != 0) {
             foreach ($driverPays as $l) {
                 $sumDriverPaids += $l->amount;
+                $sumInsurance += $l->insurance;
             }
         }
 
-        return view('balance.othersBalance')->with(compact('availablebalance','availablebalanceM', 'sumDriverPaids', 'driverPays',  'pendingbalance', 'sumpb', 'sumab'));
+        $carrierPays = CarrierPay::where('balancePay', 'others')->get();
+
+        if ($carrierPays != null) {
+            foreach ($carrierPays as $carrierPay) {
+                $sumab -= $carrierPay->amount;
+            }
+        }
+
+        return view('balance.othersBalance')->with(compact('availablebalance', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays',  'pendingbalance', 'sumpb', 'sumab'));
     }
 
     public function k2mBalance()
@@ -122,7 +132,8 @@ class BalanceController extends Controller
             foreach ($availablebalance as $load) {
                 $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if ($driverPay != null) {
-                    $sumab -= $driverPay->amount;
+                    $sumab -= ($driverPay->amount - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay);
+
                     array_push($driverPays, $driverPay);
                 }
             }
@@ -138,13 +149,15 @@ class BalanceController extends Controller
         }
 
         $sumDriverPaids = 0;
+        $sumInsurance = 0;
         if(count($driverPays) != 0) {
             foreach ($driverPays as $l) {
                 $sumDriverPaids += $l->amount;
+                $sumInsurance += $l->insurance;
             }
         }
 
-        return view('balance.k2mBalance')->with(compact('availablebalance', 'availablebalanceM', 'sumDriverPaids', 'driverPays', 'pendingbalance', 'sumpb', 'sumab'));
+        return view('balance.k2mBalance')->with(compact('availablebalance', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays', 'pendingbalance', 'sumpb', 'sumab'));
     }
 
     public function showLoad($id)
@@ -195,7 +208,7 @@ class BalanceController extends Controller
         $lumpers = Lumper::whereMonth("created_at", $month)->get();
         $driverPays = DriverPay::whereMonth("created_at", $month)->get();
         $availablebalance = Load::whereMonth("created_at", $month)->where('carrier_id', 1)->where('paid', 1)->get();
-        $carrierPays = CarrierPay::where('id', 1)->whereMonth("created_at", $month)->get();
+        $carrierPays = CarrierPay::whereMonth("created_at", $month)->where('balancePay', 'k2m')->get();
 
         if (count($lumpers) != 0) {
             foreach ($lumpers as $l) {
@@ -216,7 +229,13 @@ class BalanceController extends Controller
             }
         }
 
-        return view("balance.inOutK2M")->with(compact('sumIn', 'month', 'sumOut', 'lumpers', 'driverPays', 'availablebalance', 'carrierPays'));
+        if ($carrierPays != null) {
+            foreach ($carrierPays as $carrierPay) {
+                $sumOut += $carrierPay->amount;
+            }
+        }
+
+        return view("balance.inOutK2M")->with(compact('sumIn', 'carrierPays', 'month', 'sumOut', 'lumpers', 'driverPays', 'availablebalance', 'carrierPays'));
     }
     public function inOutARM($month = null)
     {
@@ -236,7 +255,7 @@ class BalanceController extends Controller
         $lumpers = Lumper::whereMonth("created_at", $month)->get();
         $driverPays = DriverPay::whereMonth("created_at", $month)->get();
         $availablebalance = Load::whereMonth("created_at", $month)->where('carrier_id','!=', 1)->where('paid', 1)->get();
-        $carrierPays = CarrierPay::whereMonth("created_at", $month)->where('id','!=', 1)->get();
+        $carrierPays = CarrierPay::whereMonth("created_at", $month)->where('balancePay', 'others')->get();
 
 
         if (count($lumpers) != 0) {
@@ -258,6 +277,12 @@ class BalanceController extends Controller
             }
         }
 
-        return view("balance.inOutARM")->with(compact('sumIn', 'month', 'sumOut', 'lumpers', 'driverPays', 'availablebalance', 'carrierPays'));
+        if ($carrierPays != null) {
+            foreach ($carrierPays as $carrierPay) {
+                $sumOut += $carrierPay->amount;
+            }
+        }
+
+        return view("balance.inOutARM")->with(compact('sumIn', 'carrierPays',  'month', 'sumOut', 'lumpers', 'driverPays', 'availablebalance', 'carrierPays'));
     }
 }
