@@ -80,7 +80,7 @@ class BalanceController extends Controller
             foreach ($availablebalance as $load) {
                 $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if ($driverPay != null) {
-                    $sumab -= ($driverPay->amount - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay);
+                    $sumab -= ($driverPay->amount);
                     array_push($driverPays, $driverPay);
                 }
             }
@@ -132,7 +132,7 @@ class BalanceController extends Controller
             foreach ($availablebalance as $load) {
                 $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if ($driverPay != null) {
-                    $sumab -= ($driverPay->amount - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay);
+                    $sumab -= ($driverPay->amount);
 
                     array_push($driverPays, $driverPay);
                 }
