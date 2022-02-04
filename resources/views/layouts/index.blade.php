@@ -91,6 +91,7 @@
                                         <th>Pick from</th>
                                         <th>Destination</th>
                                         <th>Rate</th>
+                                        <th>Date</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -104,6 +105,7 @@
                                                 <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                                 <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                                 <td>{{ $load->rate }}</td>
+                                                <td>{{ date_format($load->created_at, 'm-d-Y') }}</td>
                                                 <td>
                                                     {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                                                     <div class='btn-group'>
@@ -153,6 +155,7 @@
                                         <th>Pick from</th>
                                         <th>Destination</th>
                                         <th>Rate</th>
+                                        <th>Date</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -166,6 +169,7 @@
                                             <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                             <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                             <td>{{ $load->rate }}</td>
+                                            <td>{{ date_format($load->created_at, 'm-d-Y') }}</td>
                                             <td>
                                                 {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                                                 <div class='btn-group'>
