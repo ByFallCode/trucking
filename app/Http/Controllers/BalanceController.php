@@ -221,7 +221,7 @@ class BalanceController extends Controller
                 $sumIn += $driverPay->detention;
             }
         }
-        //dd($availablebalance);
+        dd($availablebalance);
 
         if (count($availablebalance) != 0) {
             foreach ($availablebalance as $l) {
