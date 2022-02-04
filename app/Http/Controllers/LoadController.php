@@ -8,6 +8,7 @@ use App\Models\Carriers;
 use App\Models\Destination;
 use App\Models\Driver;
 use App\Models\DriverPay;
+use App\Models\Load;
 use App\Models\Lumper;
 use App\Models\PickFrom;
 use App\Models\Shipper;
@@ -87,6 +88,12 @@ class LoadController extends AppBaseController
     public function store(CreateLoadRequest $request)
     {
         $input = $request->all();
+
+        if ($this->ifExist($request->loadNumber)) {
+            Flash::error('Load with this load number is already saved');
+
+            return redirect()->back()->withInput($input);
+        }
 
         //dd($request);
 
@@ -291,5 +298,15 @@ class LoadController extends AppBaseController
         Flash::success('Load deleted successfully.');
 
         return redirect(route('loads.index'));
+    }
+
+    public function ifExist($loadNumber)
+    {
+        $load = Load::where('loadNumber', $loadNumber)->first();
+        //dd($load);
+        if($load != null)
+            return true;
+        else
+            return false;
     }
 }

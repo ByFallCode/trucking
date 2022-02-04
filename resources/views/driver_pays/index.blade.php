@@ -30,6 +30,7 @@
                             <th>Driver</th>
                             <th>Rate</th>
                             <th>Miles</th>
+                            <th>Saved at</th>
                             <th>Action</th>
                         </tr>
                         </thead>
@@ -49,6 +50,7 @@
                                 <td>{{ $load->driver_id != null ? $load->driver->firstName : '---' }} {{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                 <td>{{ $load->rate }}</td>
                                 <td>{{ $load->miles }}</td>
+                                <td>{{ date_format($load->created_at, 'm-d-Y') }}</td>
                                 <td>
 
                                     <div class='btn-group'>

@@ -14,7 +14,7 @@
             <li class="nav-item border mr-1">
                 <a href="{{ route('pickFroms.index') }}"
                    class=" nav-link font-weight-bold {{ Request::is('pickFroms*') ? 'active' : '' }}">
-                    &nbsp;Pick Froms
+                    &nbsp;Pick
                 </a>
             </li>
 
@@ -76,15 +76,20 @@
                 </div>
             </li>
             <li class="nav-item dropdown nav-item border mr-1">
-                <a class="nav-link font-weight-bold {{ Request::is('lumpers*') ? 'active' : '' }} dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Views</a>
+                <a class="nav-link font-weight-bold dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Views</a>
                 <div class="dropdown-menu bg-success" aria-labelledby="dropdown08">
                     <a class="dropdown-item text-light border" href="{{ route('listeLumperPay') }}">LUMPER</a>
                     <a class="dropdown-item text-light border" href="{{ route('listeDriverPay') }}">DRIVER PAY</a>
-                    <a class="dropdown-item text-light border" href="{{ url('inOut', null) }}">IN / Out</a>
+                    <a class="dropdown-item text-light border" href="{{ url('inOutK2M', null) }}">K2M TRANSACTIONS</a>
+                    <a class="dropdown-item text-light border" href="{{ url('inOutARM', null) }}">ARM TRANSACTIONS</a>
                 </div>
             </li>
-            <li class="nav-item border mr-1">
-                <a class=" nav-link font-weight-bold {{ Request::is('trucks*') ? 'active' : '' }}" href="{{ route('balance') }}">Virtual bank</a>
+            <li class="nav-item dropdown nav-item border">
+                <a class="nav-link font-weight-bold dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bank</a>
+                <div class="dropdown-menu bg-success" aria-labelledby="dropdown08">
+                    <a class="dropdown-item text-light border" href="{{ route('k2mBalance') }}">K2M</a>
+                    <a class="dropdown-item text-light border" href="{{ route('othersBalance') }}">ARM</a>
+                </div>
             </li>
         </ul>
         <span class="nav-item dropdown user-menu">

@@ -7,35 +7,61 @@
         <div class="row">
             <div class="col-12 col-md-12 col-lg-12 order-2 order-md-1">
                 <div class="row">
-                    <div class="col-12 col-sm-3">
+                    <div class="col-12 col-sm-2">
                         <div class="info-box bg-gradient-warning">
                             <div class="info-box-content">
                                 <span class="info-box-text text-center font-weight-bold text-dark">Today'sLoad</span>
-                                <span class="info-box-number text-center text-light mb-0">{{count($todayLoads)}}</span>
+                                <span class="info-box-number text-center text-light mb-0"><a class="text-light" href="#todayloads" style="text-decoration: underline">{{count($todayLoads)}}</a></span>
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-3">
+                    <div class="col-12 col-sm-2">
                         <div class="info-box bg-gradient-primary">
                             <div class="info-box-content">
                                 <span class="info-box-text text-center font-weight-bold text-dark">Paid Load</span>
-                                <span class="info-box-number text-center text-light mb-0">{{count($paidLoads)}}</span>
+                                <span class="info-box-number text-center text-light mb-0">
+                                    <a class="text-light" href="#paidLoads" style="text-decoration: underline">{{count($paidLoads)}}</a>
+                                </span>
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-3">
+                    <div class="col-12 col-sm-2">
                         <div class="info-box bg-gradient-success">
                             <div class="info-box-content">
                                 <span class="info-box-text text-center font-weight-bold text-dark">Unpaid Load</span>
-                                <span class="info-box-number text-center text-light mb-0">{{count($unpaidLoads)}}</span>
+                                <span class="info-box-number text-center text-light mb-0">
+                                    <a class="text-light" href="#unpaidLoads" style="text-decoration: underline">{{count($unpaidLoads)}}</a>
+                                </span>
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-3">
+                    <div class="col-12 col-sm-2">
                         <div class="info-box bg-gradient-teal">
                             <div class="info-box-content">
                                 <span class="info-box-text text-center font-weight-bold text-dark">Oil Change</span>
-                                <span class="info-box-number text-center text-light mb-0">{{count($unpaidLoads)}}</span>
+                                <span class="info-box-number text-center text-light mb-0">
+                                    <a class="text-light" href="#unpaidLoads" style="text-decoration: underline">{{count($unpaidLoads)}}</a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-2">
+                        <div class="info-box bg-gradient-navy">
+                            <div class="info-box-content">
+                                <span class="info-box-text text-center font-weight-bold text-light">K2M bank</span>
+                                <span class="info-box-number text-center text-light mb-0">
+                                    <a class="text-light" href="{{route('k2mBalance')}}">Check <i class="fa fa-eye"></i></a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-2">
+                        <div class="info-box bg-gradient-cyan">
+                            <div class="info-box-content">
+                                <span class="info-box-text text-center font-weight-bold text-dark">ARM bank</span>
+                                <span class="info-box-number text-center text-light mb-0">
+                                    <a class="text-light" href="{{route('othersBalance')}}" style="text-decoration: underline">Check <i class="fa fa-eye"></i></a>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -43,7 +69,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
-                            <div class="card-header bg-warning">
+                            <div class="card-header bg-warning" id="todayload">
                                 <h3 class="card-title">Today'sLoad</h3>
                                 <div class="card-tools">
                                     <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -105,7 +131,7 @@
                     </div>
                     <div class="col-12">
                         <div class="card">
-                            <div class="card-header bg-primary  text-center">
+                            <div class="card-header bg-primary  text-center" id="paidLoads">
                                 <h3 class="card-title">Paid Load</h3>
                                 <div class="card-tools">
                                     <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -167,7 +193,7 @@
                     </div>
                     <div class="col-12">
                         <div class="card">
-                            <div class="card-header bg-success">
+                            <div class="card-header bg-success" id="unpaidLoads">
                                 <h3 class="card-title">Unpaid load</h3>
                                 <div class="card-tools">
                                     <button type="button" class="btn btn-tool" data-card-widget="collapse">
@@ -229,7 +255,7 @@
                     </div>
                     <div class="col-12">
                         <div class="card">
-                            <div class="card-header bg-teal">
+                            <div class="card-header bg-teal" id="oilChanges">
                                 <h3 class="card-title">Oil Change</h3>
                                 <div class="card-tools">
                                     <button type="button" class="btn btn-tool" data-card-widget="collapse">

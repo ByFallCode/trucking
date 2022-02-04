@@ -1,0 +1,219 @@
+<div class="card-body">
+    <div class="row">
+        <div class="col-12 col-md-12 col-lg-12 order-2 order-md-1">
+            <div class="row">
+                <div class="col-6 pt-5">
+                    <div class="row">
+                        <div class="col-12 col-sm-6">
+                            <div class="info-box bg-gradient-warning">
+                                <div class="info-box-content">
+                                    <span class="info-box-text text-center font-weight-bold text-dark">PENDING BALANCE</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{count($pendingbalance)}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="info-box bg-gradient-primary">
+                                <div class="info-box-content">
+                                    <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{count($availablebalance)}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 border p-2 text-center mb-3">
+                    <h5 style="text-decoration: underline" class="text-success">Balance</h5>
+                    <div class="row">
+                        <div class="col-12 col-sm-6">
+                            <div class="info-box bg-gradient-warning">
+                                <div class="info-box-content">
+                                    <span class="info-box-text text-center font-weight-bold text-dark">PENDING BALANCE SUM</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$sumpb}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="info-box bg-gradient-primary">
+                                <div class="info-box-content">
+                                    <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE SUM</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$sumab}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-warning">
+                            <h3 class="card-title">PENDING BALANCE</h3>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- /.card-header -->
+                        <div class="card-body table-responsive" style="height: 300px;">
+                            <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                <thead>
+                                <tr>
+                                    <th>Load Number</th>
+                                    <th>Broker</th>
+                                    <th>Driver</th>
+                                    <th>Pick from</th>
+                                    <th>Destination</th>
+                                    <th>Rate</th>
+                                    <th>Saved at</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @isset($pendingbalance)
+                                    @foreach($pendingbalance as $load)
+                                        <tr>
+                                            <td>{{ $load->loadNumber }}</td>
+                                            <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
+                                            <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
+                                            <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
+                                            <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
+                                            <td>{{ $load->rate }}</td>
+                                            <td>{{ $load->created_at }}</td>
+                                            <td>
+                                                <div class='btn-group'>
+                                                    <a href="{{ route('showLoad', [$load->id]) }}"
+                                                       class='btn btn-primary btn-sm mx-2'>
+                                                        <i class="far fa-eye"></i>
+                                                    </a>
+                                                </div>
+                                                {!! Form::close() !!}
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @endisset
+                                <tr class="border">
+                                    <td colspan="5" class="bg-success"><h5>Total</h5></td>
+                                    <td colspan="3" class="text-bold text-light bg-info">{{$sumpb}}</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-primary  text-center">
+                            <h3 class="card-title">AVAILABLE BALANCE</h3>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- /.card-header -->
+                        <div class="card-body table-responsive">
+                            <div class="row">
+                                <div class="col-md-9">
+                                    <h3 class="text-center">Loads paids</h3>
+                                    <div class="table-responsive border p-2"  style="height: 270px;">
+                                        <table class="table example2 table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                            <thead>
+                                            <tr>
+                                                <th>Load Number</th>
+                                                <th>Broker</th>
+                                                <th>Driver</th>
+                                                <th>Pick from</th>
+                                                <th>Destination</th>
+                                                <th>Rate</th>
+                                                <th>Saved at</th>
+                                                <th>Action</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @isset($availablebalance)
+                                                @foreach($availablebalance as $load)
+                                                    <tr>
+                                                        <td>{{ $load->loadNumber }}</td>
+                                                        <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
+                                                        <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
+                                                        <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
+                                                        <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
+                                                        <td>{{ $load->rate }}</td>
+                                                        <td>{{ $load->create_at }}</td>
+                                                        <td>
+                                                            <div class='btn-group'>
+                                                                <a href="{{ route('showLoad', [$load->id]) }}"
+                                                                   class='btn btn-primary btn-sm mx-2'>
+                                                                    <i class="far fa-eye"></i>
+                                                                </a>
+                                                            </div>
+                                                            {!! Form::close() !!}
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            @endisset
+                                            <tr class="border">
+                                                <td colspan="5" class="bg-success"><h5>Total</h5></td>
+                                                <td colspan="3" class="text-bold text-light bg-info">{{$availablebalanceM}}</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-3">
+                                    <h3 class="text-center">Driver paids</h3>
+                                    <div class="table-responsive border p-2"  style="height: 270px;">
+                                        <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                            <thead>
+                                            <tr class="text-dark">
+                                                <th>Load Number</th>
+                                                <th>Amount</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach($driverPays as $driverPay)
+                                                <tr>
+                                                    <td>
+                                                        <a target="_blank" class="text-dark" href="{{ route('loads.show', [$driverPay->loadModel->id]) }}" style="text-decoration: underline;">
+                                                            {{ $driverPay->loadModel->loadNumber }}
+                                                            <i class="fa fa-external-link-alt"></i>
+
+                                                        </a>
+                                                    </td>
+                                                    <td>{{ $driverPay->amount }}</td>
+                                                </tr>
+                                            @endforeach
+                                            <tr class="border">
+                                                <td class="bg-warning"><h5>Total</h5></td>
+                                                <td class="text-bold text-light bg-teal">{{$sumDriverPaids}}</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-12 col-lg-4 order-1 order-md-2">
+
+        </div>
+    </div>
+</div>
+<!-- /.card-body -->

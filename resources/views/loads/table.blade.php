@@ -12,6 +12,7 @@
             <th>Destination</th>
             <th>Rate</th>
             <th>Miles</th>
+            <th>Saved at</th>
             <th>Action</th>
         </tr>
         </thead>
@@ -28,6 +29,7 @@
                 <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                 <td>{{ $load->rate }}</td>
                 <td>{{ $load->miles }}</td>
+                <td>{{ date_format($load->created_at, 'm-d-Y') }}</td>
                 <td>
                     {!! Form::open(['route' => ['loads.destroy', $load->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>
