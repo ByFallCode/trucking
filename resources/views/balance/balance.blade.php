@@ -37,7 +37,7 @@
                             <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE SUM</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{$sumab}}</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM}}</span>
                                 </div>
                             </div>
                         </div>
@@ -94,11 +94,13 @@
                                         </tr>
                                     @endforeach
                                 @endisset
-                                <tr class="border">
-                                    <td colspan="5" class="bg-success"><h5>Total</h5></td>
-                                    <td colspan="3" class="text-bold text-light bg-info">{{$sumpb}}</td>
-                                </tr>
                                 </tbody>
+                            </table>
+                            <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                <tr>
+                                    <td class="bg-success">total</td>
+                                    <td class="bg-warning">{{$pendingbalance->sum('rate')}}</td>
+                                </tr>
                             </table>
                         </div>
                         <!-- /.card-body -->
@@ -150,11 +152,13 @@
                                                     </tr>
                                                 @endforeach
                                             @endisset
-                                            <tr class="border">
-                                                <td colspan="2" class="bg-success"><h5>Total</h5></td>
-                                                <td colspan="2" class="text-bold text-light bg-info">{{$availablebalanceM}}</td>
-                                            </tr>
                                             </tbody>
+                                        </table>
+                                        <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                            <tr>
+                                                <td class="bg-success">total</td>
+                                                <td class="bg-warning">{{$availablebalanceM}}</td>
+                                            </tr>
                                         </table>
                                     </div>
 
@@ -182,11 +186,13 @@
                                                     <td>{{ $driverPay->amount }}</td>
                                                 </tr>
                                             @endforeach
-                                            <tr class="border">
-                                                <td class="bg-warning"><h5>Total</h5></td>
-                                                <td class="text-bold text-light bg-teal">{{$sumDriverPaids}}</td>
-                                            </tr>
                                             </tbody>
+                                        </table>
+                                        <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                            <tr>
+                                                <td class="bg-success">total</td>
+                                                <td class="bg-warning">{{ $sumDriverPaids  }}</td>
+                                            </tr>
                                         </table>
                                     </div>
 
@@ -216,11 +222,13 @@
                                                     <td>{{ date_format($driverPay->created_at, 'm-d-Y') }}</td>
                                                 </tr>
                                             @endforeach
-                                            <tr class="border">
-                                                <td class="bg-warning"><h5>Total</h5></td>
-                                                <td class="text-bold text-light bg-teal" colspan="2">{{$sumInsurance}}</td>
-                                            </tr>
                                             </tbody>
+                                        </table>
+                                        <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                            <tr>
+                                                <td class="bg-success">total</td>
+                                                <td class="bg-warning">{{ $sumInsurance  }}</td>
+                                            </tr>
                                         </table>
                                     </div>
 

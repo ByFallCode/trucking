@@ -81,6 +81,7 @@ class BalanceController extends Controller
                 $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if ($driverPay != null) {
                     $sumab -= ($driverPay->amount);
+                    $availablebalanceM -= ($driverPay->loadModel->rate*3)/100;
                     array_push($driverPays, $driverPay);
                 }
             }
@@ -124,6 +125,8 @@ class BalanceController extends Controller
         $availablebalance = Load::where('carrier_id', 1)->where('paid', 1)->get();
         $availablebalanceM = Load::where('carrier_id', 1)->where('paid', 1)->sum('rate');
         $sumab = 0;
+
+
         if (count($availablebalance) != 0) {
             foreach ($availablebalance as $l) {
                 $sumab += $l->rate;
@@ -133,7 +136,7 @@ class BalanceController extends Controller
                 $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if ($driverPay != null) {
                     $sumab -= ($driverPay->amount);
-
+                    $availablebalanceM -= ($driverPay->loadModel->rate*3)/100;
                     array_push($driverPays, $driverPay);
                 }
             }

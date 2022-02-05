@@ -1,6 +1,6 @@
 <div class="table-responsive px-4 py-4">
     <table id="example1" class="table table-bordered table-striped text-center">
-     <thead>
+        <thead>
         <tr>
             <th>Load Number</th>
             <th>Load Rate</th>
@@ -9,6 +9,10 @@
             <th>Paid by</th>
             <th>Amount</th>
             <th>Dentention</th>
+            <th>Bank fee</th>
+{{--
+            <th>Lumper</th>
+--}}
             <th>Notes</th>
             <th>Total</th>
             <th>Action</th>
@@ -18,26 +22,31 @@
         @foreach($driverPays as $driverPay)
             <tr>
                 <td>
-                    <a target="_blank" href="{{ route('loads.show', [$driverPay->loadModel->id]) }}" style="text-decoration: underline;">
+                    <a target="_blank" href="{{ route('loads.show', [$driverPay->loadModel->id]) }}"
+                       style="text-decoration: underline;">
                         {{ $driverPay->loadModel->loadNumber }}
                         <i class="fa fa-external-link-alt"></i>
 
                     </a>
                 </td>
                 <td>
-                        {{ $driverPay->loadModel->rate }}
+                    {{ $driverPay->loadModel->rate }}
                 </td>
                 <td>
-                        {{ $driverPay->loadModel->driver->firstName }} {{ $driverPay->loadModel->driver->lastName }}
+                    {{ $driverPay->loadModel->driver->firstName }} {{ $driverPay->loadModel->driver->lastName }}
                 </td>
                 <td>
-                        {{ $driverPay->loadModel->miles }}
+                    {{ $driverPay->loadModel->miles }}
                 </td>
-            <td>{{ $driverPay->paymentMethod }}</td>
-            <td>{{ $driverPay->amount }}</td>
-            <td>{{ $driverPay->detention }}</td>
+                <td>{{ $driverPay->paymentMethod }}</td>
+                <td>{{ $driverPay->amount }}</td>
+                <td>{{ $driverPay->detention }}</td>
+                <td>{{ ($driverPay->loadModel->rate*3)/100 }}</td>
+{{--
+                <td>{{ $driverPay->loadModel->lumpers->sum('lumper')}}</td>
+--}}
                 <td>{{ $driverPay->notes }}</td>
-                <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
+                <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay - ($driverPay->loadModel->rate*3)/100}}</td>
                 @if($driverPay->loadModel->isPayDriver == 1 )
                     <td>
                         <div class='btn-group'>
@@ -50,7 +59,7 @@
                             </a>
                         </div>
                     </td>
-                    @else
+                @else
                 @endif
             </tr>
         @endforeach
