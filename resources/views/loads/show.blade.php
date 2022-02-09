@@ -8,6 +8,8 @@
                     <h4>Load Details</h4>
                 </div>
                 <div class="col-sm-6 text-right">
+                    <a href="{{ route('printLoad', $load->id) }}" target="_blank" class="btn btn-warning">Print load <i class="fa fa-print"></i></a>
+
                     <a href="{{ route('loads.index') }}" class="btn btn-success mr-3">
                         <i class="fa fa-chevron-left"></i> Back
                     </a>

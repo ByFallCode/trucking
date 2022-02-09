@@ -75,16 +75,6 @@ class BalanceController extends Controller
             foreach ($availablebalance as $l) {
                 $sumab += $l->rate;
             }
-
-
-            foreach ($availablebalance as $load) {
-                $driverPay = DriverPay::where('load_id', $load->id)->first();
-                if ($driverPay != null) {
-                    $sumab -= ($driverPay->amount);
-                    $availablebalanceM -= ($driverPay->loadModel->rate*3)/100;
-                    array_push($driverPays, $driverPay);
-                }
-            }
         }
 
         $sumDriverPaids = 0;
@@ -104,7 +94,7 @@ class BalanceController extends Controller
             }
         }
 
-        return view('balance.othersBalance')->with(compact('availablebalance', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays',  'pendingbalance', 'sumpb', 'sumab'));
+        return view('balance.othersBalance')->with(compact('availablebalance', 'carrierPays', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays',  'pendingbalance', 'sumpb', 'sumab'));
     }
 
     public function k2mBalance()
@@ -114,6 +104,9 @@ class BalanceController extends Controller
 
         $driverPays = [];
 
+        /*
+         * calcul of pending balance
+         */
 
         $pendingbalance = Load::where('carrier_id', 1)->where('paid', 0)->get();
         $sumpb = 0;
@@ -122,26 +115,16 @@ class BalanceController extends Controller
                 $sumpb += $l->rate;
             }
         }
+        /*
+         * end of calcul of pending balance
+         */
+
+        /*
+         * calcule of available balance
+         */
         $availablebalance = Load::where('carrier_id', 1)->where('paid', 1)->get();
         $availablebalanceM = Load::where('carrier_id', 1)->where('paid', 1)->sum('rate');
         $sumab = 0;
-
-
-        if (count($availablebalance) != 0) {
-            foreach ($availablebalance as $l) {
-                $sumab += $l->rate;
-            }
-
-            foreach ($availablebalance as $load) {
-                $driverPay = DriverPay::where('load_id', $load->id)->first();
-                if ($driverPay != null) {
-                    $sumab -= ($driverPay->amount);
-                    $availablebalanceM -= ($driverPay->loadModel->rate*3)/100;
-                    array_push($driverPays, $driverPay);
-                }
-            }
-        }
-
 
         $carrierPays = CarrierPay::where('balancePay', 'k2m')->get();
 
@@ -160,7 +143,7 @@ class BalanceController extends Controller
             }
         }
 
-        return view('balance.k2mBalance')->with(compact('availablebalance', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays', 'pendingbalance', 'sumpb', 'sumab'));
+        return view('balance.k2mBalance')->with(compact('availablebalance', 'carrierPays', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays', 'pendingbalance', 'sumpb', 'sumab'));
     }
 
     public function showLoad($id)

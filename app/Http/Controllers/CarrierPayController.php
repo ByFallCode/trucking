@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateCarrierPayRequest;
 use App\Http\Requests\UpdateCarrierPayRequest;
+use App\Models\CarrierPay;
 use App\Models\Carriers;
+use App\Models\DriverPay;
 use App\Repositories\CarrierPayRepository;
 use App\Http\Controllers\AppBaseController;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Flash;
 use Response;
@@ -28,6 +31,17 @@ class CarrierPayController extends AppBaseController
      *
      * @return Response
      */
+    public function searchCarrierPayBy2Date(Request $request)
+    {
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $carrierPays = CarrierPay::whereBetween('created_at', [Carbon::create($first), Carbon::create($second)])->get();
+
+
+        return view('carrier_pays.index')
+            ->with(compact('first', 'second', 'carrierPays'));
+    }
+
     public function index(Request $request)
     {
         $carrierPays = $this->carrierPayRepository->all();

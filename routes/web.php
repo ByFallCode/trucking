@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\BalanceController;
+use App\Http\Controllers\CarrierPayController;
 use App\Http\Controllers\CarriersController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\DriverController;
@@ -70,6 +71,14 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::post('searchBy2Date', [CarriersController::class, 'searchBy2Date'])->name("searchBy2Date");
 
+    Route::post('searchLumperBy2Date', [LumperController::class, 'searchLumperBy2Date'])->name("searchLumperBy2Date");
+
+    Route::post('searchDriverPayBy2Date', [DriverPayController::class, 'searchDriverPayBy2Date'])->name("searchDriverPayBy2Date");
+
+    Route::post('searchBalanceBy2Date', [BalanceController::class, 'searchBalanceBy2Date'])->name("searchBalanceBy2Date");
+
+    Route::post('searchCarrierPayBy2Date', [CarrierPayController::class, 'searchCarrierPayBy2Date'])->name("searchCarrierPayBy2Date");
+
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
     Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
@@ -83,6 +92,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('showLoad/{id}', [BalanceController::class, 'showLoad'])->name("showLoad");
 
     Route::get('printCarrier/{id}', [CarriersController::class, 'printCarrier'])->name("printCarrier");
+
+    Route::get('printLoad/{id}', [LoadController::class, 'printLoad'])->name("printLoad");
 
     Route::get('printLoad/{id}', [BalanceController::class, 'printLoad'])->name("printLoad");
 
@@ -103,6 +114,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('othersBalance', [BalanceController::class, 'othersBalance'])->name("othersBalance");
 
     Route::get('inOutK2M/{month?}', [BalanceController::class, 'inOutK2M'])->name("inOutK2M");
+
     Route::get('inOutARM/{month?}', [BalanceController::class, 'inOutARM'])->name("inOutARM");
 
     Route::resource('driverPays', App\Http\Controllers\DriverPayController::class);

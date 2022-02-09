@@ -80,8 +80,9 @@
                 <div class="dropdown-menu bg-success" aria-labelledby="dropdown08">
                     <a class="dropdown-item text-light border" href="{{ route('listeLumperPay') }}">LUMPER</a>
                     <a class="dropdown-item text-light border" href="{{ route('listeDriverPay') }}">DRIVER PAY</a>
-                    <a class="dropdown-item text-light border" href="{{ url('inOutK2M', null) }}">K2M TRANSACTIONS</a>
+                    {{--<a class="dropdown-item text-light border" href="{{ url('inOutK2M', null) }}">K2M TRANSACTIONS</a>
                     <a class="dropdown-item text-light border" href="{{ url('inOutARM', null) }}">ARM TRANSACTIONS</a>
+                --}}
                 </div>
             </li>
             <li class="nav-item dropdown nav-item border">

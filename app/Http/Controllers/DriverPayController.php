@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateDriverPayRequest;
 use App\Http\Requests\UpdateDriverPayRequest;
+use App\Models\DriverPay;
 use App\Models\Load;
 use App\Models\Lumper;
 use App\Repositories\DriverPayRepository;
 use App\Http\Controllers\AppBaseController;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Flash;
 use Response;
@@ -54,6 +56,25 @@ class DriverPayController extends AppBaseController
 
         return view('driver_pays.listeDriverPay')
             ->with(compact('driverPays', 'unPayDriverLoads'));
+    }
+
+    public function searchDriverPayBy2Date(Request $request)
+    {
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $driverPays = DriverPay::whereBetween('created_at', [Carbon::create($first), Carbon::create($second)])->get();
+
+        foreach ($driverPays as $d) {
+            $lumpers = Lumper::where('load_id', $d->loadModel->id)->get();
+            foreach ($lumpers as $l) {
+                $d->loadModel->rate -= $l->lumper;
+            }
+        }
+
+        $unPayDriverLoads = Load::all();
+
+        return view('driver_pays.listeDriverPay')
+            ->with(compact('driverPays', 'unPayDriverLoads', 'first', 'second'));
     }
 
     /**

@@ -116,47 +116,164 @@
             </div>
         </div>
     </div>
-</div>
-<div class="row invoice-info border order-2 order-md-1">
-    <div class="col-sm-2 invoice-col border-right text-dark text-bold">
-        Rate confirmation
-        <address>
-            @if($load->rateConfirmation != null)
-                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->rateConfirmation) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
-            @else
-                <span class="text-danger">Not inserted</span>
-            @endif
-        </address>
-    </div>
-    <!-- /.col -->
-    <div class="col-sm-2 invoice-col border-right text-dark text-bold">
-        Build of loading
-        <address>
-            @if($load->buildOfLoading != null)
-                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->buildOfLoading) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
-            @else
-                <span class="text-danger">Not inserted</span>
-            @endif
-        </address>
-    </div>
-    <!-- /.col -->
-    <div class="col-sm-2 invoice-col border-right text-dark text-bold">
-        Invoice :
-        <address>
-            @if($load->invoice != null)
-                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->invoice) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
-            @else
-                <span class="text-danger">Not inserted</span>
-            @endif
-        </address>
 
-    </div>
-    <!-- /.col -->
-    <div class="col-sm-6 invoice-col  text-dark text-bold">
-        <b>Notes : </b><br>
+    <div class="row invoice-info border order-2 order-md-1">
+        <div class="col-sm-2 invoice-col border-right text-dark text-bold">
+            Rate confirmation
+            <address>
+                @if($load->rateConfirmation != null)
+                    <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->rateConfirmation) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+                @else
+                    <span class="text-danger">Not inserted</span>
+                @endif
+            </address>
+        </div>
         <!-- /.col -->
-        <textarea name="" id="" cols="30" rows="1" class="form-control">
+        <div class="col-sm-2 invoice-col border-right text-dark text-bold">
+            Build of loading
+            <address>
+                @if($load->buildOfLoading != null)
+                    <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->buildOfLoading) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+                @else
+                    <span class="text-danger">Not inserted</span>
+                @endif
+            </address>
+        </div>
+        <!-- /.col -->
+        <div class="col-sm-2 invoice-col border-right text-dark text-bold">
+            Invoice :
+            <address>
+                @if($load->invoice != null)
+                    <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-light" href="{{ URL::asset($load->invoice) }}">View details <i class="fa fa-external-link-alt"></i></a></span>
+                @else
+                    <span class="text-danger">Not inserted</span>
+                @endif
+            </address>
+
+        </div>
+        <!-- /.col -->
+        <div class="col-sm-6 invoice-col  text-dark text-bold">
+            <b>Notes : </b><br>
+            <!-- /.col -->
+            <textarea name="" id="" cols="30" rows="1" class="form-control">
             {{ $load->notes }}
         </textarea>
+        </div>
     </div>
-</div>
+
+    <div class="row invoice-info border order-2 order-md-1 mt-2">
+        <div class="col-sm-6 invoice-col border-right text-dark text-bold bg-info">
+            <h4 class="text-light text-center border">Expenses</h4>
+            <h6 class="text-light">Driver pay</h6>
+            <address>
+                @if($load->driverPays != null)
+                    <table class="table table-bordered table-striped text-center">
+                            <thead>
+                                <tr>
+                                    <th>Payment method</th>
+                                    <th>Amount</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($load->driverPays as $driverPay)
+                                <tr>
+                                    <td>{{ $driverPay->paymentMethod }}</td>
+                                    <td>{{  $driverPay->amount }}</td>
+                                    <td>{{ $driverPay->notes }}</td>
+                                </tr>
+                            @endforeach
+                            <tr class="bg-light text-success">
+                                <td>total</td>
+                                <td colspan="2">{{$load->driverPays->sum('amount')}}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                @endif
+                <div class="form-group row text-center">
+                    Bank fee <br>
+                    <input type="text" readonly class="form-control text-primary text-bold text-center" value="{{ ($load->lumpers->sum('lumper') + $load->driverPays->sum('detention') + $load->rate*3)/100 }}">
+                </div>
+            </address>
+        </div>
+        <div class="col-sm-6 invoice-col border-right text-dark text-bold bg-light">
+            <h4 class="text-center text-success border border-success">Benefice</h4>
+            <h6 class="text-success">Lumper</h6>
+            <address class="bg-light">
+                @if($load->lumpers != null)
+                        <table class="table table-bordered table-striped text-center">
+                            <thead>
+                            <tr>
+                                <th>Amount</th>
+                                <th>Notes</th>
+                                <th>Save at</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($load->lumpers as $lumpers)
+                                <tr>
+                                    <td>{{ $lumpers->lumper }}</td>
+                                    <td>{{ $lumpers->note }}</td>
+                                    <td>
+                                        {{ $lumpers->created_at}}
+                                    </td>
+                                </tr>
+                            @endforeach
+                            <tr class="bg-success text-light">
+                                <th>Total</th>
+                                <td colspan="2">{{ $load->lumpers->sum('lumper')}}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                @endif
+            </address>
+            <h6 class="text-success">Detention</h6>
+            <address class="bg-light">
+                @if($load->driverPays != null)
+                    <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                        <thead>
+                        <tr class="text-dark">
+                            <th>Amount</th>
+                            <th>Created at</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($load->driverPays as $driverPay)
+                            <tr>
+                                <td>{{ $driverPay->detention }}</td>
+                                <td>{{ $driverPay->created_at }}</td>
+                            </tr>
+                        @endforeach
+                        <tr class="bg-success text-light">
+                            <th>Total</th>
+                            <td colspan="2">{{ $load->driverPays->sum('detention')}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                @endif
+            </address>
+        </div>
+    </div>
+    <h3 class="text-center">Totals</h3>
+    <div class="row">
+        <div class="col-md-4 border px-3 py-2">
+            <div class="form-group row text-center">
+                <label for="" class="form-control bg-success text-light">TOTAL AFTER BANK FEE</label>
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->lumpers->sum('lumper') + $load->driverPays->sum('detention') + $load->rate) - ($load->lumpers->sum('lumper') + $load->driverPays->sum('detention') + $load->rate * 3 /100) }}">
+            </div>
+        </div>
+        <div class="col-md-4 border px-3 py-2">
+            <div class="form-group row text-center">
+                <label for="" class="form-control bg-success text-light">TOTAL AFTER DRIVER PAID</label>
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('amount') }}">
+            </div>
+        </div>
+        <div class="col-md-4 border px-3 py-2">
+            <div class="form-group row text-center">
+                <label for="" class="form-control bg-success text-light">TOTAL AFTER BANK FEE AND DRIVER PAID</label>
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('amount') - ($load->lumpers->sum('lumper') + $load->driverPays->sum('detention') + $load->rate * 3 /100)  }}">
+            </div>
+        </div>
+    </div>
+
+    </div>

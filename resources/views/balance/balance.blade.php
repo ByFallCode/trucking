@@ -5,18 +5,18 @@
                 <div class="col-6 pt-5">
                     <div class="row">
                         <div class="col-12 col-sm-6">
-                            <div class="info-box bg-gradient-warning">
+                            <div class="info-box bg-gradient-indigo">
                                 <div class="info-box-content">
-                                    <span class="info-box-text text-center font-weight-bold text-dark">PENDING BALANCE</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{count($pendingbalance)}}</span>
+                                    <span class="info-box-text text-center font-weight-bold text-dark">Carrier paid</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$carrierPays->sum('amount')}}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="col-12 col-sm-6">
-                            <div class="info-box bg-gradient-primary">
+                            <div class="info-box bg-gradient-lime">
                                 <div class="info-box-content">
-                                    <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{count($availablebalance)}}</span>
+                                    <span class="info-box-text text-center font-weight-bold text-dark">Insurance</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$sumInsurance}}</span>
                                 </div>
                             </div>
                         </div>
@@ -37,7 +37,7 @@
                             <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE SUM</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM}}</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM - $carrierPays->sum('amount')}}</span>
                                 </div>
                             </div>
                         </div>
@@ -123,9 +123,9 @@
                         <!-- /.card-header -->
                         <div class="card-body table-responsive">
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-12">
                                     <h3 class="text-center">Loads paids</h3>
-                                    <div class="table-responsive border p-2"  style="height: 270px;">
+                                    <div class="table-responsive border p-2"  style="height: 370px;">
                                         <table class="table example2 table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <thead>
                                             <tr>
@@ -157,33 +157,48 @@
                                         <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <tr>
                                                 <td class="bg-success">total</td>
-                                                <td class="bg-warning">{{$availablebalanceM}}</td>
+                                                <td class="bg-warning">{{$availablebalance->sum('rate')}}</td>
                                             </tr>
                                         </table>
                                     </div>
-
                                 </div>
-                                <div class="col-md-3">
-                                    <h3 class="text-center">Driver paids</h3>
-                                    <div class="table-responsive border p-2"  style="height: 270px;">
-                                        <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
+                                <div class="col-md-12">
+                                    <h3 class="text-center">Carriers paids</h3>
+                                    <div class="table-responsive border p-2"  style="height: 370px;">
+                                        <table id="example1" class="table table-bordered table-striped text-center">
                                             <thead>
-                                            <tr class="text-dark">
-                                                <th>Load Number</th>
+                                            <tr>
+                                                <th>Balance pick from</th>
+                                                <th>Carrier</th>
+                                                <th>Paymenttype</th>
                                                 <th>Amount</th>
+                                                <th>Notes</th>
+                                                <th>Action</th>
                                             </tr>
                                             </thead>
                                             <tbody>
-                                            @foreach($driverPays as $driverPay)
+                                            @foreach($carrierPays as $carrierPay)
                                                 <tr>
+                                                    <td>{{ $carrierPay->balancePay == 'k2m' ? 'K2M' : 'ARM' }}</td>
+                                                    <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
+                                                    <td>{{ $carrierPay->paymentType }}</td>
+                                                    <td>{{ $carrierPay->amount }}</td>
+                                                    <td>{{ $carrierPay->notes }}</td>
                                                     <td>
-                                                        <a target="_blank" class="text-dark" href="{{ route('loads.show', [$driverPay->loadModel->id]) }}" style="text-decoration: underline;">
-                                                            {{ $driverPay->loadModel->loadNumber }}
-                                                            <i class="fa fa-external-link-alt"></i>
-
-                                                        </a>
+                                                        {!! Form::open(['route' => ['carrierPays.destroy', $carrierPay->id], 'method' => 'delete']) !!}
+                                                        <div class='btn-group'>
+                                                            {{--<a href="{{ route('carrierPays.show', [$carrierPay->id]) }}"
+                                                               class='btn btn-success'>
+                                                                <i class="far fa-eye"></i>
+                                                            </a>--}}
+                                                            <a href="{{ route('carrierPays.edit', [$carrierPay->id]) }}"
+                                                               class='btn btn-warning'>
+                                                                <i class="far fa-edit"></i>
+                                                            </a>
+                                                            {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                                                        </div>
+                                                        {!! Form::close() !!}
                                                     </td>
-                                                    <td>{{ $driverPay->amount }}</td>
                                                 </tr>
                                             @endforeach
                                             </tbody>
@@ -191,13 +206,13 @@
                                         <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <tr>
                                                 <td class="bg-success">total</td>
-                                                <td class="bg-warning">{{ $sumDriverPaids  }}</td>
+                                                <td class="bg-warning">{{$carrierPays->sum('amount')}}</td>
                                             </tr>
                                         </table>
                                     </div>
 
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
                                     <h3 class="text-center">Assurance</h3>
                                     <div class="table-responsive border p-2"  style="height: 270px;">
                                         <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">

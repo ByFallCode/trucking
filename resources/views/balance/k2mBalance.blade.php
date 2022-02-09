@@ -8,7 +8,7 @@
             <a href="{{route('othersBalance')}}" class="btn btn-info m-2">Arm bank</a>
     </span>
     <div class="card-header bg-success flex-lg-column">
-        <h5>Virtual Bank of K2M</h5>
+        <h5 class="text-center">Virtual Bank of K2M</h5>
 {{--
         <div class="card-header">
             <form action="{{ route('searchBy2Date') }}" method="post">

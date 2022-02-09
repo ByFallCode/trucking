@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CreateLumperRequest;
 use App\Http\Requests\UpdateLumperRequest;
 use App\Models\Load;
+use App\Models\Lumper;
 use App\Repositories\LumperRepository;
 use App\Http\Controllers\AppBaseController;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Flash;
 use Response;
@@ -46,6 +48,17 @@ class LumperController extends AppBaseController
 
         return view('lumpers.listeLumperPay')
             ->with(compact('lumpers', 'unLumperLoads'));
+    }
+
+    public function searchLumperBy2Date(Request $request)
+    {
+
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $lumpers = Lumper::whereBetween('created_at', [Carbon::create($first), Carbon::create($second)])->get();
+
+        return view('lumpers.listeLumperPay')
+            ->with(compact('lumpers', 'first', 'second'));
     }
 
     /**

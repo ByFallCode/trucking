@@ -160,6 +160,19 @@ class LoadController extends AppBaseController
         return view('loads.show')->with('load', $load);
     }
 
+    public function printLoad($id)
+    {
+        $load = $this->loadRepository->find($id);
+
+        if (empty($load)) {
+            Flash::error('Load not found');
+
+            return redirect(route('loads.index'));
+        }
+
+        return view('loads.printLoad')->with('load', $load);
+    }
+
     /**
      * Show the form for editing the specified Load.
      *

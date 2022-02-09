@@ -5,7 +5,8 @@
             <th>Load Number</th>
             <th>Amount</th>
             <th>Notes</th>
-            <th>Save at
+            <th>Save at</th>
+            <th>Action</th>
         </tr>
         </thead>
         <tbody>
@@ -17,6 +18,12 @@
                 <td>{{ $lumper->notes }}</td>
                 <td>
                     {{ $lumper->created_at}}
+                </td>
+                <td>
+                    <a href="{{ route('lumpers.edit', [$lumper->id]) }}"
+                       class='btn btn-warning btn-sm mx-2'>
+                        <i class="far fa-edit"></i>
+                    </a>
                 </td>
             </tr>
         @endforeach
