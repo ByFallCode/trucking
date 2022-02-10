@@ -159,6 +159,10 @@ class LoadController extends AppBaseController
 
         $driverPaysM = 0;
 
+        $lumpers = $load->lumpers->sum('lumper');
+
+        //dd($lumpers);
+
         if(count($load->driverPays) > 0) {
             foreach ($load->driverPays as $l) {
                 $amount = $l->amount - $l->insurance  - $l->advance - $l->fuel - $l->trailerPay;
@@ -166,7 +170,7 @@ class LoadController extends AppBaseController
             }
         }
 
-        return view('loads.show')->with(compact('load', 'driverPaysM'));
+        return view('loads.show')->with(compact('load', 'lumpers', 'driverPaysM'));
     }
 
     public function printLoad($id)
@@ -177,6 +181,19 @@ class LoadController extends AppBaseController
             Flash::error('Load not found');
 
             return redirect(route('loads.index'));
+        }
+
+        $driverPaysM = 0;
+
+        $lumpers = $load->lumpers->sum('lumper');
+
+        //dd($lumpers);
+
+        if(count($load->driverPays) > 0) {
+            foreach ($load->driverPays as $l) {
+                $amount = $l->amount - $l->insurance  - $l->advance - $l->fuel - $l->trailerPay;
+                $driverPaysM += $amount;
+            }
         }
 
         return view('loads.printLoad')->with('load', $load);

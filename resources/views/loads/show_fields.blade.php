@@ -269,19 +269,19 @@
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">TOTAL AFTER BANK FEE</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->lumpers->sum('lumper') + $load->driverPays->sum('detention') + $load->rate) - ($load->lumpers->sum('lumper') + $load->driverPays->sum('detention') + $load->rate * 3 /100) }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - ($load->driverPays->sum('detention') + $load->rate * 3 /100) }}">
             </div>
         </div>
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">TOTAL AFTER DRIVER PAID</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('amount') }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') - $load->lumpers->sum('lumper') + $load->rate) - $load->driverPays->sum('amount') }}">
             </div>
         </div>
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">TOTAL AFTER BANK FEE AND DRIVER PAID</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('amount') - ($load->lumpers->sum('lumper') + $load->driverPays->sum('detention') + $load->rate * 3 /100)  }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('amount') - ($load->driverPays->sum('detention') + $load->rate * 3 /100)  }}">
             </div>
         </div>
     </div>
