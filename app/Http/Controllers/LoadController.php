@@ -157,7 +157,16 @@ class LoadController extends AppBaseController
             return redirect(route('loads.index'));
         }
 
-        return view('loads.show')->with('load', $load);
+        $driverPaysM = 0;
+
+        if(count($load->driverPays) > 0) {
+            foreach ($load->driverPays as $l) {
+                $amount = $l->amount - $l->insurance  - $l->advance - $l->fuel - $l->trailerPay;
+                $driverPaysM += $amount;
+            }
+        }
+
+        return view('loads.show')->with(compact('load', 'driverPaysM'));
     }
 
     public function printLoad($id)

@@ -29,17 +29,22 @@ class BalanceController extends Controller
         }
         $availablebalance = Load::where('paid', 1)->get();
         $sumab = 0;
+        $driverPaysM = 0;
         if (count($availablebalance) != 0) {
             foreach ($availablebalance as $l) {
                 $sumab += $l->rate;
             }
+
             foreach ($availablebalance as $load) {
                 $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if($driverPay != null) {
-                    $sumab -= $driverPay->amount;
+                    array_push($driverPays, $driverPay);
                 }
             }
 
+            foreach ($driverPays as $l) {
+                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+            }
         }
 
         $carrierPays = CarrierPay::all();
@@ -86,6 +91,20 @@ class BalanceController extends Controller
             }
         }
 
+        $driverPaysM = 0;
+        if (count($availablebalance) != 0) {
+            foreach ($availablebalance as $load) {
+                $driverPay = DriverPay::where('load_id', $load->id)->first();
+                if($driverPay != null) {
+                    array_push($driverPays, $driverPay);
+                }
+            }
+
+            foreach ($driverPays as $l) {
+                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+            }
+        }
+
         $carrierPays = CarrierPay::where('balancePay', 'others')->get();
 
         if ($carrierPays != null) {
@@ -94,8 +113,72 @@ class BalanceController extends Controller
             }
         }
 
-        return view('balance.othersBalance')->with(compact('availablebalance', 'carrierPays', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays',  'pendingbalance', 'sumpb', 'sumab'));
+        return view('balance.othersBalance')->with(compact('availablebalance', 'driverPaysM', 'carrierPays', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays',  'pendingbalance', 'sumpb', 'sumab'));
     }
+
+    public function searchOthersBalanceBy2Date(Request $request)
+    {
+
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+
+        $pendingbalance = [];
+        $availablebalance = [];
+        $driverPays = [];
+
+        $pendingbalance = Load::where('carrier_id','!=', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 0)->get();
+
+        $sumpb = 0;
+        if (count($pendingbalance) != 0) {
+            foreach ($pendingbalance as $l) {
+                $sumpb += $l->rate;
+            }
+        }
+        $availablebalance = Load::where('carrier_id','!=', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 1)->get();
+        $availablebalanceM = $availablebalance->sum('rate');
+        $sumab = 0;
+
+
+        if (count($availablebalance) != 0) {
+            foreach ($availablebalance as $l) {
+                $sumab += $l->rate;
+            }
+        }
+
+        $sumDriverPaids = 0;
+        $sumInsurance = 0;
+        if(count($driverPays) != 0) {
+            foreach ($driverPays as $l) {
+                $sumDriverPaids += $l->amount;
+                $sumInsurance += $l->insurance;
+            }
+        }
+
+        $driverPaysM = 0;
+        if (count($availablebalance) != 0) {
+            foreach ($availablebalance as $load) {
+                $driverPay = DriverPay::where('load_id', $load->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->first();
+                if($driverPay != null) {
+                    array_push($driverPays, $driverPay);
+                }
+            }
+
+            foreach ($driverPays as $l) {
+                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+            }
+        }
+
+        $carrierPays = CarrierPay::where('balancePay', 'others')->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+
+        if ($carrierPays != null) {
+            foreach ($carrierPays as $carrierPay) {
+                $sumab -= $carrierPay->amount;
+            }
+        }
+
+        return view('balance.othersBalance')->with(compact('availablebalance', 'first', 'second', 'driverPaysM', 'carrierPays', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays', 'pendingbalance', 'sumpb', 'sumab'));
+    }
+
 
     public function k2mBalance()
     {
@@ -134,6 +217,20 @@ class BalanceController extends Controller
             }
         }
 
+        $driverPaysM = 0;
+        if (count($availablebalance) != 0) {
+            foreach ($availablebalance as $load) {
+                $driverPay = DriverPay::where('load_id', $load->id)->first();
+                if($driverPay != null) {
+                    array_push($driverPays, $driverPay);
+                }
+            }
+
+            foreach ($driverPays as $l) {
+                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+            }
+        }
+
         $sumDriverPaids = 0;
         $sumInsurance = 0;
         if(count($driverPays) != 0) {
@@ -143,7 +240,74 @@ class BalanceController extends Controller
             }
         }
 
-        return view('balance.k2mBalance')->with(compact('availablebalance', 'carrierPays', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays', 'pendingbalance', 'sumpb', 'sumab'));
+        return view('balance.k2mBalance')->with(compact('availablebalance', 'driverPaysM', 'carrierPays', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays', 'pendingbalance', 'sumpb', 'sumab'));
+    }
+    public function searchK2MBalanceBy2Date(Request $request)
+    {
+
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+
+        $pendingbalance = [];
+        $availablebalance = [];
+
+        $driverPays = [];
+
+        /*
+         * calcul of pending balance
+         */
+
+        $pendingbalance = Load::where('carrier_id', 1)
+            ->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 0)->get();
+        $sumpb = 0;
+        if (count($pendingbalance) != 0) {
+            foreach ($pendingbalance as $l) {
+                $sumpb += $l->rate;
+            }
+        }
+        /*
+         * end of calcul of pending balance
+         */
+
+        /*
+         * calcule of available balance
+         */
+        $availablebalance = Load::where('carrier_id', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 1)->get();
+        $availablebalanceM = $availablebalance->sum('rate');
+        $sumab = 0;
+
+        $carrierPays = CarrierPay::where('balancePay', 'k2m')->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+
+        if ($carrierPays != null) {
+            foreach ($carrierPays as $carrierPay) {
+                $sumab -= $carrierPay->amount;
+            }
+        }
+
+        $driverPaysM = 0;
+        if (count($availablebalance) != 0) {
+            foreach ($availablebalance as $load) {
+                $driverPay = DriverPay::where('load_id', $load->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->first();
+                if($driverPay != null) {
+                    array_push($driverPays, $driverPay);
+                }
+            }
+
+            foreach ($driverPays as $l) {
+                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+            }
+        }
+
+        $sumDriverPaids = 0;
+        $sumInsurance = 0;
+        if(count($driverPays) != 0) {
+            foreach ($driverPays as $l) {
+                $sumDriverPaids += $l->amount;
+                $sumInsurance += $l->insurance;
+            }
+        }
+
+        return view('balance.k2mBalance')->with(compact('availablebalance', 'first', 'second', 'driverPaysM', 'carrierPays', 'sumInsurance', 'availablebalanceM', 'sumDriverPaids', 'driverPays', 'pendingbalance', 'sumpb', 'sumab'));
     }
 
     public function showLoad($id)

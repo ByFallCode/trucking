@@ -20,10 +20,15 @@
                     {{ $lumper->created_at}}
                 </td>
                 <td>
-                    <a href="{{ route('lumpers.edit', [$lumper->id]) }}"
-                       class='btn btn-warning btn-sm mx-2'>
-                        <i class="far fa-edit"></i>
-                    </a>
+                    {!! Form::open(['route' => ['lumpers.destroy', $lumper->id], 'method' => 'delete']) !!}
+                    <div class="form-group">
+                        <a href="{{ route('lumpers.edit', [$lumper->id]) }}"
+                           class='btn btn-warning btn-sm mx-2'>
+                            <i class="far fa-edit"></i>
+                        </a>
+                        {!! Form::button('<i class="far fa-trash-alt"></i>', ['type' => 'submit', 'class' => 'btn btn-danger mx-2', 'onclick' => "return confirm('Are you sure?')"]) !!}
+                    </div>
+                    {!! Form::close() !!}
                 </td>
             </tr>
         @endforeach

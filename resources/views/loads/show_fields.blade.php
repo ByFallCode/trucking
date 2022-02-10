@@ -1,10 +1,14 @@
 <div class="card-body">
     <div class="row mb-3">
-        <div class="col-sm-6 text-center border {{ $load->paid == 1 ? 'bg-success' : 'bg-danger'}}">
+        <div class="col-sm-4 text-center border {{ $load->paid == 1 ? 'bg-success' : 'bg-danger'}}">
             {!! Form::label('name', "State payment:") !!}
             <p>{{ $load->paid == 1 ? 'PAID' : 'NOT PAID'}}</p>
         </div>
-        <div class="col-sm-6 text-center border">
+        <div class="col-sm-4 text-center border">
+            {!! Form::label('etat', "Carrier :") !!}
+            <p> <span class="text-dark font-weight-bold px-3 h5">{{ $load->carrier_id != null ? $load->carrier->name : '-----'  }}</span></p>
+        </div>
+        <div class="col-sm-4 text-center border">
             {!! Form::label('etat', "Date :") !!}
             <p> <span class="text-dark font-weight-bold px-3 h5">{{date_format( $load->created_at , 'd-M-Y')  }}</span></p>
         </div>
@@ -163,29 +167,35 @@
 
     <div class="row invoice-info border order-2 order-md-1 mt-2">
         <div class="col-sm-6 invoice-col border-right text-dark text-bold bg-info">
-            <h4 class="text-light text-center border">Expenses</h4>
+            <h4 class="text-light text-center border p-2">Expenses</h4>
             <h6 class="text-light">Driver pay</h6>
             <address>
                 @if($load->driverPays != null)
                     <table class="table table-bordered table-striped text-center">
                             <thead>
                                 <tr>
-                                    <th>Payment method</th>
+                                    <th>Paid by</th>
                                     <th>Amount</th>
                                     <th>Notes</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                             @foreach($load->driverPays as $driverPay)
                                 <tr>
                                     <td>{{ $driverPay->paymentMethod }}</td>
-                                    <td>{{  $driverPay->amount }}</td>
+                                    <td>{{ $driverPay->amount }}</td>
                                     <td>{{ $driverPay->notes }}</td>
+                                    <td>
+                                        <a href="{{ route('driverPays.show', $driverPay->id) }}" target="_blank" class='btn btn-light mx-2'>
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </td>
                                 </tr>
                             @endforeach
                             <tr class="bg-light text-success">
                                 <td>total</td>
-                                <td colspan="2">{{$load->driverPays->sum('amount')}}</td>
+                                <td colspan="4">{{$driverPaysM}}</td>
                             </tr>
                             </tbody>
                         </table>
@@ -197,7 +207,7 @@
             </address>
         </div>
         <div class="col-sm-6 invoice-col border-right text-dark text-bold bg-light">
-            <h4 class="text-center text-success border border-success">Benefice</h4>
+            <h4 class="text-center text-success border border-success p-2">Benefice</h4>
             <h6 class="text-success">Lumper</h6>
             <address class="bg-light">
                 @if($load->lumpers != null)

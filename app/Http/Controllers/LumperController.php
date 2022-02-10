@@ -192,6 +192,6 @@ class LumperController extends AppBaseController
 
         Flash::success('Lumper deleted successfully.');
 
-        return redirect(route('lumpers.index'));
+        return redirect(route('listeLumperPay'));
     }
 }

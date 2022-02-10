@@ -67,9 +67,11 @@
             </li>
 
             <li class="nav-item dropdown nav-item border mr-1">
-                <a class="nav-link font-weight-bold dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bank</a>
+                <a class="nav-link font-weight-bold dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">PAY</a>
                 <div class="dropdown-menu bg-success" aria-labelledby="dropdown08">
+{{--
                     <a class="dropdown-item text-light border" href="{{ route('balance') }}">BALANCES</a>
+--}}
                     <a class="dropdown-item text-light border" href="{{ route('lumpers.index') }}">LUMPER</a>
                     <a class="dropdown-item text-light border" href="{{ route('driverPays.index') }}">DRIVER PAY</a>
                     <a class="dropdown-item text-light border" href="{{route('carrierPays.index')}}">CARRIER PAY</a>
@@ -86,7 +88,10 @@
                 </div>
             </li>
             <li class="nav-item dropdown nav-item border">
-                <a class="nav-link font-weight-bold dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Bank</a>
+                <a class="nav-link font-weight-bold dropdown-toggle" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-piggy-bank"></i>
+                    Bank
+                </a>
                 <div class="dropdown-menu bg-success" aria-labelledby="dropdown08">
                     <a class="dropdown-item text-light border" href="{{ route('k2mBalance') }}">K2M</a>
                     <a class="dropdown-item text-light border" href="{{ route('othersBalance') }}">ARM</a>

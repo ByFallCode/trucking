@@ -75,7 +75,11 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::post('searchDriverPayBy2Date', [DriverPayController::class, 'searchDriverPayBy2Date'])->name("searchDriverPayBy2Date");
 
-    Route::post('searchBalanceBy2Date', [BalanceController::class, 'searchBalanceBy2Date'])->name("searchBalanceBy2Date");
+    Route::post('searchDriverBy2Date', [DriverController::class, 'searchDriverBy2Date'])->name("searchDriverBy2Date");
+
+    Route::post('searchK2MBalanceBy2Date', [BalanceController::class, 'searchK2MBalanceBy2Date'])->name("searchK2MBalanceBy2Date");
+
+    Route::post('searchOthersBalanceBy2Date', [BalanceController::class, 'searchOthersBalanceBy2Date'])->name("searchOthersBalanceBy2Date");
 
     Route::post('searchCarrierPayBy2Date', [CarrierPayController::class, 'searchCarrierPayBy2Date'])->name("searchCarrierPayBy2Date");
 

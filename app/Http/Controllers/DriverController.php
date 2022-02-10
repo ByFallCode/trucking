@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateDriverRequest;
 use App\Http\Requests\UpdateDriverRequest;
+use App\Models\CarrierPay;
 use App\Models\DriverPay;
 use App\Models\Load;
 use App\Models\Truck;
@@ -142,6 +143,54 @@ class DriverController extends AppBaseController
         return view('drivers.show')->with(compact('driver', 'start', 'end', 'sumDP', 'loads', 'driverPays'));
     }
 
+    public function searchDriverBy2Date(Request $request)
+    {
+        $driver = $this->driverRepository->find($request->id);
+
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+
+        $start = Carbon::now()->startOfWeek();
+        $end = Carbon::now()->endOfWeek();
+
+        $loads = Load::where("driver_id", $driver->id)
+            ->where('isPayDriver', 0)
+            ->whereBetween('created_at', [\Carbon\Carbon::create($first), Carbon::create($second)])->get();
+
+        $loads = Load::where("driver_id", $driver->id)->where('isPayDriver', 0)->whereBetween('created_at', [\Carbon\Carbon::create($first), Carbon::create($second)])->get();
+
+        $paidLoads = Load::where("driver_id", $driver->id)->where('isPayDriver', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), Carbon::create($second)])->get();
+
+        $sumDP = 0;
+        $driverPays = [];
+        //dd($loads);
+        foreach ($paidLoads as $load) {
+            $driverPay = DriverPay::where('load_id', $load->id)->first();
+            if($driverPay != null) {
+                array_push($driverPays, $driverPay);
+                $sumDP += $driverPay->amount;
+            }
+        }
+
+        foreach ($loads as $load) {
+            $driverPay = DriverPay::where('load_id', $load->id)->first();
+            if($driverPay != null) {
+                array_push($driverPays, $driverPay);
+                $sumDP += $driverPay->amount;
+            }
+        }
+
+        //dd($driverPays);
+
+        if (empty($driver)) {
+            Flash::error('Driver not found');
+
+            return redirect(route('drivers.index'));
+        }
+
+        return view('drivers.show')->with(compact('driver', 'start', 'end', 'first', 'second', 'sumDP', 'loads', 'driverPays'));
+    }
+
     public function printDriverByWeek($id)
     {
         $driver = $this->driverRepository->find($id);
@@ -153,7 +202,8 @@ class DriverController extends AppBaseController
             ->where('isPayDriver', 0)
             ->whereBetween('created_at', [$start, $end])->get();
 
-        $paidLoads = Load::where("driver_id", $driver->id)->where('isPayDriver', 1)->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])->get();
+        $paidLoads = Load::where("driver_id", $driver->id)->where('isPayDriver', 1)
+            ->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])->get();
 
         $sumDP = 0;
         $driverPays = [];

@@ -178,6 +178,17 @@ class DriverPayController extends AppBaseController
             return redirect(route('driverPays.index'));
         }
 
+        if($driverPay->paymentMethod == "load") {
+            $driverPay->amount = $driverPay->loadModel->amount;
+        }
+        if($driverPay->paymentMethod == "miles") {
+            $driverPay->amount = $driverPay->amount / $driverPay->loadModel->miles;
+        }
+        if($driverPay->paymentMethod == "percent") {
+            $driverPay->amount = ($driverPay->amount / $driverPay->loadModel->rate)*100;
+        }
+        $driverPay->amount += $driverPay->detention;
+
         $paymentMethod = ['miles' => 'miles', 'load' => 'load', 'percent' => '%'];
         $paymentMethod = [null => '- Choose -'] + $paymentMethod;
 
