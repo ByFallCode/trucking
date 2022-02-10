@@ -80,11 +80,11 @@
                                             <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                             <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                             <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
-                                            <td>{{ $load->rate }}</td>
+                                            <td>{{ $load->rate - $load->driverPays->sum('amount') }}</td>
                                             <td>{{ $load->created_at }}</td>
                                             <td>
                                                 <div class='btn-group'>
-                                                    <a href="{{ route('showLoad', [$load->id]) }}"
+                                                    <a href="{{ route('loads.show', [$load->id]) }}"
                                                        class='btn btn-primary btn-sm mx-2'>
                                                         <i class="far fa-eye"></i>
                                                     </a>
@@ -148,11 +148,11 @@
                                                         <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                                         <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                                         <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
-                                                        <td>{{ $load->rate }}</td>
+                                                        <td>{{ $load->rate - $load->driverPays->sum('amount') }}</td>
                                                         <td>{{ $load->created_at }}</td>
                                                         <td>
                                                             <div class='btn-group'>
-                                                                <a href="{{ route('showLoad', [$load->id]) }}"
+                                                                <a href="{{ route('loads.show', [$load->id]) }}"
                                                                    class='btn btn-primary btn-sm mx-2'>
                                                                     <i class="far fa-eye"></i>
                                                                 </a>
