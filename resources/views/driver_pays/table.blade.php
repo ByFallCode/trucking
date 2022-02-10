@@ -9,7 +9,7 @@
             <th>Paid by</th>
             <th>Amount</th>
             <th>Dentention</th>
-            <th>Bank fee</th>
+            <th>Insurance</th>
 {{--
             <th>Lumper</th>
 --}}
@@ -41,12 +41,12 @@
                 <td>{{ $driverPay->paymentMethod }}</td>
                 <td>{{ $driverPay->amount }}</td>
                 <td>{{ $driverPay->detention }}</td>
-                <td>{{ ($driverPay->loadModel->rate*3)/100 }}</td>
 {{--
                 <td>{{ $driverPay->loadModel->lumpers->sum('lumper')}}</td>
 --}}
+                <td>{{ $driverPay->insurance }}</td>
                 <td>{{ $driverPay->notes }}</td>
-                <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay - ($driverPay->loadModel->rate*3)/100}}</td>
+                <td class="bg-success">{{ $driverPay->amount - $driverPay->insurance  - $driverPay->advance - $driverPay->fuel - $driverPay->trailerPay}}</td>
                 @if($driverPay->loadModel->isPayDriver == 1 )
                     <td>
                         <div class='btn-group'>
