@@ -99,7 +99,7 @@
                 <div class="col-4 border p-3">
                     <ul class="list-group list-group-unbordered mb-3">
                         <li class="list-group-item p-2">
-                            <b class=" text-dark text-bold">Rate</b> <span class="float-right text-primary">{{ $load->rate }}</span>
+                            <b class=" text-dark text-bold">Rate</b> <span class="float-right text-primary">{{ $load->rate - $lumpers}}</span>
                         </li>
                     </ul>
                 </div>
