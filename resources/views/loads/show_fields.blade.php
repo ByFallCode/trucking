@@ -195,7 +195,7 @@
                             @endforeach
                             <tr class="bg-light text-success">
                                 <td>total</td>
-                                <td colspan="4">{{$driverPay->total}}</td>
+                                <td colspan="4">{{$load->driverPays->sum('total')}}</td>
                             </tr>
                             </tbody>
                         </table>
