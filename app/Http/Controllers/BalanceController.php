@@ -72,7 +72,7 @@ class BalanceController extends Controller
             }
         }
         $availablebalance = Load::where('carrier_id','!=', 1)->where('paid', 1)->get();
-        $availablebalanceM = Load::where('carrier_id','!=', 1)->where('paid', 1)->sum('rate');
+        $availablebalanceM = 0;
         $sumab = 0;
 
 
@@ -98,6 +98,8 @@ class BalanceController extends Controller
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
+                $amount = ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('total') - (($load->driverPays->sum('detention') + $load->rate)*3)/100 ;
+                $availablebalanceM += $amount;
             }
 
             foreach ($driverPays as $l) {
@@ -135,7 +137,7 @@ class BalanceController extends Controller
             }
         }
         $availablebalance = Load::where('carrier_id','!=', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 1)->get();
-        $availablebalanceM = $availablebalance->sum('rate');
+        $availablebalanceM = 0;
         $sumab = 0;
 
 
@@ -157,10 +159,12 @@ class BalanceController extends Controller
         $driverPaysM = 0;
         if (count($availablebalance) != 0) {
             foreach ($availablebalance as $load) {
-                $driverPay = DriverPay::where('load_id', $load->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->first();
+                $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
+                $amount = ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('total') - (($load->driverPays->sum('detention') + $load->rate)*3)/100 ;
+                $availablebalanceM += $amount;
             }
 
             foreach ($driverPays as $l) {
@@ -289,10 +293,12 @@ class BalanceController extends Controller
         $driverPaysM = 0;
         if (count($availablebalance) != 0) {
             foreach ($availablebalance as $load) {
-                $driverPay = DriverPay::where('load_id', $load->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->first();
+                $driverPay = DriverPay::where('load_id', $load->id)->first();
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
+                $amount = ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('total') - (($load->driverPays->sum('detention') + $load->rate)*3)/100 ;
+                $availablebalanceM += $amount;
             }
 
             foreach ($driverPays as $l) {
