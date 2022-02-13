@@ -43,7 +43,7 @@ class BalanceController extends Controller
             }
 
             foreach ($driverPays as $l) {
-                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+                $driverPaysM += $l->total;
             }
         }
 
@@ -164,8 +164,7 @@ class BalanceController extends Controller
             }
 
             foreach ($driverPays as $l) {
-                $l->amount = ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
-                $driverPaysM += $l->amount;
+                $driverPaysM += $l->total;
             }
         }
 
@@ -207,7 +206,7 @@ class BalanceController extends Controller
          * calcule of available balance
          */
         $availablebalance = Load::where('carrier_id', 1)->where('paid', 1)->get();
-        $availablebalanceM = Load::where('carrier_id', 1)->where('paid', 1)->sum('rate');
+        $availablebalanceM = 0;
         $sumab = 0;
 
         $carrierPays = CarrierPay::where('balancePay', 'k2m')->get();
@@ -225,10 +224,12 @@ class BalanceController extends Controller
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
+                $amount = ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('total') - (($load->driverPays->sum('detention') + $load->rate)*3)/100 ;
+                $availablebalanceM += $amount;
             }
 
             foreach ($driverPays as $l) {
-                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+                $driverPaysM += $l->total;
             }
         }
 
@@ -236,7 +237,7 @@ class BalanceController extends Controller
         $sumInsurance = 0;
         if(count($driverPays) != 0) {
             foreach ($driverPays as $l) {
-                $sumDriverPaids += $l->amount;
+                $sumDriverPaids += $l->total;
                 $sumInsurance += $l->insurance;
             }
         }
@@ -295,7 +296,7 @@ class BalanceController extends Controller
             }
 
             foreach ($driverPays as $l) {
-                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+                $driverPaysM += $l->total;
             }
         }
 

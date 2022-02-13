@@ -27,18 +27,10 @@ class HomeController extends Controller
      */
     public function index()
     {
-        if(count(Load::all()) != 0) {
-            $todayLoads = Load::whereDate("PF_pickDate", Carbon::now())->get();
-            $paidLoads = Load::where('paid', 1)->get();
-            $unpaidLoads = Load::where('paid', 0)->get();
-            $oilChanges = Truck::where('miles', '<=', 10)->get();
-
-            return view('home')->with(compact('todayLoads', 'paidLoads', 'unpaidLoads', 'oilChanges'));
-        }
-        $todayLoads = [];
-        $paidLoads = [];
-        $unpaidLoads = [];
-        $oilChanges = [];
+        $todayLoads = Load::whereDate("PF_pickDate", Carbon::now())->get();
+        $paidLoads = Load::where('paid', 1)->get();
+        $unpaidLoads = Load::where('paid', 0)->get();
+        $oilChanges = Truck::where('miles', '<=', 5000)->get();
 
         return view('home')->with(compact('todayLoads', 'paidLoads', 'unpaidLoads', 'oilChanges'));
     }

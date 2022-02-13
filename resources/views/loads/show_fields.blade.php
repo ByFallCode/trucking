@@ -176,7 +176,7 @@
                                 <tr>
                                     <th>Paid by</th>
                                     <th>Amount</th>
-                                    <th>Notes</th>
+                                    <th>Total</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -185,7 +185,7 @@
                                 <tr>
                                     <td>{{ $driverPay->paymentMethod }}</td>
                                     <td>{{ $driverPay->amount }}</td>
-                                    <td>{{ $driverPay->notes }}</td>
+                                    <td>{{ $driverPay->total }}</td>
                                     <td>
                                         <a href="{{ route('driverPays.show', $driverPay->id) }}" target="_blank" class='btn btn-light mx-2'>
                                             <i class="fa fa-eye"></i>
@@ -195,14 +195,14 @@
                             @endforeach
                             <tr class="bg-light text-success">
                                 <td>total</td>
-                                <td colspan="4">{{$driverPaysM}}</td>
+                                <td colspan="4">{{$driverPay->total}}</td>
                             </tr>
                             </tbody>
                         </table>
                 @endif
                 <div class="form-group row text-center">
                     Bank fee <br>
-                    <input type="text" readonly class="form-control text-primary text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate*3)/100 }}">
+                    <input type="text" readonly class="form-control text-primary text-bold text-center" value="{{ (($load->driverPays->sum('detention') + $load->rate)*3)/100 }}">
                 </div>
             </address>
         </div>
@@ -237,13 +237,16 @@
                         </table>
                 @endif
             </address>
-            <h6 class="text-success">Detention</h6>
+            <h6 class="text-success">Detention - Fuel - Insurance - Trailer pay</h6>
             <address class="bg-light">
                 @if($load->driverPays != null)
                     <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                         <thead>
                         <tr class="text-dark">
-                            <th>Amount</th>
+                            <th>Detention</th>
+                            <th>Fuel</th>
+                            <th>Insurance</th>
+                            <th>Trailer pay</th>
                             <th>Created at</th>
                         </tr>
                         </thead>
@@ -251,12 +254,15 @@
                         @foreach($load->driverPays as $driverPay)
                             <tr>
                                 <td>{{ $driverPay->detention }}</td>
+                                <td>{{ $driverPay->fuel }}</td>
+                                <td>{{ $driverPay->insurance }}</td>
+                                <td>{{ $driverPay->trailerPay }}</td>
                                 <td>{{ $driverPay->created_at }}</td>
                             </tr>
                         @endforeach
                         <tr class="bg-success text-light">
                             <th>Total</th>
-                            <td colspan="2">{{ $load->driverPays->sum('detention')}}</td>
+                            <td colspan="4">{{ $load->driverPays->sum('detention') + $load->driverPays->sum('fuel') + $load->driverPays->sum('insurance') + $load->driverPays->sum('trailerPay')}}</td>
                         </tr>
                         </tbody>
                     </table>
@@ -269,19 +275,19 @@
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">TOTAL AFTER BANK FEE</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - ($load->driverPays->sum('detention') + $load->rate * 3 /100) }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->rate - (($load->driverPays->sum('detention') + $load->rate)*3)/100) - $load->lumpers->sum('lumper')  }}">
             </div>
         </div>
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">TOTAL AFTER DRIVER PAID</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') - $load->lumpers->sum('lumper') + $load->rate) - $load->driverPays->sum('amount') }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') - $load->lumpers->sum('lumper') + $load->rate) - $load->driverPays->sum('total') }}">
             </div>
         </div>
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">TOTAL AFTER BANK FEE AND DRIVER PAID</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('amount') - ($load->driverPays->sum('detention') + $load->rate * 3 /100)  }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ ($load->driverPays->sum('detention') + $load->rate) - $load->driverPays->sum('total') - (($load->driverPays->sum('detention') + $load->rate)*3)/100  }}">
             </div>
         </div>
     </div>

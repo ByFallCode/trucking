@@ -161,15 +161,6 @@ class LoadController extends AppBaseController
 
         $lumpers = $load->lumpers->sum('lumper');
 
-        //dd($lumpers);
-
-        if(count($load->driverPays) > 0) {
-            foreach ($load->driverPays as $l) {
-                $amount = $l->amount - $l->insurance  - $l->advance - $l->fuel - $l->trailerPay;
-                $driverPaysM += $amount;
-            }
-        }
-
         return view('loads.show')->with(compact('load', 'lumpers', 'driverPaysM'));
     }
 

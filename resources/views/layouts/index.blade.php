@@ -40,7 +40,7 @@
                             <div class="info-box-content">
                                 <span class="info-box-text text-center font-weight-bold text-dark">Oil Change</span>
                                 <span class="info-box-number text-center text-light mb-0">
-                                    <a class="text-light" href="#unpaidLoads" style="text-decoration: underline">{{count($unpaidLoads)}}</a>
+                                    <a class="text-light" href="#oilChanges" style="text-decoration: underline">{{count($oilChanges)}}</a>
                                 </span>
                             </div>
                         </div>

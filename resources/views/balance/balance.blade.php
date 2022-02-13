@@ -37,7 +37,7 @@
                             <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE SUM</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM - $carrierPays->sum('amount') - $driverPaysM}}</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM - $carrierPays->sum('amount') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -148,7 +148,7 @@
                                                         <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                                         <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                                         <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
-                                                        <td>{{ $load->rate - $load->driverPays->sum('amount') }}</td>
+                                                        <td>{{ $load->rate }}</td>
                                                         <td>{{ $load->created_at }}</td>
                                                         <td>
                                                             <div class='btn-group'>
@@ -229,7 +229,9 @@
                                             <thead>
                                             <tr class="text-dark">
                                                 <th>Load Number</th>
+                                                <th>Paid by</th>
                                                 <th>Amount</th>
+                                                <th>Total</th>
                                                 <th>Date</th>
                                             </tr>
                                             </thead>
@@ -240,10 +242,11 @@
                                                         <a target="_blank" class="text-dark" href="{{ route('driverPays.show', [$driverPay->id]) }}" style="text-decoration: underline;">
                                                             {{ $driverPay->loadModel->loadNumber }}
                                                             <i class="fa fa-external-link-alt"></i>
-
                                                         </a>
                                                     </td>
+                                                    <td>{{ $driverPay->paymentMethod}}</td>
                                                     <td>{{ $driverPay->amount != null ? $driverPay->amount : 0 }}</td>
+                                                    <td>{{ $driverPay->total != null ? $driverPay->total : 0 }}</td>
                                                     <td>{{ date_format($driverPay->created_at, 'm-d-Y') }}</td>
                                                 </tr>
                                             @endforeach
