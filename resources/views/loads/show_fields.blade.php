@@ -307,7 +307,7 @@
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">TOTAL AFTER BANK FEE</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100   }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 )}}">
             </div>
         </div>
         <div class="col-md-4 border px-3 py-2">
@@ -319,7 +319,7 @@
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">CARRIER NET EARN</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{(($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total')  }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{(($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))  }}">
             </div>
         </div>
     </div>
