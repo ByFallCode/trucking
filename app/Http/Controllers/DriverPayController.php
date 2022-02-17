@@ -45,12 +45,6 @@ class DriverPayController extends AppBaseController
     {
         $driverPays = $this->driverPayRepository->all();
 
-        foreach ($driverPays as $d) {
-            $lumpers = Lumper::where('load_id', $d->loadModel->id)->get();
-            foreach ($lumpers as $l) {
-                $d->loadModel->rate -= $l->lumper;
-            }
-        }
         return view('driver_pays.listeDriverPay')
             ->with(compact('driverPays'));
     }
@@ -60,13 +54,6 @@ class DriverPayController extends AppBaseController
         $first = str_split($request->plage, 10)[0];
         $second = str_split($request->plage, 13)[1];
         $driverPays = DriverPay::whereBetween('created_at', [Carbon::create($first), Carbon::create($second)])->get();
-
-        foreach ($driverPays as $d) {
-            $lumpers = Lumper::where('load_id', $d->loadModel->id)->get();
-            foreach ($lumpers as $l) {
-                $d->loadModel->rate -= $l->lumper;
-            }
-        }
 
         $unPayDriverLoads = Load::all();
 
@@ -87,10 +74,6 @@ class DriverPayController extends AppBaseController
     public function addDriverPay($id)
     {
         $load = Load::where('id', $id)->first();
-        $lumpers = Lumper::where('load_id', $load->id)->get();
-        foreach ($lumpers as $l) {
-            $load->rate -= $l->lumper;
-        }
 
         //dd($load);
         $paymentMethod = ['miles' => 'miles', 'load' => 'load', 'percent' => '%'];

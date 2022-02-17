@@ -90,13 +90,6 @@ class LumperController extends AppBaseController
     {
         $input = $request->all();
 
-        if($request->load_id != null) {
-            $load = Load::where('id', $request->load_id)->first();
-            //$load->isLumper = 1;
-            $load->rate += $request->lumper;
-            $load->save();
-        }
-
         $lumper = $this->lumperRepository->create($input);
 
         Flash::success('Lumper saved successfully.');

@@ -85,6 +85,14 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-12 col-sm-3">
+                            <div class="info-box bg-light">
+                                <div class="info-box-content">
+                                    <span class="info-box-text text-center text-muted">Total</span>
+                                    <span class="info-box-number text-center text-muted mb-0">{{ $driverPay->total }}</span>
+                                </div>
+                            </div>
+                        </div>
                 </div>
             </div>
         </div>
