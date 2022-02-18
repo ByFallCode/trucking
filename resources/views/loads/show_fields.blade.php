@@ -205,7 +205,7 @@
                             @endforeach
                             <tr class="bg-light text-primary">
                                 <td>NET PAYER</td>
-                                <td colspan="8">{{$load->driverPays->sum('total') - $load->driverPays->sum('fuel') + $load->driverPays->sum('insurance') + $load->driverPays->sum('trailerPay')}}</td>
+                                <td colspan="8">{{$load->driverPays->sum('total')}}</td>
                             </tr>
                             </tbody>
                         </table>
