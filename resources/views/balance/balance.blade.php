@@ -91,7 +91,7 @@
                                             <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                             <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
                                             <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
-                                            <td>{{ $load->rate - $load->driverPays->sum('amount') }}</td>
+                                            <td>{{ $load->rate }}</td>
                                             <td>{{ $load->created_at }}</td>
                                             <td>{{ $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
                                             <td>
