@@ -68,6 +68,7 @@
                                     <th>Destination</th>
                                     <th>Rate</th>
                                     <th>Saved at</th>
+                                    <th>Carrier net earn</th>
                                     <th>Action</th>
                                 </tr>
                                 </thead>
@@ -82,6 +83,7 @@
                                             <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                             <td>{{ $load->rate - $load->driverPays->sum('amount') }}</td>
                                             <td>{{ $load->created_at }}</td>
+                                            <td>{{ $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
                                             <td>
                                                 <div class='btn-group'>
                                                     <a href="{{ route('loads.show', [$load->id]) }}"
@@ -136,6 +138,7 @@
                                                 <th>Destination</th>
                                                 <th>Rate</th>
                                                 <th>Saved at</th>
+                                                <th>Carrier net earn</th>
                                                 <th>Action</th>
                                             </tr>
                                             </thead>
@@ -150,6 +153,7 @@
                                                         <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                                         <td>{{ $load->rate }}</td>
                                                         <td>{{ $load->created_at }}</td>
+                                                        <td>{{ $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
                                                         <td>
                                                             <div class='btn-group'>
                                                                 <a href="{{ route('loads.show', [$load->id]) }}"

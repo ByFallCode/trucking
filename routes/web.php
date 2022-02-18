@@ -99,7 +99,7 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('printLoad/{id}', [LoadController::class, 'printLoad'])->name("printLoad");
 
-    Route::get('printLoad/{id}', [BalanceController::class, 'printLoad'])->name("printLoad");
+/*    Route::get('printLoad/{id}', [BalanceController::class, 'printLoad'])->name("printLoad");*/
 
     Route::get('printDriverByWeek/{id}', [DriverController::class, 'printDriverByWeek'])->name("printDriverByWeek");
 
