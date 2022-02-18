@@ -37,7 +37,7 @@
                             <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE SUM</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM - $carrierPays->sum('amount') }}</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM }}</span>
                                 </div>
                             </div>
                         </div>
