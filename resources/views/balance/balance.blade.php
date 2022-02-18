@@ -61,6 +61,7 @@
                             <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                 <thead>
                                 <tr>
+                                    <th>Carrier</th>
                                     <th>Load Number</th>
                                     <th>Broker</th>
                                     <th>Driver</th>
@@ -77,6 +78,7 @@
                                     @foreach($pendingbalance as $load)
                                         <tr>
                                             <td>{{ $load->loadNumber }}</td>
+                                            <td>{{ $load->carrier->name }}</td>
                                             <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
                                             <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                             <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
@@ -103,7 +105,7 @@
                             </table>
                             <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                 <tr>
-                                    <td class="bg-success">total</td>
+                                    <td class="bg-success">total rate</td>
                                     <td class="bg-warning">{{$pendingbalance->sum('rate')}}</td>
                                 </tr>
                             </table>
@@ -135,6 +137,7 @@
                                             <thead>
                                             <tr>
                                                 <th>Load Number</th>
+                                                <th>CArrier</th>
                                                 <th>Broker</th>
                                                 <th>Driver</th>
                                                 <th>Pick from</th>
@@ -150,6 +153,7 @@
                                                 @foreach($availablebalance as $load)
                                                     <tr>
                                                         <td>{{ $load->loadNumber }}</td>
+                                                        <td>{{ $load->carrier->name }}</td>
                                                         <td>{{ $load->shipper_id  != null ? $load->shipper->customerName : '---'  }}</td>
                                                         <td>{{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
                                                         <td>{{ $load->pickFrom_id != null ? $load->pickFrom->name : '---' }}</td>
@@ -176,7 +180,7 @@
                                         </table>
                                         <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <tr>
-                                                <td class="bg-success">total</td>
+                                                <td class="bg-success">total rate</td>
                                                 <td class="bg-warning">{{$availablebalance->sum('rate')}}</td>
                                             </tr>
                                         </table>

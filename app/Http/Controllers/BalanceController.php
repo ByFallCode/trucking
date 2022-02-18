@@ -279,7 +279,7 @@ class BalanceController extends Controller
          * calcule of available balance
          */
         $availablebalance = Load::where('carrier_id', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 1)->get();
-        $availablebalanceM = $availablebalance->sum('rate');
+        $availablebalanceM = 0;
         $sumab = 0;
 
         $carrierPays = CarrierPay::where('balancePay', 'k2m')->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
