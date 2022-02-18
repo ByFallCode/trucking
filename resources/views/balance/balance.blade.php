@@ -5,10 +5,10 @@
                 <div class="col-6 pt-5">
                     <div class="row">
                         <div class="col-12 col-sm-6">
-                            <div class="info-box bg-gradient-indigo">
+                            <div class="info-box bg-gradient-warning">
                                 <div class="info-box-content">
-                                    <span class="info-box-text text-center font-weight-bold text-dark">Carrier paid</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{$carrierPays->sum('amount')}}</span>
+                                    <span class="info-box-text text-center font-weight-bold text-dark">PENDING BALANCE SUM</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$sumpb}}</span>
                                 </div>
                             </div>
                         </div>
@@ -23,17 +23,25 @@
                     </div>
                 </div>
                 <div class="col-6 border p-2 text-center mb-3">
-                    <h5 style="text-decoration: underline" class="text-success">Balance</h5>
+                    <h5 style="text-decoration: underline" class="text-success">Available Balance</h5>
                     <div class="row">
-                        <div class="col-12 col-sm-6">
-                            <div class="info-box bg-gradient-warning">
+                        <div class="col-12 col-sm-4">
+                            <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
-                                    <span class="info-box-text text-center font-weight-bold text-dark">PENDING BALANCE SUM</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{$sumpb}}</span>
+                                    <span class="info-box-text text-center font-weight-bold text-dark">Total Carrier net earn</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM }}</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-12 col-sm-6">
+                        <div class="col-12 col-sm-4">
+                            <div class="info-box bg-gradient-indigo">
+                                <div class="info-box-content">
+                                    <span class="info-box-text text-center font-weight-bold text-dark">Carrier paid</span>
+                                    <span class="info-box-number text-center text-light mb-0">{{$carrierPays->sum('amount')}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4">
                             <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE SUM</span>
