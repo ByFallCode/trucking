@@ -90,8 +90,11 @@
                                                        class='btn btn-primary btn-sm mx-2'>
                                                         <i class="far fa-eye"></i>
                                                     </a>
+                                                    <a href="{{ route('loads.edit', [$load->id]) }}"
+                                                       class='btn btn-warning btn-sm mx-2'>
+                                                        <i class="far fa-edit"></i>
+                                                    </a>
                                                 </div>
-                                                {!! Form::close() !!}
                                             </td>
                                         </tr>
                                     @endforeach
@@ -160,8 +163,11 @@
                                                                    class='btn btn-primary btn-sm mx-2'>
                                                                     <i class="far fa-eye"></i>
                                                                 </a>
+                                                                <a href="{{ route('loads.edit', [$load->id]) }}"
+                                                                   class='btn btn-warning btn-sm mx-2'>
+                                                                    <i class="far fa-edit"></i>
+                                                                </a>
                                                             </div>
-                                                            {!! Form::close() !!}
                                                         </td>
                                                     </tr>
                                                 @endforeach
