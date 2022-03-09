@@ -89,7 +89,6 @@ class LoadController extends AppBaseController
     {
         $arm = Carriers::where("name","ARM LOGISTICS")->first();
         $loads = Load::where('carrier_id', $arm->id)->get();
-        dd($loads);
         return view('loads.index')->with(compact('loads', 'arm'));
     }
 
