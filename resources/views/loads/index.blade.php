@@ -66,6 +66,8 @@
 
                 </form>
                 <!-- /.form group -->
+                    </form>
+                </form>
             </div>
             <div class="card-body p-0">
                 @include('loads.table')
