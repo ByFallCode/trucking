@@ -277,7 +277,8 @@ class BalanceController extends Controller
          */
 
         $pendingbalance = Load::where('carrier_id', $k2m->id)
-            ->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 0)->get();
+            ->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])
+            ->where('paid', 0)->get();
         $sumpb = 0;
         if (count($pendingbalance) != 0) {
             foreach ($pendingbalance as $l) {

@@ -42,24 +42,64 @@ class LoadController extends AppBaseController
      */
     public function index(Request $request)
     {
+        $all = "all";
         $loads = $this->loadRepository->all();
         return view('loads.index')
-            ->with('loads', $loads);
+            ->with(compact('loads', 'all'));
+    }
+
+    public function reports(Request $request)
+    {
+        $loads = $this->loadRepository->all();
+        return view('loads.reports')
+            ->with(compact('loads'));
+    }
+
+    public function searchLoadBy2Date(Request $request)
+    {
+        $all = "all";
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+
+        $loads = Load::whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        return view('loads.index')
+            ->with(compact('loads', 'all', 'first', 'second'));
     }
 
     public function k2mLoads(Request $request)
     {
         $k2m = Carriers::where("name","K2M")->first();
-        $k2mLoads = Load::where('carrier_id', $k2m->id)->get();
+        $loads = Load::where('carrier_id', $k2m->id)->get();
         return view('loads.index')
-            ->with(compact('k2mLoads'));
+            ->with(compact('loads', 'k2m'));
+    }
+
+    public function searchK2MLoadBy2Date(Request $request)
+    {
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+
+        $k2m = Carriers::where("name","K2M")->first();
+        $loads = Load::where('carrier_id', $k2m->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        return view('loads.index')
+            ->with(compact('loads', 'k2m', 'first', 'second'));
     }
 
     public function armLoads(Request $request)
     {
         $arm = Carriers::where("name","ARM LOGISTICS")->first();
-        $armLoads = Load::where('carrier_id', $arm->id)->get();
-        return view('loads.index')->with(compact('armLoads'));
+        $loads = Load::where('carrier_id', $arm->id)->get();
+        dd($loads);
+        return view('loads.index')->with(compact('loads', 'arm'));
+    }
+
+    public function searchARMLoadBy2Date(Request $request)
+    {
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $arm = Carriers::where("name","ARM LOGISTICS")->first();
+        $loads = Load::where('carrier_id', $arm->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        return view('loads.index')->with(compact('loads', 'arm', 'first', 'second'));
     }
 
     /**

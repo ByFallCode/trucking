@@ -79,6 +79,10 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::post('searchK2MBalanceBy2Date', [BalanceController::class, 'searchK2MBalanceBy2Date'])->name("searchK2MBalanceBy2Date");
 
+    Route::post('searchLoadBy2Date', [LoadController::class, 'searchLoadBy2Date'])->name("searchLoadBy2Date");
+    Route::post('searchK2MLoadBy2Date', [LoadController::class, 'searchK2MLoadBy2Date'])->name("searchK2MLoadBy2Date");
+    Route::post('searchARMLoadBy2Date', [LoadController::class, 'searchARMLoadBy2Date'])->name("searchARMLoadBy2Date");
+
     Route::post('searchOthersBalanceBy2Date', [BalanceController::class, 'searchOthersBalanceBy2Date'])->name("searchOthersBalanceBy2Date");
 
     Route::post('searchCarrierPayBy2Date', [CarrierPayController::class, 'searchCarrierPayBy2Date'])->name("searchCarrierPayBy2Date");
@@ -132,6 +136,8 @@ Route::group(['middleware' => ['auth']], function() {
 
 
     Route::resource('carrierPays', App\Http\Controllers\CarrierPayController::class);
+
+    Route::get('reports', [LoadController::class, 'reports'])->name("reports");
 
 });
 
