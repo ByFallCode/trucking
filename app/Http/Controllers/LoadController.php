@@ -43,9 +43,23 @@ class LoadController extends AppBaseController
     public function index(Request $request)
     {
         $loads = $this->loadRepository->all();
-
         return view('loads.index')
             ->with('loads', $loads);
+    }
+
+    public function k2mLoads(Request $request)
+    {
+        $k2m = Carriers::where("name","K2M")->first();
+        $k2mLoads = Load::where('carrier_id', $k2m->id)->get();
+        return view('loads.index')
+            ->with(compact('k2mLoads'));
+    }
+
+    public function armLoads(Request $request)
+    {
+        $arm = Carriers::where("name","ARM LOGISTICS")->first();
+        $armLoads = Load::where('carrier_id', $arm->id)->get();
+        return view('loads.index')->with(compact('armLoads'));
     }
 
     /**
