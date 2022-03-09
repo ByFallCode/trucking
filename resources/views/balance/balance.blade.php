@@ -144,8 +144,8 @@
                                         <table class="table example2 table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <thead>
                                             <tr>
+                                                <th>Carrier</th>
                                                 <th>Load Number</th>
-                                                <th>CArrier</th>
                                                 <th>Broker</th>
                                                 <th>Driver</th>
                                                 <th>Pick from</th>

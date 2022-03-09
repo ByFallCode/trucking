@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CarrierPay;
+use App\Models\Carriers;
 use App\Models\DriverPay;
 use App\Models\Load;
 use App\Models\Lumper;
@@ -63,7 +64,10 @@ class BalanceController extends Controller
         $availablebalance = [];
         $driverPays = [];
 
-        $pendingbalance = Load::where('carrier_id','!=', 1)->where('paid', 0)->get();
+        $arm = Carriers::where("name","ARM LOGISTICS")->first();
+
+
+        $pendingbalance = Load::where('carrier_id', $arm->id)->where('paid', 0)->get();
 
         $sumpb = 0;
         if (count($pendingbalance) != 0) {
@@ -71,7 +75,7 @@ class BalanceController extends Controller
                 $sumpb += $l->rate;
             }
         }
-        $availablebalance = Load::where('carrier_id','!=', 1)->where('paid', 1)->get();
+        $availablebalance = Load::where('carrier_id', $arm->id)->where('paid', 1)->get();
         $availablebalanceM = 0;
         $sumab = 0;
 
@@ -127,8 +131,9 @@ class BalanceController extends Controller
         $pendingbalance = [];
         $availablebalance = [];
         $driverPays = [];
+        $arm = Carriers::where("name","ARM LOGISTICS")->first();
 
-        $pendingbalance = Load::where('carrier_id','!=', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 0)->get();
+        $pendingbalance = Load::where('carrier_id', $arm->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 0)->get();
 
         $sumpb = 0;
         if (count($pendingbalance) != 0) {
@@ -136,7 +141,8 @@ class BalanceController extends Controller
                 $sumpb += $l->rate;
             }
         }
-        $availablebalance = Load::where('carrier_id','!=', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 1)->get();
+        $availablebalance = Load::where('carrier_id', $arm->id)
+            ->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 1)->get();
         $availablebalanceM = 0;
         $sumab = 0;
 
@@ -159,7 +165,9 @@ class BalanceController extends Controller
         $driverPaysM = 0;
         if (count($availablebalance) != 0) {
             foreach ($availablebalance as $load) {
-                $driverPay = DriverPay::where('load_id', $load->id)->first();
+                $driverPay = DriverPay::where('load_id', $load->id)
+                    ->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])
+                    ->first();
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
@@ -189,13 +197,15 @@ class BalanceController extends Controller
         $pendingbalance = [];
         $availablebalance = [];
 
+        $k2m = Carriers::where("name","K2M")->first();
+
         $driverPays = [];
 
         /*
          * calcul of pending balance
          */
 
-        $pendingbalance = Load::where('carrier_id', 1)->where('paid', 0)->get();
+        $pendingbalance = Load::where('carrier_id', $k2m->id)->where('paid', 0)->get();
         $sumpb = 0;
         if (count($pendingbalance) != 0) {
             foreach ($pendingbalance as $l) {
@@ -209,7 +219,7 @@ class BalanceController extends Controller
         /*
          * calcule of available balance
          */
-        $availablebalance = Load::where('carrier_id', 1)->where('paid', 1)->get();
+        $availablebalance = Load::where('carrier_id', $k2m->id)->where('paid', 1)->get();
         $availablebalanceM = 0;
         $sumab = 0;
 
@@ -257,13 +267,16 @@ class BalanceController extends Controller
         $pendingbalance = [];
         $availablebalance = [];
 
+        $k2m = Carriers::where("name","K2M")->first();
+
+
         $driverPays = [];
 
         /*
          * calcul of pending balance
          */
 
-        $pendingbalance = Load::where('carrier_id', 1)
+        $pendingbalance = Load::where('carrier_id', $k2m->id)
             ->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 0)->get();
         $sumpb = 0;
         if (count($pendingbalance) != 0) {
@@ -278,7 +291,8 @@ class BalanceController extends Controller
         /*
          * calcule of available balance
          */
-        $availablebalance = Load::where('carrier_id', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 1)->get();
+        $availablebalance = Load::where('carrier_id', $k2m->id)
+            ->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->where('paid', 1)->get();
         $availablebalanceM = 0;
         $sumab = 0;
 
