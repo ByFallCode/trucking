@@ -63,7 +63,7 @@ class LoadController extends AppBaseController
 
         foreach ($loads as $load) {
             $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
-            if($load->driverPays != null)
+            if(count($load->driverPays) > 0)
                 $driverPays += $load->driverPays[0]->amount;
             $carrierEarns += $amount;
         }
@@ -83,7 +83,7 @@ class LoadController extends AppBaseController
 
         foreach ($loads as $load) {
             $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
-            if($load->driverPays != null)
+            if(count($load->driverPays) > 0)
                 $driverPays += $load->driverPays[0]->amount;
             $carrierEarns += $amount;
         }
@@ -102,7 +102,7 @@ class LoadController extends AppBaseController
 
         foreach ($loads as $load) {
             $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
-            if($load->driverPays != null)
+            if(count($load->driverPays) > 0)
                 $driverPays += $load->driverPays[0]->amount;
             $carrierEarns += $amount;
         }
@@ -125,7 +125,7 @@ class LoadController extends AppBaseController
 
         foreach ($loads as $load) {
             $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
-            if($load->driverPays != null)
+            if(count($load->driverPays) > 0)
                 $driverPays += $load->driverPays[0]->amount;
             $carrierEarns += $amount;
         }
@@ -146,7 +146,7 @@ class LoadController extends AppBaseController
 
         foreach ($loads as $load) {
             $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
-            if($load->driverPays != null)
+            if(count($load->driverPays) > 0)
                 $driverPays += $load->driverPays[0]->amount;
             $carrierEarns += $amount;
         }
@@ -168,7 +168,7 @@ class LoadController extends AppBaseController
         foreach ($loads as $load) {
             $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
             $carrierEarns += $amount;
-            if($load->driverPays != null)
+            if(count($load->driverPays) > 0)
                 $driverPays += $load->driverPays[0]->amount;
         }
 
