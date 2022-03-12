@@ -72,6 +72,12 @@
                 @endforeach
                 </tbody>
             </table>
+            <table class="table table-bordered table-striped text-center">
+                <tr>
+                    <td class="bg-success">Total miles</td>
+                    <td class="bg-primary font-weight-bolder">{{$truck->loads->sum('miles')}}</td>
+                </tr>
+            </table>
         </div>
 
 

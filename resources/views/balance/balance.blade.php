@@ -37,7 +37,17 @@
                             <div class="info-box bg-gradient-indigo">
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">Carrier paid</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{$carrierPays->sum('amount')}}</span>
+                                    <span class="info-box-number text-center text-light mb-0">
+                                        {{
+                                            $carrierPays->sum('amount') /*+
+                                            $carrierPays->sum('insurance') +
+                                            $carrierPays->sum('repair') +
+                                            $carrierPays->sum('fuel') +
+                                            $carrierPays->sum('parts') +
+                                            $carrierPays->sum('labor') +
+                                            $carrierPays->sum('truckPayment')*/
+                                        }}
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -45,7 +55,15 @@
                             <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE SUM</span>
-                                    <span class="info-box-number text-center text-light mb-0">{{$availablebalanceM - $carrierPays->sum('amount') }}</span>
+                                    <span class="info-box-number text-center text-light mb-0">
+                                        {{$availablebalanceM - ($carrierPays->sum('amount') /*+
+                                            $carrierPays->sum('insurance') +
+                                            $carrierPays->sum('repair') +
+                                            $carrierPays->sum('fuel') +
+                                            $carrierPays->sum('parts') +
+                                            $carrierPays->sum('labor') +
+                                            $carrierPays->sum('truckPayment')*/) }}
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -144,8 +162,8 @@
                                         <table class="table example2 table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <thead>
                                             <tr>
-                                                <th>Carrier</th>
                                                 <th>Load Number</th>
+                                                <th>Carrier</th>
                                                 <th>Broker</th>
                                                 <th>Driver</th>
                                                 <th>Pick from</th>
@@ -195,7 +213,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12">
-                                    <h3 class="text-center">Carriers paids</h3>
+                                    <h3 class="text-center bg-">Carriers paids</h3>
                                     <div class="table-responsive border p-2"  style="height: 370px;">
                                         <table id="example1" class="table table-bordered table-striped text-center">
                                             <thead>
@@ -203,7 +221,13 @@
                                                 <th>Balance pick from</th>
                                                 <th>Carrier</th>
                                                 <th>Paymenttype</th>
-                                                <th>Amount</th>
+                                                <th>Amount</th>{{--
+                                                <th>insurance</th>
+                                                <th>repair</th>
+                                                <th>fuel</th>
+                                                <th>parts</th>
+                                                <th>labor</th>
+                                                <th>truckPayment</th>--}}
                                                 <th>Notes</th>
                                                 <th>Action</th>
                                             </tr>
@@ -214,7 +238,13 @@
                                                     <td>{{ $carrierPay->balancePay == 'k2m' ? 'K2M' : 'ARM' }}</td>
                                                     <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
                                                     <td>{{ $carrierPay->paymentType }}</td>
-                                                    <td>{{ $carrierPay->amount }}</td>
+                                                    <td>{{ $carrierPay->amount }}</td>{{--
+                                                    <td>{{ $carrierPay->insurance }}</td>
+                                                    <td>{{ $carrierPay->repair }}</td>
+                                                    <td>{{ $carrierPay->fuel }}</td>
+                                                    <td>{{ $carrierPay->parts }}</td>
+                                                    <td>{{ $carrierPay->labor }}</td>
+                                                    <td>{{ $carrierPay->truckPayment }}</td>--}}
                                                     <td>{{ $carrierPay->notes }}</td>
                                                     <td>
                                                         {!! Form::open(['route' => ['carrierPays.destroy', $carrierPay->id], 'method' => 'delete']) !!}

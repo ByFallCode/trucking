@@ -137,7 +137,25 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::resource('carrierPays', App\Http\Controllers\CarrierPayController::class);
 
+
+    /*
+     *  ----------------------    Reports -----------------------------
+     */
+
     Route::get('reports', [LoadController::class, 'reports'])->name("reports");
+
+    Route::post('searchRepostBy2Date', [LoadController::class, 'searchRepostBy2Date'])->name("searchRepostBy2Date");
+
+    Route::post('searchK2MRepostBy2Date', [LoadController::class, 'searchK2MRepostBy2Date'])->name("searchK2MRepostBy2Date");
+
+    Route::post('searchARMRepostBy2Date', [LoadController::class, 'searchARMRepostBy2Date'])->name("searchARMRepostBy2Date");
+
+    Route::get('k2mReport', [LoadController::class, 'k2mReport'])->name("k2mReport");
+
+    Route::get('armReport', [LoadController::class, 'armReport'])->name("armReport");
+    /*
+     *  ---------------------    end reports routes
+     */
 
 });
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateLoadRequest;
 use App\Http\Requests\UpdateLoadRequest;
+use App\Models\CarrierPay;
 use App\Models\Carriers;
 use App\Models\Destination;
 use App\Models\Driver;
@@ -48,12 +49,119 @@ class LoadController extends AppBaseController
             ->with(compact('loads', 'all'));
     }
 
+
+    /*
+     *   -------------------------    begin report  -------------------------------
+     */
     public function reports(Request $request)
     {
+        $all = "all";
         $loads = $this->loadRepository->all();
+        $carrierPays = CarrierPay::all();
+        $carrierEarns = 0;
+
+        foreach ($loads as $load) {
+            $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+            $carrierEarns += $amount;
+        }
+
         return view('loads.reports')
-            ->with(compact('loads'));
+            ->with(compact('loads', 'all', 'carrierPays', 'carrierEarns'));
     }
+
+
+    public function k2mReport(Request $request)
+    {
+        $k2m = Carriers::where("name","K2M")->first();
+        $loads = Load::where('carrier_id', $k2m->id)->get();
+        $carrierPays = CarrierPay::where("carrier_id", $k2m->id)->get();
+        $carrierEarns = 0;
+
+        foreach ($loads as $load) {
+            $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+            $carrierEarns += $amount;
+        }
+
+        return view('loads.reports')
+            ->with(compact('loads', 'k2m', 'carrierPays', 'carrierEarns'));
+    }
+
+    public function armReport(Request $request)
+    {
+        $arm = Carriers::where("name","ARM LOGISTICS")->first();
+        $loads = Load::where('carrier_id', $arm->id)->get();
+        $carrierPays = CarrierPay::where("carrier_id", $arm->id)->get();
+        $carrierEarns = 0;
+
+        foreach ($loads as $load) {
+            $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+            $carrierEarns += $amount;
+        }
+
+        return view('loads.reports')
+            ->with(compact('loads', 'arm', 'carrierPays', 'carrierEarns'));
+    }
+
+    public function searchRepostBy2Date(Request $request)
+    {
+        $all = "all";
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $carrierEarns = 0;
+
+        $loads = Load::whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+
+        $carrierPays = CarrierPay::whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+
+        foreach ($loads as $load) {
+            $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+            $carrierEarns += $amount;
+        }
+
+        return view('loads.reports')
+            ->with(compact('loads','carrierPays', 'all', 'first', 'second', 'carrierEarns'));
+    }
+
+    public function searchK2MRepostBy2Date(Request $request)
+    {
+        $k2m = Carriers::where("name","K2M")->first();
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $loads = Load::where('carrier_id', $k2m->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $carrierPays = CarrierPay::where('carrier_id', $k2m->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $carrierEarns = 0;
+
+        foreach ($loads as $load) {
+            $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+            $carrierEarns += $amount;
+        }
+
+        return view('loads.reports')
+            ->with(compact('loads','carrierPays', 'k2m', 'first', 'second', 'carrierEarns'));
+    }
+
+    public function searchARMRepostBy2Date(Request $request)
+    {
+        $arm = Carriers::where("name","ARM LOGISTICS")->first();
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $loads = Load::where('carrier_id', $arm->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $carrierPays = CarrierPay::where('carrier_id', $arm->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $carrierEarns = 0;
+
+        foreach ($loads as $load) {
+            $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+            $carrierEarns += $amount;
+        }
+
+        return view('loads.reports')
+            ->with(compact('loads','carrierPays', 'arm', 'first', 'second', 'carrierEarns'));
+    }
+
+
+    /*
+        *   -------------------------    end report  -------------------------------
+        */
 
     public function searchLoadBy2Date(Request $request)
     {
