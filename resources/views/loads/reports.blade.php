@@ -94,26 +94,26 @@
                                             <td>{{ $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
                                         </tr>
                                     @endforeach
+                                    <tr  class="bg-success">
+                                        <td>
+                                            @isset($all) All carrier @endisset
+                                            @isset($k2m) K2M @endisset
+                                            @isset($arm) Arm @endisset
+                                        </td>
+                                        <td>
+                                            Load Numbers
+                                        </td>
+                                        <td>
+                                            {{ $loads->sum('rate') }}
+                                        </td>
+                                        <td>
+                                            {{ $driverPays }}
+                                        </td>
+                                        <td>
+                                            {{ ($carrierEarns) }}
+                                        </td>
+                                    </tr>
                                 @endisset
-                                <tr  class="bg-success">
-                                    <td>
-                                        @isset($all) All carrier @endisset
-                                        @isset($k2m) K2M @endisset
-                                        @isset($arm) Arm @endisset
-                                    </td>
-                                    <td>
-                                        Load Number
-                                    </td>
-                                    <td>
-                                        {{ $load->sum('rate') }}
-                                    </td>
-                                    <td>
-                                        {{ $load->driverPays[0]->sum('amount') }}
-                                    </td>
-                                    <td>
-                                        {{ ($carrierEarns) }}
-                                    </td>
-                                </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -131,8 +131,8 @@
                             <table class="table table-bordered table-striped text-center ">
                                 <thead>
                                 <tr>
+                                    <th>Balance pick from</th>
                                     <th>Carrier</th>
-                                    <th>Balance</th>
                                     <th>Paymenttype</th>
                                     <th>Amount</th>
                                     <th>insurance</th>
@@ -148,8 +148,8 @@
                                 @isset($carrierPays)
                                         @foreach($carrierPays as $carrierPay)
                                         <tr>
+                                            <td>{{ $carrierPay->balancePay }}</td>
                                             <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
-                                            <td>{{ $carrierPay->balancePay == 'k2m' ? 'K2M' : 'ARM' }}</td>
                                             <td>{{ $carrierPay->paymentType }}</td>
                                             <td>{{ $carrierPay->amount }}</td>
                                             <td>{{ $carrierPay->insurance }}</td>

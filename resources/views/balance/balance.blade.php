@@ -235,7 +235,7 @@
                                             <tbody>
                                             @foreach($carrierPays as $carrierPay)
                                                 <tr>
-                                                    <td>{{ $carrierPay->balancePay == 'k2m' ? 'K2M' : 'ARM' }}</td>
+                                                    <td>{{ $carrierPay->balancePay }}</td>
                                                     <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
                                                     <td>{{ $carrierPay->paymentType }}</td>
                                                     <td>{{ $carrierPay->amount }}</td>{{--
@@ -347,11 +347,8 @@
                                             </tr>
                                         </table>
                                     </div>
-
                                 </div>
                             </div>
-
-
                         </div>
                         <!-- /.card-body -->
                     </div>
