@@ -90,7 +90,7 @@
                                             <td>{{ $load->carrier->name }}</td>
                                             <td>{{ $load->loadNumber }}</td>
                                             <td>{{ $load->rate }}</td>
-                                            <td>{{ $load->driverPays[0]->amount }}</td>
+                                            <td>{{ count($load->driverPays) > 0 ? $load->driverPays[0]->amount : 0 }}</td>
                                             <td>{{ $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
                                         </tr>
                                     @endforeach
