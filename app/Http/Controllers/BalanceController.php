@@ -111,7 +111,7 @@ class BalanceController extends Controller
             }
         }
 
-        $carrierPays = CarrierPay::where('balancePay', 'others')->get();
+        $carrierPays = CarrierPay::where('balancePay', 'ARM LOGISTICS')->get();
 
         if ($carrierPays != null) {
             foreach ($carrierPays as $carrierPay) {
@@ -180,7 +180,7 @@ class BalanceController extends Controller
             }
         }
 
-        $carrierPays = CarrierPay::where('balancePay', 'others')->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $carrierPays = CarrierPay::where('balancePay', 'ARM LOGISTICS')->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
 
         if ($carrierPays != null) {
             foreach ($carrierPays as $carrierPay) {
@@ -223,7 +223,7 @@ class BalanceController extends Controller
         $availablebalanceM = 0;
         $sumab = 0;
 
-        $carrierPays = CarrierPay::where('balancePay', 'k2m')->get();
+        $carrierPays = CarrierPay::where('balancePay', 'K2M')->get();
 
         if ($carrierPays != null) {
             foreach ($carrierPays as $carrierPay) {
@@ -297,7 +297,7 @@ class BalanceController extends Controller
         $availablebalanceM = 0;
         $sumab = 0;
 
-        $carrierPays = CarrierPay::where('balancePay', 'k2m')->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $carrierPays = CarrierPay::where('balancePay', 'K2M')->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
 
         if ($carrierPays != null) {
             foreach ($carrierPays as $carrierPay) {
@@ -381,7 +381,7 @@ class BalanceController extends Controller
         $lumpers = Lumper::whereMonth("created_at", $month)->get();
         $driverPays = DriverPay::whereMonth("created_at", $month)->get();
         $availablebalance = Load::whereMonth("created_at", $month)->where('carrier_id', 1)->where('paid', 1)->get();
-        $carrierPays = CarrierPay::whereMonth("created_at", $month)->where('balancePay', 'k2m')->get();
+        $carrierPays = CarrierPay::whereMonth("created_at", $month)->where('balancePay', 'K2M')->get();
 
         if (count($lumpers) != 0) {
             foreach ($lumpers as $l) {
@@ -428,7 +428,7 @@ class BalanceController extends Controller
         $lumpers = Lumper::whereMonth("created_at", $month)->get();
         $driverPays = DriverPay::whereMonth("created_at", $month)->get();
         $availablebalance = Load::whereMonth("created_at", $month)->where('carrier_id','!=', 1)->where('paid', 1)->get();
-        $carrierPays = CarrierPay::whereMonth("created_at", $month)->where('balancePay', 'others')->get();
+        $carrierPays = CarrierPay::whereMonth("created_at", $month)->where('balancePay', 'ARM LOGISTICS')->get();
 
 
         if (count($lumpers) != 0) {

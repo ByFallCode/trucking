@@ -9,7 +9,7 @@
     </span>
     <div class="card-header bg-success text-center">
         <h5>
-            Virtual Bank of others carriers
+            Virtual Bank of Arm Logistics
             @isset($first)
                 <span>{{ $first }} and {{ $second }}</span>
             @endisset
