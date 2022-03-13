@@ -102,7 +102,7 @@ class BalanceController extends Controller
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
-                $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+                $amount = (($load->rate + $load->driverPays->sum('detention')) - (($load->rate   + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
                 $availablebalanceM += $amount;
             }
 
@@ -171,7 +171,7 @@ class BalanceController extends Controller
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
-                $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+                $amount = (($load->rate   + $load->driverPays->sum('detention')) - (($load->rate   + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
                 $availablebalanceM += $amount;
             }
 
@@ -238,7 +238,7 @@ class BalanceController extends Controller
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
-                $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+                $amount = (($load->rate   + $load->driverPays->sum('detention')) - (($load->rate   + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
                 $availablebalanceM += $amount;
             }
 
@@ -312,7 +312,7 @@ class BalanceController extends Controller
                 if($driverPay != null) {
                     array_push($driverPays, $driverPay);
                 }
-                $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
+                $amount = (($load->rate   + $load->driverPays->sum('detention')) - (($load->rate   + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
                 $availablebalanceM += $amount;
             }
 

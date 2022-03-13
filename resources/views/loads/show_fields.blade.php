@@ -216,7 +216,7 @@
                 @endif
                 <div class="form-group row text-center">
                     Bank fee <br>
-                    <input type="text" readonly class="form-control text-primary text-bold text-center" value="{{ (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100  }}">
+                    <input type="text" readonly class="form-control text-primary text-bold text-center" value="{{ (($load->rate + $load->driverPays->sum('detention')) *3)/100  }}">
                 </div>
             </address>
         </div>
