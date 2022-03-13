@@ -107,7 +107,7 @@ class BalanceController extends Controller
             }
 
             foreach ($driverPays as $l) {
-                $driverPaysM += ($l->amount - $l->traillerPay - $l->insurance - $l->advance);
+                $driverPaysM += $l->total;
             }
         }
 
