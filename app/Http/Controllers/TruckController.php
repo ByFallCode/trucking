@@ -6,6 +6,7 @@ use App\Http\Requests\CreateTruckRequest;
 use App\Http\Requests\UpdateTruckRequest;
 use App\Repositories\TruckRepository;
 use App\Http\Controllers\AppBaseController;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Flash;
 use Response;
@@ -63,6 +64,55 @@ class TruckController extends AppBaseController
 
         $truck = $this->truckRepository->create($input);
 
+        //dd($request->file('registration'));
+
+        /*
+         * Save file
+         */
+
+        if ($request->file('registration')) {
+            $registration = $request->file('registration');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $registration->getClientOriginalName();
+            $registration->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->registration = $path;
+            $truck->save();
+        }
+
+        if ($request->file('insurance')) {
+            $insurance = $request->file('insurance');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $insurance->getClientOriginalName();
+            $insurance->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->insurance = $path;
+            $truck->save();
+        }
+
+        if ($request->file('IFTA')) {
+            $IFTA = $request->file('IFTA');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $IFTA->getClientOriginalName();
+            $IFTA->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->IFTA = $path;
+            $truck->save();
+        }
+
+        if ($request->file('UCR')) {
+            $UCR = $request->file('UCR');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $UCR->getClientOriginalName();
+            $UCR->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->UCR = $path;
+            $truck->save();
+        }
+        /*
+         * end save file
+         */
+
         Flash::success('Truck saved successfully.');
 
         return redirect(route('trucks.index'));
@@ -78,6 +128,53 @@ class TruckController extends AppBaseController
 
         $trucks = $this->truckRepository->all();
 
+        /*
+         * Save file
+         */
+
+        if ($request->file('registration')) {
+            $registration = $request->file('registration');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $registration->getClientOriginalName();
+            $registration->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->registration = $path;
+            $truck->save();
+        }
+
+        if ($request->file('insurance')) {
+            $insurance = $request->file('insurance');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $insurance->getClientOriginalName();
+            $insurance->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->insurance = $path;
+            $truck->save();
+        }
+
+        if ($request->file('IFTA')) {
+            $IFTA = $request->file('IFTA');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $IFTA->getClientOriginalName();
+            $IFTA->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->IFTA = $path;
+            $truck->save();
+        }
+
+        if ($request->file('UCR')) {
+            $UCR = $request->file('UCR');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $UCR->getClientOriginalName();
+            $UCR->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->UCR = $path;
+            $truck->save();
+        }
+        /*
+         * end save file
+         */
+
         return response()->json(['trucks' => $trucks, 'truck' => $truck->id]);
     }
 
@@ -91,6 +188,7 @@ class TruckController extends AppBaseController
     public function show($id)
     {
         $truck = $this->truckRepository->find($id);
+        $miles = 0;
 
         if (empty($truck)) {
             Flash::error('Truck not found');
@@ -98,7 +196,13 @@ class TruckController extends AppBaseController
             return redirect(route('trucks.index'));
         }
 
-        return view('trucks.show')->with('truck', $truck);
+        if(count($truck->loads) > 0) {
+            foreach ($truck->loads as $load) {
+                $miles += $load->miles;
+            }
+        }
+
+        return view('trucks.show')->with(compact('truck', 'miles'));
     }
 
     /**
@@ -141,6 +245,53 @@ class TruckController extends AppBaseController
 
         $truck = $this->truckRepository->update($request->all(), $id);
 
+        /*
+         * Save file
+         */
+
+        if ($request->file('registration')) {
+            $registration = $request->file('registration');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $registration->getClientOriginalName();
+            $registration->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->registration = $path;
+            $truck->save();
+        }
+
+        if ($request->file('insurance')) {
+            $insurance = $request->file('insurance');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $insurance->getClientOriginalName();
+            $insurance->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->insurance = $path;
+            $truck->save();
+        }
+
+        if ($request->file('IFTA')) {
+            $IFTA = $request->file('IFTA');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $IFTA->getClientOriginalName();
+            $IFTA->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->IFTA = $path;
+            $truck->save();
+        }
+
+        if ($request->file('UCR')) {
+            $UCR = $request->file('UCR');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $UCR->getClientOriginalName();
+            $UCR->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $truck->UCR = $path;
+            $truck->save();
+        }
+        /*
+         * end save file
+         */
+
         Flash::success('Truck updated successfully.');
 
         return redirect(route('trucks.index'));
@@ -165,9 +316,9 @@ class TruckController extends AppBaseController
             return redirect(route('trucks.index'));
         }
 
-        $truck->forceDelete();
+        //$truck->forceDelete();
 
-        //$this->truckRepository->delete($id);
+        $this->truckRepository->delete($id);
 
         Flash::success('Truck deleted successfully.');
 

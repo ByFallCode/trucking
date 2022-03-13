@@ -90,13 +90,13 @@
                                             <td>{{ $load->carrier->name }}</td>
                                             <td>{{ $load->loadNumber }}</td>
                                             <td>{{ $load->rate }}</td>
-                                            <td>{{ count($load->driverPays) > 0 ? $load->driverPays[0]->amount : 0 }}</td>
+                                            <td>{{ count($load->driverPays) > 0 ? $load->driverPays->sum('total') : 0 }}</td>
                                             <td>{{ $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
                                         </tr>
                                     @endforeach
                                     <tr  class="bg-success">
                                         <td>
-                                            @isset($all) All carrier @endisset
+                                            @isset($all) All carriers @endisset
                                             @isset($k2m) K2M @endisset
                                             @isset($arm) Arm @endisset
                                         </td>
@@ -128,19 +128,20 @@
                     </div>
                     <div class="card-body p-0">
                         <div class="">
-                            <table class="table table-bordered table-striped text-center ">
+                            <table class="table table-bordered table-striped text-center">
                                 <thead>
                                 <tr>
-                                    <th>Balance pick from</th>
+                                    <th>Balance</th>
+                                    <th>Payment</th>
                                     <th>Carrier</th>
-                                    <th>Paymenttype</th>
                                     <th>Amount</th>
-                                    <th>insurance</th>
-                                    <th>repair</th>
-                                    <th>fuel</th>
-                                    <th>parts</th>
-                                    <th>labor</th>
-                                    <th>truckPayment</th>
+                                    <th>Insurance</th>
+                                    <th>Repair</th>
+                                    <th>Fuel</th>
+                                    <th>Parts</th>
+                                    <th>Labor</th>
+                                    <th>Truck</th>
+                                    <th>Lumper</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -149,8 +150,8 @@
                                         @foreach($carrierPays as $carrierPay)
                                         <tr>
                                             <td>{{ $carrierPay->balancePay }}</td>
-                                            <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
                                             <td>{{ $carrierPay->paymentType }}</td>
+                                            <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
                                             <td>{{ $carrierPay->amount }}</td>
                                             <td>{{ $carrierPay->insurance }}</td>
                                             <td>{{ $carrierPay->repair }}</td>
@@ -158,18 +159,19 @@
                                             <td>{{ $carrierPay->parts }}</td>
                                             <td>{{ $carrierPay->labor }}</td>
                                             <td>{{ $carrierPay->truckPayment }}</td>
+                                            <td>{{ $carrierPay->lumper }}</td>
                                         </tr>
                                     @endforeach
                                     <tr class="bg-primary">
                                         <td>
-                                            -----
+                                            Balance pick from
                                         </td>
                                         <td>
                                             @isset($all) All carrier @endisset
                                             @isset($k2m) K2M @endisset
                                             @isset($arm) Arm @endisset
                                         </td>
-                                        <td> --------- </td>
+                                        <td> Carrier receivers </td>
                                         <td>{{ $carrierPays->sum('amount') }}</td>
                                         <td>{{ $carrierPays->sum('insurance') }}</td>
                                         <td>{{ $carrierPays->sum('repair') }}</td>
@@ -177,6 +179,7 @@
                                         <td>{{ $carrierPays->sum('parts') }}</td>
                                         <td>{{ $carrierPays->sum('labor') }}</td>
                                         <td>{{ $carrierPays->sum('truckPayment') }}</td>
+                                        <td>{{ $carrierPays->sum('lumper') }}</td>
                                     </tr>
                                 @endisset
                                 </tbody>

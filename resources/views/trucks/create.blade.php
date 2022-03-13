@@ -17,22 +17,24 @@
 
         <div class="card">
 
-            {!! Form::open(['route' => 'trucks.store']) !!}
+            <form action="{{ route('trucks.store') }}" method="post" enctype="multipart/form-data">
 
-            <div class="card-body">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}">
 
-                <div class="row">
-                    @include('trucks.fields')
+                <div class="card-body">
+
+                    <div class="row">
+                        @include('trucks.fields')
+                    </div>
+
                 </div>
 
-            </div>
+                <div class="card-footer">
+                    {!! Form::submit('Save', ['class' => 'btn btn-primary']) !!}
+                    <a href="{{ route('trucks.index') }}" class="btn btn-default">Cancel</a>
+                </div>
 
-            <div class="card-footer">
-                {!! Form::submit('Save', ['class' => 'btn btn-primary']) !!}
-                <a href="{{ route('trucks.index') }}" class="btn btn-default">Cancel</a>
-            </div>
-
-            {!! Form::close() !!}
+            </form>
 
         </div>
     </div>

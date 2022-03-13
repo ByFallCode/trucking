@@ -34,6 +34,53 @@
     </div><!-- Mc Field -->
 </div>
 
+<h4 class="text-center text-success">Truck papers</h4>
+<div class="row invoice-info border order-2 order-md-1 mb-5">
+    <div class="col-sm-3 invoice-col border-right text-dark text-bold">
+        Registration
+        <address>
+            @if($truck->registration != null)
+                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($truck->registration) }}">View details <i class="fa fa-file-alt"></i></a></span>
+            @else
+                <span class="text-warning">Not inserted</span>
+            @endif
+        </address>
+    </div>
+    <!-- /.col -->
+    <div class="col-sm-3 invoice-col border-right text-dark text-bold">
+        Insurance
+        <address>
+            @if($truck->insurance != null)
+                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($truck->insurance) }}">View details <i class="fa fa-file-alt"></i></a></span>
+            @else
+                <span class="text-warning">Not inserted</span>
+            @endif
+        </address>
+    </div>
+    <!-- /.col -->
+    <div class="col-sm-3 invoice-col border-right text-dark text-bold">
+        IFTA :
+        <address>
+            @if($truck->IFTA != null)
+                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($truck->IFTA) }}">View details <i class="fa fa-file-alt"></i></a></span>
+            @else
+                <span class="text-warning">Not inserted</span>
+            @endif
+        </address>
+
+    </div>
+    <div class="col-sm-3 invoice-col border-right text-dark text-bold">
+        UCR :
+        <address>
+            @if($truck->UCR != null)
+                <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($truck->UCR) }}">View details <i class="fa fa-file-alt"></i></a></span>
+            @else
+                <span class="text-warning">Not inserted</span>
+            @endif
+        </address>
+
+    </div>
+</div>
 
 
 <div class="card">
@@ -47,27 +94,25 @@
                 <tr>
                     <th>Carrier</th>
                     <th>Loadnumber</th>
-                    <th>Broker</th>
                     <th>Driver</th>
                     <th>Rate</th>
                     <th>Miles</th>
                 </tr>
                 </thead>
                 <tbody>
-                @foreach($truck->loads as $load)
+                @foreach($truck->loads as $truck)
                     <tr>
-                        <td>{{ $load->carrier_id  != null ? $load->carrier->name : '---'  }}</td>
+                        <td>{{ $truck->carrier_id  != null ? $truck->carrier->name : '---'  }}</td>
                         <td>
-                            <a target="_blank" href="{{ route('loads.show', [$load->id]) }}" style="text-decoration: underline;">
-                                {{ $load->loadNumber }}
+                            <a target="_blank" href="{{ route('loads.show', [$truck->id]) }}" style="text-decoration: underline;">
+                                {{ $truck->loadNumber }}
                                 <i class="fa fa-external-link-alt"></i>
 
                             </a>
                         </td>
-                        <td>{{ $load->shipper_id != null ? $load->shipper->firstName : '---' }} {{ $load->shipper_id != null ? $load->shipper->lastName : '---' }}</td>
-                        <td>{{ $load->driver_id != null ? $load->driver->firstName : '---' }} {{ $load->driver_id != null ? $load->driver->lastName : '---' }}</td>
-                        <td>{{ $load->rate }}</td>
-                        <td>{{ $load->miles }}</td>
+                        <td>{{ $truck->driver_id != null ? $truck->driver->firstName : '---' }} {{ $truck->driver_id != null ? $truck->driver->lastName : '---' }}</td>
+                        <td>{{ $truck->rate }}</td>
+                        <td>{{ $truck->miles }}</td>
                     </tr>
                 @endforeach
                 </tbody>
@@ -75,7 +120,7 @@
             <table class="table table-bordered table-striped text-center">
                 <tr>
                     <td class="bg-success">Total miles</td>
-                    <td class="bg-primary font-weight-bolder">{{$truck->loads->sum('miles')}}</td>
+                    <td class="bg-primary font-weight-bolder">{{$miles}}</td>
                 </tr>
             </table>
         </div>

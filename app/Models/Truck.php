@@ -44,6 +44,10 @@ class Truck extends Model
         'vinNumber',
         'licensePlate',
         'miles',
+        'registration',
+        'insurance',
+        'IFTA',
+        'UCR',
         'user_created',
         'user_modified'
     ];

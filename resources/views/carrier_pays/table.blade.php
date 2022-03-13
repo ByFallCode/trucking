@@ -2,22 +2,38 @@
     <table id="example1" class="table table-bordered table-striped text-center">
         <thead>
         <tr>
-            <th>Balance pick from</th>
+            <th>Balance</th>
+            <th>Paymenttype</th>
             <th>Carrier</th>
-        <th>Paymenttype</th>
-        <th>Amount</th>
+            <th>Amount</th>
+            <th>insurance</th>
+            <th>repair</th>
+            <th>fuel</th>
+            <th>parts</th>
+            <th>labor</th>
+            <th>truckPayment</th>
+            <th>Lumper</th>
         <th>Notes</th>
+        <th>Saved at</th>
             <th>Action</th>
         </tr>
         </thead>
         <tbody>
         @foreach($carrierPays as $carrierPay)
             <tr>
-                <td>{{ $carrierPay->balancePay == 'k2m' ? 'K2M' : 'ARM' }}</td>
-                <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
+                <td>{{ $carrierPay->balancePay }}</td>
                 <td>{{ $carrierPay->paymentType }}</td>
+                <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
                 <td>{{ $carrierPay->amount }}</td>
+                <td>{{ $carrierPay->insurance }}</td>
+                <td>{{ $carrierPay->repair }}</td>
+                <td>{{ $carrierPay->fuel }}</td>
+                <td>{{ $carrierPay->parts }}</td>
+                <td>{{ $carrierPay->labor }}</td>
+                <td>{{ $carrierPay->truckPayment }}</td>
+                <td>{{ $carrierPay->lumper }}</td>
                 <td>{{ $carrierPay->notes }}</td>
+                <td>{{ $carrierPay->created_at }}</td>
                 <td>
                     {!! Form::open(['route' => ['carrierPays.destroy', $carrierPay->id], 'method' => 'delete']) !!}
                     <div class='btn-group'>

@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-12 col-md-12 col-lg-12 order-2 order-md-1">
             <div class="row">
-                <div class="col-6 pt-5">
+                <div class="col-5 pt-5">
                     <div class="row">
                         <div class="col-12 col-sm-6">
                             <div class="info-box bg-gradient-warning">
@@ -22,10 +22,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-6 border p-2 text-center mb-3">
+                <div class="col-7 border border-info p-2 text-center mb-3">
                     <h5 style="text-decoration: underline" class="text-success">Available Balance</h5>
                     <div class="row">
-                        <div class="col-12 col-sm-4">
+                        <div class="col-12 col-sm-3">
                             <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">Total Carrier net earn</span>
@@ -33,36 +33,49 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-12 col-sm-4">
+                        <div class="col-12 col-sm-3">
+                            <div class="info-box bg-gradient-lime">
+                                <div class="info-box-content">
+                                    <span class="info-box-text text-center font-weight-bold text-dark">Lumper</span>
+                                    <span class="info-box-number text-center text-light mb-0">
+                                        {{$carrierPays->sum('lumper') }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-3">
                             <div class="info-box bg-gradient-indigo">
                                 <div class="info-box-content">
-                                    <span class="info-box-text text-center font-weight-bold text-dark">Carrier paid</span>
+                                    <span class="info-box-text text-center font-weight-bold text-dark">Carrier pay</span>
                                     <span class="info-box-number text-center text-light mb-0">
                                         {{
-                                            $carrierPays->sum('amount') /*+
+                                            $carrierPays->sum('amount') +
                                             $carrierPays->sum('insurance') +
                                             $carrierPays->sum('repair') +
                                             $carrierPays->sum('fuel') +
                                             $carrierPays->sum('parts') +
                                             $carrierPays->sum('labor') +
-                                            $carrierPays->sum('truckPayment')*/
+                                            $carrierPays->sum('truckPayment')
                                         }}
                                     </span>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-12 col-sm-4">
+                        <div class="col-12 col-sm-3">
                             <div class="info-box bg-gradient-primary">
                                 <div class="info-box-content">
-                                    <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE SUM</span>
+                                    <span class="info-box-text text-center font-weight-bold text-dark">AVAILABLE BALANCE</span>
                                     <span class="info-box-number text-center text-light mb-0">
-                                        {{$availablebalanceM - ($carrierPays->sum('amount') /*+
+                                        {{$availablebalanceM -
+                                            ($carrierPays->sum('amount') +
                                             $carrierPays->sum('insurance') +
                                             $carrierPays->sum('repair') +
                                             $carrierPays->sum('fuel') +
                                             $carrierPays->sum('parts') +
                                             $carrierPays->sum('labor') +
-                                            $carrierPays->sum('truckPayment')*/) }}
+                                            $carrierPays->sum('truckPayment')) +
+                                            $carrierPays->sum('lumper')
+                                           }}
                                     </span>
                                 </div>
                             </div>
@@ -213,22 +226,24 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12">
-                                    <h3 class="text-center bg-">Carriers paids</h3>
+                                    <h3 class="text-center bg-indigo py-2">Carriers paids</h3>
                                     <div class="table-responsive border p-2"  style="height: 370px;">
                                         <table id="example1" class="table table-bordered table-striped text-center">
                                             <thead>
                                             <tr>
                                                 <th>Balance pick from</th>
-                                                <th>Carrier</th>
                                                 <th>Paymenttype</th>
-                                                <th>Amount</th>{{--
-                                                <th>insurance</th>
-                                                <th>repair</th>
-                                                <th>fuel</th>
-                                                <th>parts</th>
-                                                <th>labor</th>
-                                                <th>truckPayment</th>--}}
+                                                <th>Carrier</th>
+                                                <th>Amount</th>
+                                                <th>Insurance</th>
+                                                <th>Repair</th>
+                                                <th>Fuel</th>
+                                                <th>Parts</th>
+                                                <th>Labor</th>
+                                                <th>Truck Payment</th>
+                                                <th>Saved at</th>
                                                 <th>Notes</th>
+                                                <th class="bg-lime">Lumper</th>
                                                 <th>Action</th>
                                             </tr>
                                             </thead>
@@ -236,16 +251,18 @@
                                             @foreach($carrierPays as $carrierPay)
                                                 <tr>
                                                     <td>{{ $carrierPay->balancePay }}</td>
-                                                    <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
                                                     <td>{{ $carrierPay->paymentType }}</td>
-                                                    <td>{{ $carrierPay->amount }}</td>{{--
+                                                    <td>{{ $carrierPay->carrier_id != null ? $carrierPay->carrier->name : '-----' }}</td>
+                                                    <td>{{ $carrierPay->amount }}</td>
                                                     <td>{{ $carrierPay->insurance }}</td>
                                                     <td>{{ $carrierPay->repair }}</td>
                                                     <td>{{ $carrierPay->fuel }}</td>
                                                     <td>{{ $carrierPay->parts }}</td>
                                                     <td>{{ $carrierPay->labor }}</td>
-                                                    <td>{{ $carrierPay->truckPayment }}</td>--}}
+                                                    <td>{{ $carrierPay->truckPayment }}</td>
+                                                    <td>{{ $carrierPay->created_at }}</td>
                                                     <td>{{ $carrierPay->notes }}</td>
+                                                    <td class="bg-lime">{{ $carrierPay->lumper }}</td>
                                                     <td>
                                                         {!! Form::open(['route' => ['carrierPays.destroy', $carrierPay->id], 'method' => 'delete']) !!}
                                                         <div class='btn-group'>
@@ -263,19 +280,51 @@
                                                     </td>
                                                 </tr>
                                             @endforeach
+{{--
+                                            <tr class="bg-indigo">
+                                                <td>
+                                                    ---------
+                                                </td>
+                                                <td>
+                                                    ---------
+                                                </td>
+                                                <td> --------- </td>
+                                                <td>{{ $carrierPays->sum('amount') }}</td>
+                                                <td>{{ $carrierPays->sum('insurance') }}</td>
+                                                <td>{{ $carrierPays->sum('repair') }}</td>
+                                                <td>{{ $carrierPays->sum('fuel') }}</td>
+                                                <td>{{ $carrierPays->sum('parts') }}</td>
+                                                <td>{{ $carrierPays->sum('labor') }}</td>
+                                                <td>{{ $carrierPays->sum('truckPayment') }}</td>
+                                                <td>{{ $carrierPays->sum('lumper') }}</td>
+                                                <td> --------- </td>
+                                                <td> --------- </td>
+                                            </tr>
+--}}
+
                                             </tbody>
                                         </table>
                                         <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <tr>
-                                                <td class="bg-success">total</td>
-                                                <td class="bg-warning">{{$carrierPays->sum('amount')}}</td>
+                                                <td class="bg-indigo">Total carrier pay (all items) : {{
+                                                    ($carrierPays->sum('amount') +
+                                                    $carrierPays->sum('insurance') +
+                                                    $carrierPays->sum('repair') +
+                                                    $carrierPays->sum('fuel') +
+                                                    $carrierPays->sum('parts') +
+                                                    $carrierPays->sum('labor') +
+                                                    $carrierPays->sum('truckPayment'))}}
+                                                </td>
+                                                <td class="bg-lime">Total lumper : {{
+                                                    $carrierPays->sum('lumper') }}
+                                                </td>
                                             </tr>
                                         </table>
                                     </div>
 
                                 </div>
                                 <div class="col-md-6">
-                                    <h3 class="text-center">Driver paids</h3>
+                                    <h3 class="text-center bg-teal py-2">Driver paids</h3>
                                     <div class="table-responsive border p-2"  style="height: 270px;">
                                         <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <thead>
@@ -314,7 +363,7 @@
 
                                 </div>
                                 <div class="col-md-6">
-                                    <h3 class="text-center">Assurance</h3>
+                                    <h3 class="text-center py-2 bg-gradient-info">Assurance</h3>
                                     <div class="table-responsive border p-2"  style="height: 270px;">
                                         <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <thead>

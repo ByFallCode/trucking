@@ -19,7 +19,7 @@ class CreateCarrierPaysTable extends Migration
             $table->foreign('carrier_id')
                 ->references('id')
                 ->on('carriers')->onDelete('cascade');
-            $table->enum("paymentType",['advance', 'toPay']);
+            $table->enum("paymentType",['advance', 'payTo']);
             $table->unsignedBigInteger("amount");
 
             $table->unsignedBigInteger('user_created')->nullable()->references('id')->on('users');

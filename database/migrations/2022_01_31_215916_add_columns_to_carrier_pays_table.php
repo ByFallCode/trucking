@@ -14,7 +14,8 @@ class AddColumnsToCarrierPaysTable extends Migration
     public function up()
     {
         Schema::table('carrier_pays', function (Blueprint $table) {
-            $table->enum("balancePay",['k2m', 'others']);
+            $table->enum("balancePay",['K2M', 'ARM LOGISTICS']);
+            $table->integer("lumper")->nullable();
         });
     }
 
