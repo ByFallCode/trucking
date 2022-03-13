@@ -78,7 +78,7 @@ class LoadController extends AppBaseController
     {
         $k2m = Carriers::where("name","K2M")->first();
         $loads = Load::where('carrier_id', $k2m->id)->where('paid', 1)->get();
-        $carrierPays = CarrierPay::where("carrier_id", $k2m->id)->get();
+        $carrierPays = CarrierPay::where("balancePay", $k2m->name)->get();
         $driverPays = 0;
         $carrierEarns = 0;
         $totalBankFee = 0;
@@ -99,7 +99,7 @@ class LoadController extends AppBaseController
     {
         $arm = Carriers::where("name","ARM LOGISTICS")->first();
         $loads = Load::where('carrier_id', $arm->id)->where('paid', 1)->get();
-        $carrierPays = CarrierPay::where("carrier_id", $arm->id)->get();
+        $carrierPays = CarrierPay::where("balancePay", $arm->name)->get();
         $driverPays = 0;
         $carrierEarns = 0;
         $totalBankFee = 0;
@@ -147,7 +147,7 @@ class LoadController extends AppBaseController
         $first = str_split($request->plage, 10)[0];
         $second = str_split($request->plage, 13)[1];
         $loads = Load::where('carrier_id', $k2m->id)->where('paid', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
-        $carrierPays = CarrierPay::where('carrier_id', $k2m->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $carrierPays = CarrierPay::where('balancePay', $k2m->name)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
         $driverPays = 0;
         $carrierEarns = 0;
         $totalBankFee = 0;
@@ -170,7 +170,7 @@ class LoadController extends AppBaseController
         $first = str_split($request->plage, 10)[0];
         $second = str_split($request->plage, 13)[1];
         $loads = Load::where('carrier_id', $arm->id)->where('paid', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
-        $carrierPays = CarrierPay::where('carrier_id', $arm->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $carrierPays = CarrierPay::where('balancePay', $arm->name)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
         $carrierEarns = 0;
         $driverPays = 0;
         $totalBankFee = 0;
