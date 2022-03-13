@@ -38,7 +38,13 @@
                                 <div class="info-box-content">
                                     <span class="info-box-text text-center font-weight-bold text-dark">Lumper</span>
                                     <span class="info-box-number text-center text-light mb-0">
-                                        {{$carrierPays->sum('lumper') }}
+                                        @php
+                                            $lumpers = 0;
+                                            foreach($availablebalance as $load) {
+                                                $lumpers += $load->lumpers->sum('lumper');
+                                            }
+                                            echo $lumpers;
+                                        @endphp
                                     </span>
                                 </div>
                             </div>
@@ -73,8 +79,7 @@
                                             $carrierPays->sum('fuel') +
                                             $carrierPays->sum('parts') +
                                             $carrierPays->sum('labor') +
-                                            $carrierPays->sum('truckPayment')) +
-                                            $carrierPays->sum('lumper')
+                                            $carrierPays->sum('truckPayment')) + $lumpers
                                            }}
                                     </span>
                                 </div>
@@ -124,7 +129,7 @@
                                             <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                             <td>{{ $load->rate }}</td>
                                             <td>{{ $load->created_at }}</td>
-                                            <td>{{ $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
+                                            <td>{{ $amount = (($load->rate  + $load->driverPays->sum('detention')) - (($load->rate + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
                                             <td>
                                                 <div class='btn-group'>
                                                     <a href="{{ route('loads.show', [$load->id]) }}"
@@ -199,7 +204,7 @@
                                                         <td>{{ $load->destination_id != null ? $load->destination->name : '---'  }}</td>
                                                         <td>{{ $load->rate }}</td>
                                                         <td>{{ $load->created_at }}</td>
-                                                        <td>{{ $amount = (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
+                                                        <td>{{ $amount = (($load->rate  + $load->driverPays->sum('detention')) - (($load->rate + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))}}</td>
                                                         <td>
                                                             <div class='btn-group'>
                                                                 <a href="{{ route('loads.show', [$load->id]) }}"
@@ -243,7 +248,6 @@
                                                 <th>Truck Payment</th>
                                                 <th>Saved at</th>
                                                 <th>Notes</th>
-                                                <th class="bg-lime">Lumper</th>
                                                 <th>Action</th>
                                             </tr>
                                             </thead>
@@ -262,7 +266,6 @@
                                                     <td>{{ $carrierPay->truckPayment }}</td>
                                                     <td>{{ $carrierPay->created_at }}</td>
                                                     <td>{{ $carrierPay->notes }}</td>
-                                                    <td class="bg-lime">{{ $carrierPay->lumper }}</td>
                                                     <td>
                                                         {!! Form::open(['route' => ['carrierPays.destroy', $carrierPay->id], 'method' => 'delete']) !!}
                                                         <div class='btn-group'>
@@ -306,7 +309,10 @@
                                         </table>
                                         <table class="table table-head-fixed text-nowrap table-bordered table-striped text-center">
                                             <tr>
-                                                <td class="bg-indigo">Total carrier pay (all items) : {{
+                                                <td class="bg-indigo">Total carrier pay (all items) :
+                                                </td>
+                                                <td class="bg-lime">
+                                                    {{
                                                     ($carrierPays->sum('amount') +
                                                     $carrierPays->sum('insurance') +
                                                     $carrierPays->sum('repair') +
@@ -314,9 +320,6 @@
                                                     $carrierPays->sum('parts') +
                                                     $carrierPays->sum('labor') +
                                                     $carrierPays->sum('truckPayment'))}}
-                                                </td>
-                                                <td class="bg-lime">Total lumper : {{
-                                                    $carrierPays->sum('lumper') }}
                                                 </td>
                                             </tr>
                                         </table>

@@ -78,6 +78,7 @@
                                     <th>Carrier</th>
                                     <th>Load Number</th>
                                     <th>Rate</th>
+                                    <th>Lumper</th>
                                     <th>Driver Paid</th>
                                     <th>Bank fee</th>
 {{--
@@ -94,8 +95,9 @@
                                             <td>{{ $load->carrier->name }}</td>
                                             <td>{{ $load->loadNumber }}</td>
                                             <td>{{ $load->rate }}</td>
+                                            <td>{{ $load->lumpers->sum('lumper') }}</td>
                                             <td>{{ count($load->driverPays) > 0 ? $load->driverPays->sum('total') : 0 }}</td>
-                                            <td>{{ (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100  }}</td>
+                                            <td>{{ (($load->rate + $load->driverPays->sum('detention')) *3)/100  }}</td>
 {{--
                                             <td>{{ $load->driverPays->sum('detention') }}</td>
 --}}
@@ -115,6 +117,15 @@
                                         </td>
                                         <td>
                                             {{ $loads->sum('rate') }}
+                                        </td>
+                                        <td>
+                                            @php
+                                                $lumpers = 0;
+                                                foreach($loads as $load) {
+                                                    $lumpers += $load->lumpers->sum('lumper');
+                                                }
+                                                echo $lumpers;
+                                            @endphp
                                         </td>
                                         <td>
                                             {{ $driverPays }}
@@ -154,7 +165,6 @@
                                     <th>Parts</th>
                                     <th>Labor</th>
                                     <th>Truck</th>
-                                    <th class="bg-teal">Lumper</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -172,7 +182,6 @@
                                             <td>{{ $carrierPay->parts }}</td>
                                             <td>{{ $carrierPay->labor }}</td>
                                             <td>{{ $carrierPay->truckPayment }}</td>
-                                            <td class="bg-teal">{{ $carrierPay->lumper }}</td>
                                         </tr>
                                     @endforeach
                                     <tr class="bg-primary">
@@ -192,7 +201,6 @@
                                         <td>{{ $carrierPays->sum('parts') }}</td>
                                         <td>{{ $carrierPays->sum('labor') }}</td>
                                         <td>{{ $carrierPays->sum('truckPayment') }}</td>
-                                        <td>{{ $carrierPays->sum('lumper') }}</td>
                                     </tr>
                                 @endisset
                                 </tbody>

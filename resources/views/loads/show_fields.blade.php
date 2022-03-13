@@ -171,12 +171,14 @@
             <h6 class="text-light">Driver pay</h6>
             <address>
                 @if($load->driverPays != null)
-                    <table class="table table-bordered table-responsive table-striped text-center">
+                    <table class="table table-bordered table-striped text-center">
                             <thead>
                                 <tr>
                                     <th>Paid by</th>
                                     <th>Amount</th>
+{{--
                                     <th>Dentention</th>
+--}}
                                     <th>Advance</th>
                                     <th>Insurance</th>
                                     <th>Fuel</th>
@@ -190,7 +192,9 @@
                                 <tr>
                                     <td>{{ $driverPay->paymentMethod }}</td>
                                     <td>{{ $driverPay->amount }}</td>
+{{--
                                     <td>{{ $driverPay->detention }}</td>
+--}}
                                     <td>{{ $driverPay->advance }}</td>
                                     <td>{{ $driverPay->insurance }}</td>
                                     <td>{{ $driverPay->fuel }}</td>
@@ -307,7 +311,7 @@
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">TOTAL AFTER BANK FEE</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 )}}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{ (($load->rate + $load->driverPays->sum('detention')) - (($load->rate + $load->driverPays->sum('detention')) *3)/100 )}}">
             </div>
         </div>
         <div class="col-md-4 border px-3 py-2">
@@ -319,7 +323,7 @@
         <div class="col-md-4 border px-3 py-2">
             <div class="form-group row text-center">
                 <label for="" class="form-control bg-success text-light">CARRIER NET EARN</label>
-                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{(($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) - (($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))  }}">
+                <input type="text" readonly class="form-control text-success text-bold text-center" value="{{(($load->rate + $load->driverPays->sum('detention')) - (($load->rate + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'))  }}">
             </div>
         </div>
     </div>
