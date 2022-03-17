@@ -177,7 +177,6 @@ class LoadController extends AppBaseController
 
         foreach ($loads as $load) {
             $amount = (($load->rate + $load->driverPays->sum('detention')) - (($load->rate + $load->driverPays->sum('detention')) *3)/100 - $load->driverPays->sum('total'));
-            $carrierEarns += $amount;
             if(count($load->driverPays) > 0)
                 $driverPays += $load->driverPays[0]->total;
             $totalBankFee +=(($load->rate + $load->lumpers->sum('lumper') + $load->driverPays->sum('detention')) *3)/100;
@@ -207,7 +206,7 @@ class LoadController extends AppBaseController
     public function k2mLoads(Request $request)
     {
         $k2m = Carriers::where("name","K2M")->first();
-        $loads = Load::where('carrier_id', $k2m->id)->where('paid', 1)->get();
+        $loads = Load::where('carrier_id', $k2m->id)->get();
         return view('loads.index')
             ->with(compact('loads', 'k2m'));
     }
@@ -218,7 +217,7 @@ class LoadController extends AppBaseController
         $second = str_split($request->plage, 13)[1];
 
         $k2m = Carriers::where("name","K2M")->first();
-        $loads = Load::where('carrier_id', $k2m->id)->where('paid', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $loads = Load::where('carrier_id', $k2m->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
         return view('loads.index')
             ->with(compact('loads', 'k2m', 'first', 'second'));
     }
@@ -226,7 +225,7 @@ class LoadController extends AppBaseController
     public function armLoads(Request $request)
     {
         $arm = Carriers::where("name","ARM LOGISTICS")->first();
-        $loads = Load::where('carrier_id', $arm->id)->where('paid', 1)->get();
+        $loads = Load::where('carrier_id', $arm->id)->get();
         return view('loads.index')->with(compact('loads', 'arm'));
     }
 
@@ -235,7 +234,7 @@ class LoadController extends AppBaseController
         $first = str_split($request->plage, 10)[0];
         $second = str_split($request->plage, 13)[1];
         $arm = Carriers::where("name","ARM LOGISTICS")->first();
-        $loads = Load::where('carrier_id', $arm->id)->where('paid', 1)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
+        $loads = Load::where('carrier_id', $arm->id)->whereBetween('created_at', [\Carbon\Carbon::create($first), \Illuminate\Support\Carbon::create($second)])->get();
         return view('loads.index')->with(compact('loads', 'arm', 'first', 'second'));
     }
 
