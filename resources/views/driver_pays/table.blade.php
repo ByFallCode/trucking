@@ -1,5 +1,5 @@
 <div class="table-responsive px-4 py-4">
-    <table class="table table-bordered table-striped text-center example2">
+    <table id="example1" class="table table-bordered table-striped text-center">
         <thead>
         <tr>
             <th>Load Number</th>

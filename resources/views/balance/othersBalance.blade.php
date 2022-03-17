@@ -16,7 +16,7 @@
         </h5>
     </div>
     <div class="card-header">
-        <form action="{{ route('searchOthersBalanceBy2Date') }}" method="post">
+        <form action="{{ route('searchK2MBalanceBy2Date') }}" method="post">
 
             <input type="hidden" name="_token" value="{{ csrf_token() }}">
 
