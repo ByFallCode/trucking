@@ -157,6 +157,14 @@ Route::group(['middleware' => ['auth']], function() {
      *  ---------------------    end reports routes
      */
 
+    Route::get('k2mDriverPay', [DriverPayController::class, 'k2mDriverPay'])->name("k2mDriverPay");
+
+    Route::get('armDriverPay', [DriverPayController::class, 'armDriverPay'])->name("armDriverPay");
+
+    Route::post('searchK2MDriverPayBy2Date', [DriverPayController::class, 'searchK2MDriverPayBy2Date'])->name("searchK2MDriverPayBy2Date");
+
+    Route::post('searchARMDriverPayBy2Date', [DriverPayController::class, 'searchARMDriverPayBy2Date'])->name("searchARMDriverPayBy2Date");
+
 });
 
 Auth::routes();
