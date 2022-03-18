@@ -1,7 +1,8 @@
 <div class="table-responsive px-4 py-4">
-    <table class="table table-bordered table-striped text-center example2">
+    <table class="table table-bordered table-striped text-center">
         <thead>
         <tr>
+            <th>Carrier</th>
             <th>Load Number</th>
             <th>Load Rate</th>
             <th>Load driver</th>
@@ -23,6 +24,9 @@
         <tbody>
         @foreach($driverPays as $driverPay)
             <tr>
+                <td>
+                    {{ $driverPay->loadModel->carrier->name }}
+                </td>
                 <td>
                     <a target="_blank" href="{{ route('loads.show', [$driverPay->loadModel->id]) }}"
                        style="text-decoration: underline;">
