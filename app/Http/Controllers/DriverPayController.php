@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateDriverPayRequest;
 use App\Http\Requests\UpdateDriverPayRequest;
+use App\Models\Carriers;
 use App\Models\DriverPay;
 use App\Models\Load;
 use App\Models\Lumper;
@@ -43,10 +44,43 @@ class DriverPayController extends AppBaseController
 
     public function listeDriverPay(Request $request)
     {
+        $all = "all";
         $driverPays = $this->driverPayRepository->all();
 
         return view('driver_pays.listeDriverPay')
-            ->with(compact('driverPays'));
+            ->with(compact('driverPays', 'all'));
+    }
+
+    public function armDriverPay(Request $request)
+    {
+        $dps = $this->driverPayRepository->all();
+        $arm = Carriers::where("name","ARM LOGISTICS")->first();
+
+        $driverPays = [];
+
+        foreach ($dps as $d) {
+            if($d->loadModel->carrier->name == $arm->name) {
+                array_push($driverPays, $d);
+            }
+        }
+        return view('driver_pays.listeDriverPay')
+            ->with(compact('driverPays', 'arm'));
+    }
+
+    public function k2mDriverPay(Request $request)
+    {
+        $dps = $this->driverPayRepository->all();
+        $k2m = Carriers::where("name","K2M")->first();
+
+        $driverPays = [];
+
+        foreach ($dps as $d) {
+            if($d->loadModel->carrier->name == $k2m->name) {
+                array_push($driverPays, $d);
+            }
+        }
+        return view('driver_pays.listeDriverPay')
+            ->with(compact('driverPays', 'k2m'));
     }
 
     public function searchDriverPayBy2Date(Request $request)
@@ -59,6 +93,48 @@ class DriverPayController extends AppBaseController
 
         return view('driver_pays.listeDriverPay')
             ->with(compact('driverPays', 'unPayDriverLoads', 'first', 'second'));
+    }
+
+    public function searchK2MDriverPayBy2Date(Request $request)
+    {
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $k2m = Carriers::where("name","K2M")->first();
+        $dps = DriverPay::whereBetween('created_at', [Carbon::create($first), Carbon::create($second)])->get();
+
+        $driverPays = [];
+
+        foreach ($dps as $d) {
+            if($d->loadModel->carrier->name == $k2m->name) {
+                array_push($driverPays, $d);
+            }
+        }
+
+        $unPayDriverLoads = Load::all();
+
+        return view('driver_pays.listeDriverPay')
+            ->with(compact('driverPays', 'unPayDriverLoads', 'first', 'second', 'k2m'));
+    }
+
+    public function searchARMDriverPayBy2Date(Request $request)
+    {
+        $first = str_split($request->plage, 10)[0];
+        $second = str_split($request->plage, 13)[1];
+        $arm = Carriers::where("name","ARM LOGISTICS")->first();
+        $dps = DriverPay::whereBetween('created_at', [Carbon::create($first), Carbon::create($second)])->get();
+
+        $driverPays = [];
+
+        foreach ($dps as $d) {
+            if($d->loadModel->carrier->name == $arm->name) {
+                array_push($driverPays, $d);
+            }
+        }
+
+        $unPayDriverLoads = Load::all();
+
+        return view('driver_pays.listeDriverPay')
+            ->with(compact('driverPays', 'unPayDriverLoads', 'first', 'second', 'arm'));
     }
 
     /**
