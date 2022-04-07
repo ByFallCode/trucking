@@ -56,13 +56,61 @@
     {!! Form::text('fuelCard', null, ['class' => 'form-control','maxlength' => 55,'maxlength' => 55]) !!}
 </div>
 
+{{-----------------------------   Files --------------------------------------------}}
+
+<!-- driverLicense Field -->
+<div class="form-group col-sm-3 text-primary">
+    {!! Form::label('driverLicense', 'Driver License') !!}
+    @if(isset($driver) && $driver->driverLicense != null)
+        <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($driver->driverLicense) }}">View file <i class="fa fa-external-link-alt"></i></a></span>
+    @else
+        <span class="text-warning">file not inserted</span>
+    @endif
+    {{ (isset($driver) && $driver->driverLicense != null) ? $driver->driverLicense : null}}
+    <input type="file" value="{{ (isset($driver) && $driver->driverLicense != null) ? $driver->driverLicense : null}}" name="driverLicense" class="form-control">
+</div>
+
+<!-- SSC Field -->
+<div class="form-group col-sm-3 text-primary">
+    {!! Form::label('SSC', 'SSC') !!}
+    @if(isset($driver) && $driver->SSC != null)
+        <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($driver->SSC) }}">View file <i class="fa fa-external-link-alt"></i></a></span>
+    @else
+        <span class="text-warning">file not inserted</span>
+    @endif
+    {{ (isset($driver) && $driver->SSC != null) ? $driver->SSC : null}}
+    <input type="file" value="{{ (isset($driver) && $driver->SSC != null) ? $driver->SSC : null}}" name="SSC" class="form-control">
+</div>
+
+<!-- medicalCard Field -->
+<div class="form-group col-sm-3 text-primary">
+    {!! Form::label('medicalCard', 'MEdical card') !!}
+    @if(isset($driver) && $driver->medicalCard != null)
+        <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($driver->medicalCard) }}">View file <i class="fa fa-external-link-alt"></i></a></span>
+    @else
+        <span class="text-warning">file not inserted</span>
+    @endif
+    {{ (isset($driver) && $driver->medicalCard != null) ? $driver->medicalCard : null}}
+    <input type="file" value="{{ (isset($driver) && $driver->medicalCard != null) ? $driver->medicalCard : null}}" name="medicalCard" class="form-control">
+</div>
+
+<!-- MVR Field -->
+<div class="form-group col-sm-3 text-primary">
+    {!! Form::label('MVR', 'MVR') !!}
+    @if(isset($driver) && $driver->MVR != null)
+        <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($driver->MVR) }}">View file <i class="fa fa-external-link-alt"></i></a></span>
+    @else
+        <span class="text-warning">file not inserted</span>
+    @endif
+    {{ (isset($driver) && $driver->MVR != null) ? $driver->MVR : null}}
+    <input type="file" value="{{ (isset($driver) && $driver->MVR != null) ? $driver->MVR : null}}" name="MVR" class="form-control">
+</div>
+
 <!-- Notes Field -->
 <div class="form-group col-sm-12 col-lg-12 text-primary">
     {!! Form::label('notes', 'Notes:') !!}
     {!! Form::textarea('notes', null, ['class' => 'form-control', 'rows' => 2]) !!}
 </div>
-
-
 
 <script>
     $(document).on('click', '#mediumButton5', function(event) {

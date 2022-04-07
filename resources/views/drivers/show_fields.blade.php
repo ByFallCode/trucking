@@ -48,6 +48,56 @@
             </div>
         </div>
     </div>
+    <div class="col-12 col-sm-12">
+        <h3>Driver's files</h3>
+        <div class="row invoice-info border order-2 order-md-1 mb-5">
+            <div class="col-sm-3 invoice-col border-right text-dark text-bold">
+                Driver License
+                <address>
+                    @if($driver->driverLicense != null)
+                        <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($driver->driverLicense) }}">View details <i class="fa fa-file-alt"></i></a></span>
+                    @else
+                        <span class="text-warning">Not inserted</span>
+                    @endif
+                </address>
+            </div>
+            <!-- /.col -->
+            <div class="col-sm-3 invoice-col border-right text-dark text-bold">
+                SSC
+                <address>
+                    @if($driver->SSC != null)
+                        <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($driver->SSC) }}">View details <i class="fa fa-file-alt"></i></a></span>
+                    @else
+                        <span class="text-warning">Not inserted</span>
+                    @endif
+                </address>
+            </div>
+            <!-- /.col -->
+            <div class="col-sm-3 invoice-col border-right text-dark text-bold">
+                medicalCard :
+                <address>
+                    @if($driver->medicalCard != null)
+                        <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($driver->medicalCard) }}">View details <i class="fa fa-file-alt"></i></a></span>
+                    @else
+                        <span class="text-warning">Not inserted</span>
+                    @endif
+                </address>
+
+            </div>
+            <div class="col-sm-3 invoice-col border-right text-dark text-bold">
+                UCR :
+                <address>
+                    @if($driver->MVR != null)
+                        <span class="info-box-number text-center text-muted mb-0"><a target="_blank" class="text-primary" href="{{ URL::asset($driver->MVR) }}">View details <i class="fa fa-file-alt"></i></a></span>
+                    @else
+                        <span class="text-warning">Not inserted</span>
+                    @endif
+                </address>
+
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <div class="card">

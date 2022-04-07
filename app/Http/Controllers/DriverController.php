@@ -73,6 +73,54 @@ class DriverController extends AppBaseController
 
         $driver = $this->driverRepository->create($input);
 
+        /*
+         * Save file
+         */
+
+        if ($request->file('driverLicense')) {
+            $driverLicense = $request->file('driverLicense');
+            $current = \Carbon\Carbon::now()->format('YmdHs');
+            $name = $driverLicense->getClientOriginalName();
+            $driverLicense->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->driverLicense = $path;
+            $driver->save();
+        }
+
+        if ($request->file('SSC')) {
+            $SSC = $request->file('SSC');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $SSC->getClientOriginalName();
+            $SSC->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->SSC = $path;
+            $driver->save();
+        }
+
+        if ($request->file('medicalCard')) {
+            $medicalCard = $request->file('medicalCard');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $medicalCard->getClientOriginalName();
+            $medicalCard->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->medicalCard = $path;
+            $driver->save();
+        }
+
+        if ($request->file('MVR')) {
+            $MVR = $request->file('MVR');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $MVR->getClientOriginalName();
+            $MVR->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->MVR = $path;
+            $driver->save();
+        }
+        /*
+         * end save file
+         */
+
+
         Flash::success('Driver saved successfully.');
 
         return redirect(route('drivers.index'));
@@ -83,6 +131,53 @@ class DriverController extends AppBaseController
         $input = $request->all();
 
         $driver = $this->driverRepository->create($input);
+
+        /*
+         * Save file
+         */
+
+        if ($request->file('driverLicense')) {
+            $driverLicense = $request->file('driverLicense');
+            $current = \Carbon\Carbon::now()->format('YmdHs');
+            $name = $driverLicense->getClientOriginalName();
+            $driverLicense->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->driverLicense = $path;
+            $driver->save();
+        }
+
+        if ($request->file('SSC')) {
+            $SSC = $request->file('SSC');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $SSC->getClientOriginalName();
+            $SSC->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->SSC = $path;
+            $driver->save();
+        }
+
+        if ($request->file('medicalCard')) {
+            $medicalCard = $request->file('medicalCard');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $medicalCard->getClientOriginalName();
+            $medicalCard->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->medicalCard = $path;
+            $driver->save();
+        }
+
+        if ($request->file('MVR')) {
+            $MVR = $request->file('MVR');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $MVR->getClientOriginalName();
+            $MVR->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->MVR = $path;
+            $driver->save();
+        }
+        /*
+         * end save file
+         */
 
         Flash::success('Driver saved successfully.');
 
@@ -266,7 +361,6 @@ class DriverController extends AppBaseController
 
             return redirect(route('drivers.index'));
         }
-
         return view('drivers.edit')->with('driver', $driver)->with(compact('trucks'));
     }
 
@@ -289,6 +383,53 @@ class DriverController extends AppBaseController
         }
 
         $driver = $this->driverRepository->update($request->all(), $id);
+
+        /*
+         * Save file
+         */
+
+        if ($request->file('driverLicense')) {
+            $driverLicense = $request->file('driverLicense');
+            $current = \Carbon\Carbon::now()->format('YmdHs');
+            $name = $driverLicense->getClientOriginalName();
+            $driverLicense->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->driverLicense = $path;
+            $driver->save();
+        }
+
+        if ($request->file('SSC')) {
+            $SSC = $request->file('SSC');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $SSC->getClientOriginalName();
+            $SSC->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->SSC = $path;
+            $driver->save();
+        }
+
+        if ($request->file('medicalCard')) {
+            $medicalCard = $request->file('medicalCard');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $medicalCard->getClientOriginalName();
+            $medicalCard->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->medicalCard = $path;
+            $driver->save();
+        }
+
+        if ($request->file('MVR')) {
+            $MVR = $request->file('MVR');
+            $current = Carbon::now()->format('YmdHs');
+            $name = $MVR->getClientOriginalName();
+            $MVR->move("fichiers", $name);
+            $path = "fichiers/".$name;
+            $driver->MVR = $path;
+            $driver->save();
+        }
+        /*
+         * end save file
+         */
 
         Flash::success('Driver updated successfully.');
 

@@ -17,7 +17,7 @@
 
         <div class="card">
 
-            {!! Form::model($driver, ['route' => ['drivers.update', $driver->id], 'method' => 'patch']) !!}
+            {!! Form::model($driver, ['route' => ['drivers.update', $driver->id], 'method' => 'patch',  'enctype' => 'multipart/form-data']) !!}
 
             <div class="card-body">
                 <div class="row">

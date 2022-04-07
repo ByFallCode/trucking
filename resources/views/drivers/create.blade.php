@@ -17,7 +17,7 @@
 
         <div class="card">
 
-            {!! Form::open(['route' => 'drivers.store']) !!}
+            {!! Form::open(['route' => 'drivers.store',  'enctype' => 'multipart/form-data']) !!}
 
             <div class="card-body">
 

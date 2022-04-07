@@ -32,7 +32,7 @@ class Driver extends Model
     use HasFactory;
 
     public $table = 'drivers';
-    
+
     const CREATED_AT = 'created_at';
     const UPDATED_AT = 'updated_at';
 
@@ -49,6 +49,10 @@ class Driver extends Model
         'truck_id',
         'fuelCard',
         'notes',
+        'driverLicense',
+        'SSC',
+        'medicalCard',
+        'MVR',
         'user_created',
         'user_modified'
     ];
