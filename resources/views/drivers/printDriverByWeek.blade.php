@@ -303,7 +303,7 @@
 <footer class="bg-success text-light p-4 mt-5 mb-0 text-center">
     <!-- To the right -->
     <div class="float-right d-none d-sm-inline">
-        <span class="font-weight-bold">Kaddu Modou Modou Trucking</span>
+        <span class="font-weight-bold">Kara Transportation LLC</span>
     </div>
     <!-- Default to the left -->
 </footer>

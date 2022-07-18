@@ -96,7 +96,7 @@
 <footer class="bg-success text-light p-4 mt-5 mb-0 text-center">
     <!-- To the right -->
     <div class="float-right d-none d-sm-inline">
-        <span class="font-weight-bold">Kaddu Modou Modou Trucking</span>
+        <span class="font-weight-bold">Kara Transportation LLC</span>
     </div>
     <!-- Default to the left -->
     <strong>Design and developped by <a href="https://byfallcode.com" target="_blank" class="text-dark text-bold">ByFall Code. </a></strong>Copyright K2M 2022, All rights reserved.
